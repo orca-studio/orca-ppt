@@ -1,0 +1,31 @@
+/* 配色：天青
+ * 一句话：白纸面 + 一种天青蓝，深色页用近黑的藏青整页形状压场，蓝在黑底上像发光。浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          近白                  --surface     近黑藏青（整页深色形状：深色页就是它铺满）
+ *   --surface-2   纯白（证书框、白卡片）   --accent      天青蓝（展示台台面、渐变梯形、光束）
+ *   --accent-soft 浅天青（光圈、气泡）
+ *   --text / --text-dim  深藏青 / 灰蓝
+ *   --text-on-surface    冰白（藏青上的文字）
+ *   --text-on-accent     深藏青（天青、浅天青上的文字）
+ *   --accent-text        深一档的天青（白底上的强调字）
+ *
+ * 为「梯形四种用法」配的：展示台、渐变台阶、光束、悬浮底座都是天青，白页和黑页共用这一种蓝。
+ * 展示台前沿那条深蓝不单开变量：写 color-mix(in oklch, var(--accent) 80%, var(--surface))。
+ * 可以互变的颜色：accent ↔ accent-soft（同是天青）。surface（近黑）和 surface-2（纯白）明度差太大，不能互变。
+ * 背景是浅色：满屏深色用整页形状（themes.md「浅色主题的注意事项」）。
+ */
+
+:root {
+  --bg: #f8fafc;
+  --surface: #050b16;
+  --surface-2: #ffffff;
+  --text: #0d2238;
+  --text-dim: #56677c;
+  --text-on-surface: #eaf6ff;
+  --accent: #22b8ec;
+  --accent-soft: #9ddff7;
+  --text-on-accent: #03233b;
+  --accent-text: #0a6ea8;
+}

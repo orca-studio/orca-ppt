@@ -1,0 +1,26 @@
+/* 配色：潟湖
+ * 一句话：海滩航拍底图 + 一块半透明色块，珊瑚粉 / 青绿 / 海蓝三选一，白字。
+ * 在主题之后引入 —— 它只定义那 8 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          浅沙白画布           --surface     海蓝（色块、深面板）
+ *   --surface-2   白（压在照片上的大数字、卡片）
+ *   --accent      珊瑚粉（色块）       --accent-soft 青绿（色块）
+ *   --text / --text-dim  深海蓝 / 半透深海蓝
+ *   --text-on-surface / --text-on-accent  白（色块上的字）
+ *
+ * 三个色块颜色彼此之间可以互变（都是中等明度）；白和它们之间只动形状和位置。
+ */
+
+:root {
+  --bg: #f6f2ee;
+  --surface: #1d5f8a;
+  --surface-2: #ffffff;
+  --text: #123248;
+  --text-dim: rgba(18, 50, 72, 0.64);
+  --accent: #b94f5c;
+  --accent-soft: #187f7a;
+  --text-on-accent: #ffffff;
+  --accent-text: #a8434f;
+  --text-on-surface: #ffffff;
+}
