@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 梯形变形</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/bento.css">
+  <link rel="stylesheet" href="../../runtime/palettes/azure.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Bento，配色 azure，版式 standard）
+参考：抖音 @PPT了个T《梯形，在PPT制作中的四种用法》。一个梯形 + 圆 + 矩形，做出四种版式。
+主角是同一个梯形（data-id="trap"）：每页都写四点 clip-path，不写 rotate（转过的元素一挪位置就会顺着转角飞出画面）；
+「转 90°」靠顶点顺序：四个点按逆时针转一格的位置对应，插值时边转边落位。
+1→2  关系：封面的梯形「改个颜色、拉长」成展示台台面，台前一条长矩形升上来             手法：共享元素（形态变换）   共享：trap
+2→3  关系：展示台不动，台上的文案卡片换成荣誉证书                                    手法：共享元素（原地不动）   共享：trap, floor
+3→4  关系：台面就是第一级台阶；台前那条深蓝铺满成黑底，另两级复制出来叠上去            手法：共享元素   共享：trap, floor
+4→5  关系：最下面那级台阶转 90° 成光束，黑底收成左半边的照片底                        手法：共享元素（转角）   共享：trap, floor
+5→6  关系：光束再转 90°，窄头朝下落在圆盘上，成第一件产品的悬浮光柱；照片底铺回整页黑     手法：共享元素（转角）   共享：trap, floor
+6→7  关系：第一件产品的光柱缩进结尾第四格，四格把四种用法各画一遍                      手法：共享元素   共享：trap, floor
+示例内容：证书、产品、文案都是占位，图片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1 封面：一个其貌不扬的梯形 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" data-page="cover">
+    <div data-id="trap" style="left:800px; top:160px; width:320px; height:280px; clip-path:polygon(18% 0, 82% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, var(--accent) 100%);"></div>
+    <p class="t-display" style="left:120px; top:500px; width:1680px; text-align:center;">一个梯形</p>
+    <p class="t-body t-dim" style="left:120px; top:720px; width:1680px; text-align:center;">展示台 · 层级递进 · 放大细节 · 悬浮产品</p>
+  </section>
+
+  <!-- 2 展示台 · 放文案：梯形换色、拉长做台面，下面一条长矩形做台前；文案卡片立在台上 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <div data-id="floor" data-auto-animate-delay="0.6" style="left:0px; top:920px; width:1920px; height:160px; border-radius:0; background:color-mix(in oklch, var(--accent) 80%, var(--surface));"></div>
+    <div data-id="trap" style="left:0px; top:760px; width:1920px; height:160px; clip-path:polygon(9% 0, 91% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, var(--accent) 100%);"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.8" style="left:120px; top:120px; width:1680px; text-align:center;">新品上市</p>
+    <p class="t-h1" data-auto-animate-delay="0.8" style="left:120px; top:164px; width:1680px; text-align:center;">一次发布，分三步走</p>
+    <div class="s-surface-2" data-auto-animate-delay="1.0" style="left:160px; top:360px; width:480px; height:480px; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 18%, transparent);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="1.0" style="left:720px; top:360px; width:480px; height:480px; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 18%, transparent);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="1.0" style="left:1280px; top:360px; width:480px; height:480px; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 18%, transparent);"></div>
+    <p class="t-h1 t-accent" data-auto-animate-delay="1.08" style="left:220px; top:410px;">01</p>
+    <p class="t-h1 t-accent" data-auto-animate-delay="1.08" style="left:780px; top:410px;">02</p>
+    <p class="t-h1 t-accent" data-auto-animate-delay="1.08" style="left:1340px; top:410px;">03</p>
+    <p class="t-h2" data-auto-animate-delay="1.16" style="left:220px; top:530px;">预热</p>
+    <p class="t-h2" data-auto-animate-delay="1.16" style="left:780px; top:530px;">发布</p>
+    <p class="t-h2" data-auto-animate-delay="1.16" style="left:1340px; top:530px;">复盘</p>
+    <p class="t-body t-dim" data-auto-animate-delay="1.24" style="left:220px; top:610px; width:360px;">提前两周放出悬念海报，先把关注攒起来</p>
+    <p class="t-body t-dim" data-auto-animate-delay="1.24" style="left:780px; top:610px; width:360px;">一场直播讲清卖点，当天开放预订</p>
+    <p class="t-body t-dim" data-auto-animate-delay="1.24" style="left:1340px; top:610px; width:360px;">看转化和评价，下一次发布照着改</p>
+  </section>
+
+  <!-- 3 展示台 · 放证书：台子不动，台上换成荣誉证书 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <div data-id="floor" style="left:0px; top:920px; width:1920px; height:160px; border-radius:0; background:color-mix(in oklch, var(--accent) 80%, var(--surface));"></div>
+    <div data-id="trap" style="left:0px; top:760px; width:1920px; height:160px; clip-path:polygon(9% 0, 91% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, var(--accent) 100%);"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.6" style="left:120px; top:120px; width:1680px; text-align:center;">2026 年度荣誉</p>
+    <p class="t-h1" data-auto-animate-delay="0.6" style="left:120px; top:164px; width:1680px; text-align:center;">四项行业大奖，见证这一年</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.7" style="left:200px; top:360px; width:320px; height:480px; padding:14px; box-sizing:border-box; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 22%, transparent);"><img src="art/cert-1.webp" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-s);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="0.78" style="left:600px; top:360px; width:320px; height:480px; padding:14px; box-sizing:border-box; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 22%, transparent);"><img src="art/cert-2.webp" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-s);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="0.86" style="left:1000px; top:360px; width:320px; height:480px; padding:14px; box-sizing:border-box; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 22%, transparent);"><img src="art/cert-3.webp" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-s);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="0.94" style="left:1400px; top:360px; width:320px; height:480px; padding:14px; box-sizing:border-box; box-shadow:0 24px 48px color-mix(in oklch, var(--text) 22%, transparent);"><img src="art/cert-4.webp" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-s);"></div>
+  </section>
+
+  <!-- 4 层级递进：梯形加从上往下的渐变，复制两级错开叠放，下面是基础、往上一级级递进 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <div data-id="floor" class="s-surface" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+    <div data-auto-animate-delay="0.9" style="left:200px; top:400px; width:1520px; height:140px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.8" style="left:200px; top:620px; width:1520px; height:140px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-id="trap" style="left:200px; top:840px; width:1520px; height:140px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:120px; top:100px; width:1680px; text-align:center; color:var(--accent);">新人成长的三个台阶</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:120px; top:204px; width:1680px; text-align:center; opacity:0.7;">从入职到独当一面，一级踩稳再上一级</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="1.0" style="left:560px; top:322px; width:800px; text-align:center;">带动团队</p>
+    <div data-auto-animate-delay="1.08" style="left:620px; top:470px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:620px; top:470px; width:200px; height:48px; line-height:44px; text-align:center;">带新人</p>
+    <div data-auto-animate-delay="1.08" style="left:860px; top:470px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:860px; top:470px; width:200px; height:48px; line-height:44px; text-align:center;">定标准</p>
+    <div data-auto-animate-delay="1.08" style="left:1100px; top:470px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:1100px; top:470px; width:200px; height:48px; line-height:44px; text-align:center;">做分享</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="1.0" style="left:560px; top:552px; width:800px; text-align:center;">独立交付</p>
+    <div data-auto-animate-delay="1.08" style="left:500px; top:690px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:500px; top:690px; width:200px; height:48px; line-height:44px; text-align:center;">拆解任务</p>
+    <div data-auto-animate-delay="1.08" style="left:740px; top:690px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:740px; top:690px; width:200px; height:48px; line-height:44px; text-align:center;">按期交付</p>
+    <div data-auto-animate-delay="1.08" style="left:980px; top:690px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:980px; top:690px; width:200px; height:48px; line-height:44px; text-align:center;">复盘改进</p>
+    <div data-auto-animate-delay="1.08" style="left:1220px; top:690px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:1220px; top:690px; width:200px; height:48px; line-height:44px; text-align:center;">跨组协作</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="1.0" style="left:560px; top:772px; width:800px; text-align:center;">打好基础</p>
+    <div data-auto-animate-delay="1.08" style="left:500px; top:910px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:500px; top:910px; width:200px; height:48px; line-height:44px; text-align:center;">工具通识</p>
+    <div data-auto-animate-delay="1.08" style="left:740px; top:910px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:740px; top:910px; width:200px; height:48px; line-height:44px; text-align:center;">业务流程</p>
+    <div data-auto-animate-delay="1.08" style="left:980px; top:910px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:980px; top:910px; width:200px; height:48px; line-height:44px; text-align:center;">文档规范</p>
+    <div data-auto-animate-delay="1.08" style="left:1220px; top:910px; width:200px; height:48px; box-sizing:border-box; border:2px solid var(--accent-soft); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:1220px; top:910px; width:200px; height:48px; line-height:44px; text-align:center;">沟通方式</p>
+  </section>
+
+  <!-- 5 放大产品细节：渐变梯形转 90° 成光束，左边小圆圈住细节，右边大圆把它放大 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <div data-id="floor" class="s-surface" style="left:0px; top:0px; width:960px; height:1080px; border-radius:0;"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="1.0" style="left:1640px; top:80px; width:160px; height:160px; border-radius:50%; opacity:0.35;"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="1.0" style="left:1040px; top:600px; width:80px; height:80px; border-radius:50%; opacity:0.35;"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="1.0" style="left:1760px; top:600px; width:40px; height:40px; border-radius:50%; opacity:0.5;"></div>
+    <img data-auto-animate-delay="0.8" src="art/watch.webp" alt="" style="left:0px; top:0px; width:960px; height:1080px; object-fit:cover; opacity:0.45;">
+    <img data-auto-animate-delay="0.8" src="art/watch.webp" alt="" style="left:0px; top:0px; width:960px; height:1080px; object-fit:cover; clip-path:circle(120px at 540px 440px);">
+    <div data-id="trap" style="left:660px; top:160px; width:760px; height:560px; opacity:0.8; clip-path:polygon(0 68%, 0 32%, 100% 0, 100% 100%); background:linear-gradient(90deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.9" style="left:420px; top:320px; width:240px; height:240px; border-radius:50%; box-sizing:border-box; border:4px solid var(--surface-2);"></div>
+    <div data-auto-animate-delay="0.9" style="left:1140px; top:160px; width:560px; height:560px; border-radius:50%; overflow:hidden; box-sizing:border-box; border:8px solid var(--surface-2); box-shadow:0 24px 64px color-mix(in oklch, var(--surface) 35%, transparent);"><img src="art/watch.webp" alt="" style="position:absolute; left:-988px; top:-1175px; width:2240px; height:3360px;"></div>
+    <p class="t-h1" data-auto-animate-delay="1.0" style="left:1040px; top:760px; width:760px; text-align:center;">放大表盘细节</p>
+    <p class="t-body t-dim" data-auto-animate-delay="1.08" style="left:1040px; top:870px; width:760px; text-align:center;">镂空表盘露出机芯齿轮，<br>蓝钢指针在暗处也看得清。</p>
+  </section>
+
+  <!-- 6 悬浮产品：渐变梯形窄头朝下，底下叠两个深浅、大小不同的圆，产品浮在光柱上 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <div data-id="floor" class="s-surface" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:120px; top:100px; width:1680px; text-align:center; color:var(--accent);">全场景智能设备</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:120px; top:204px; width:1680px; text-align:center; opacity:0.7;">四类设备，一个账号无缝流转</p>
+    <div data-auto-animate-delay="0.8" style="left:220px; top:748px; width:280px; height:64px; border-radius:50%; background:color-mix(in oklch, var(--accent) 40%, var(--surface));"></div>
+    <div data-auto-animate-delay="0.8" style="left:620px; top:748px; width:280px; height:64px; border-radius:50%; background:color-mix(in oklch, var(--accent) 40%, var(--surface));"></div>
+    <div data-auto-animate-delay="0.8" style="left:1020px; top:748px; width:280px; height:64px; border-radius:50%; background:color-mix(in oklch, var(--accent) 40%, var(--surface));"></div>
+    <div data-auto-animate-delay="0.8" style="left:1420px; top:748px; width:280px; height:64px; border-radius:50%; background:color-mix(in oklch, var(--accent) 40%, var(--surface));"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.88" style="left:280px; top:760px; width:160px; height:40px; border-radius:50%; box-shadow:0 0 48px var(--accent);"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.88" style="left:680px; top:760px; width:160px; height:40px; border-radius:50%; box-shadow:0 0 48px var(--accent);"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.88" style="left:1080px; top:760px; width:160px; height:40px; border-radius:50%; box-shadow:0 0 48px var(--accent);"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.88" style="left:1480px; top:760px; width:160px; height:40px; border-radius:50%; box-shadow:0 0 48px var(--accent);"></div>
+    <div data-id="trap" style="left:210px; top:500px; width:300px; height:280px; opacity:0.8; clip-path:polygon(70% 100%, 30% 100%, 0 0, 100% 0); background:linear-gradient(0deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.8" style="left:610px; top:500px; width:300px; height:280px; rotate:-180deg; opacity:0.8; clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.8" style="left:1010px; top:500px; width:300px; height:280px; rotate:-180deg; opacity:0.8; clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.8" style="left:1410px; top:500px; width:300px; height:280px; rotate:-180deg; opacity:0.8; clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <img data-auto-animate-delay="1.0" src="art/phone.webp" alt="" style="left:200px; top:260px; width:320px; height:320px; object-fit:contain;">
+    <img data-auto-animate-delay="1.0" src="art/tablet.webp" alt="" style="left:600px; top:260px; width:320px; height:320px; object-fit:contain;">
+    <img data-auto-animate-delay="1.0" src="art/headphones.webp" alt="" style="left:1000px; top:260px; width:320px; height:320px; object-fit:contain;">
+    <img data-auto-animate-delay="1.0" src="art/laptop.webp" alt="" style="left:1400px; top:260px; width:320px; height:320px; object-fit:contain;">
+    <div data-auto-animate-delay="1.08" style="left:280px; top:844px; width:160px; height:52px; box-sizing:border-box; border:2px solid var(--accent); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:280px; top:844px; width:160px; height:52px; line-height:48px; text-align:center;">手机</p>
+    <div data-auto-animate-delay="1.08" style="left:680px; top:844px; width:160px; height:52px; box-sizing:border-box; border:2px solid var(--accent); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:680px; top:844px; width:160px; height:52px; line-height:48px; text-align:center;">平板</p>
+    <div data-auto-animate-delay="1.08" style="left:1080px; top:844px; width:160px; height:52px; box-sizing:border-box; border:2px solid var(--accent); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:1080px; top:844px; width:160px; height:52px; line-height:48px; text-align:center;">耳机</p>
+    <div data-auto-animate-delay="1.08" style="left:1480px; top:844px; width:160px; height:52px; box-sizing:border-box; border:2px solid var(--accent); border-radius:var(--radius-full);"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.08" style="left:1480px; top:844px; width:160px; height:52px; line-height:48px; text-align:center;">电脑</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.16" style="left:200px; top:916px; width:320px; text-align:center; opacity:0.6;">轻薄机身，单手握持</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.16" style="left:600px; top:916px; width:320px; text-align:center; opacity:0.6;">大屏分屏，随手记录</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.16" style="left:1000px; top:916px; width:320px; text-align:center; opacity:0.6;">主动降噪，久戴不累</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.16" style="left:1400px; top:916px; width:320px; text-align:center; opacity:0.6;">一只手就能提走</p>
+  </section>
+
+  <!-- 7 结尾：四种用法缩成四格，每格用同样的梯形 + 圆 + 矩形再画一遍 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" data-page="closing">
+    <div data-id="floor" class="s-surface" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.3" style="left:120px; top:120px; width:1680px; text-align:center;">一个梯形，四种用法</p>
+    <div data-auto-animate-delay="0.3" style="left:120px; top:320px; width:360px; height:360px; box-sizing:border-box; border:2px solid color-mix(in oklch, var(--accent) 50%, transparent); border-radius:var(--radius-m);"></div>
+    <div data-auto-animate-delay="0.3" style="left:560px; top:320px; width:360px; height:360px; box-sizing:border-box; border:2px solid color-mix(in oklch, var(--accent) 50%, transparent); border-radius:var(--radius-m);"></div>
+    <div data-auto-animate-delay="0.3" style="left:1000px; top:320px; width:360px; height:360px; box-sizing:border-box; border:2px solid color-mix(in oklch, var(--accent) 50%, transparent); border-radius:var(--radius-m);"></div>
+    <div data-auto-animate-delay="0.3" style="left:1440px; top:320px; width:360px; height:360px; box-sizing:border-box; border:2px solid color-mix(in oklch, var(--accent) 50%, transparent); border-radius:var(--radius-m);"></div>
+    <!-- 第一格：展示台 -->
+    <div class="s-surface-2" data-auto-animate-delay="0.4" style="left:196px; top:470px; width:56px; height:84px; border-radius:var(--radius-s);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="0.4" style="left:272px; top:470px; width:56px; height:84px; border-radius:var(--radius-s);"></div>
+    <div class="s-surface-2" data-auto-animate-delay="0.4" style="left:348px; top:470px; width:56px; height:84px; border-radius:var(--radius-s);"></div>
+    <div data-auto-animate-delay="0.4" style="left:160px; top:540px; width:280px; height:44px; clip-path:polygon(9% 0, 91% 0, 100% 100%, 0 100%); background:var(--accent);"></div>
+    <div data-auto-animate-delay="0.4" style="left:160px; top:584px; width:280px; height:40px; background:color-mix(in oklch, var(--accent) 80%, var(--surface));"></div>
+    <!-- 第二格：层级递进 -->
+    <div data-auto-animate-delay="0.4" style="left:600px; top:400px; width:280px; height:56px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.4" style="left:600px; top:480px; width:280px; height:56px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.4" style="left:600px; top:560px; width:280px; height:56px; clip-path:polygon(7% 0, 93% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <!-- 第三格：放大细节 -->
+    <div data-auto-animate-delay="0.4" style="left:1100px; top:430px; width:160px; height:180px; rotate:-90deg; opacity:0.8; clip-path:polygon(34% 0, 66% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <div data-auto-animate-delay="0.4" style="left:1030px; top:490px; width:60px; height:60px; border-radius:50%; box-sizing:border-box; border:3px solid var(--surface-2);"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.4" style="left:1190px; top:440px; width:160px; height:160px; border-radius:50%; opacity:0.6;"></div>
+    <!-- 第四格：悬浮产品（梯形从上一页的第一根光柱缩进来） -->
+    <div data-auto-animate-delay="0.4" style="left:1540px; top:556px; width:160px; height:36px; border-radius:50%; background:color-mix(in oklch, var(--accent) 40%, var(--surface));"></div>
+    <div class="s-accent-soft" data-auto-animate-delay="0.4" style="left:1576px; top:563px; width:88px; height:22px; border-radius:50%; box-shadow:0 0 24px var(--accent);"></div>
+    <div data-id="trap" style="left:1520px; top:400px; width:200px; height:170px; opacity:0.8; clip-path:polygon(70% 100%, 30% 100%, 0 0, 100% 0); background:linear-gradient(0deg, var(--accent) 0%, color-mix(in oklch, var(--accent) 28%, transparent) 70%, transparent 100%);"></div>
+    <img data-auto-animate-delay="0.5" src="art/phone-thumb.webp" alt="" style="left:1560px; top:300px; width:120px; height:120px; object-fit:contain;">
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.6" style="left:120px; top:720px; width:360px; text-align:center;">展示台</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.6" style="left:560px; top:720px; width:360px; text-align:center;">层级递进</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.6" style="left:1000px; top:720px; width:360px; text-align:center;">放大细节</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.6" style="left:1440px; top:720px; width:360px; text-align:center;">悬浮产品</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.7" style="left:120px; top:860px; width:1680px; text-align:center; opacity:0.6;">换个颜色、加个圆、转个角度，同一个形状就能撑起一页。</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
