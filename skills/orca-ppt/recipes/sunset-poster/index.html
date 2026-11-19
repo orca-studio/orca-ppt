@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 杀死比尔转场</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/noir.css">
+  <link rel="stylesheet" href="../../runtime/palettes/ember.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Noir，配色 ember，版式 standard）
+样稿：三座城市各两页，实景页 → 落日海报页（《杀死比尔》式：橙黄天空、红到黄的大落日、黑水面、楼群和倒影、金属字、飞鸟剪影）。
+画面里的颜色全在素材图里，不受配色控制；页面底色用 ember 的黑。
+实景 → 海报  关系：同一组楼从实景里抠出来，站到落日前；实景被天空和水面上下夹没（实景原地不动、不淡出）
+            手法：共享元素（形态变换），时长 1.6
+            共享：tower-<城市>（整幅画布大小的透明底抠图，实景页和实景严丝合缝，海报页缩到正中、底边站在地平线 y=560 上）
+                  sky（实景页在画布上方待命，落下来）、water（在下方待命，升上来）
+                  sun（实景页是地平线正中一个透明的小圆，长成大落日）
+                  birds-far / birds-near（两层循环飘动，实景页透明，淡入）
+                  reflection-<城市>（实景页是楼脚下到 y=1000 的一条、透明，跟着楼一起缩、展开、显出来）
+                  title-<城市>（实景页在画布右侧待命，飞进来）
+            落日、飞鸟做成共享元素不做延迟入场：PowerPoint 平滑切换里共享元素两边都能长出来，延迟入场做不到。
+海报 → 下一座城市的实景  关系：换一座城市：幕布拉开
+            手法：共享元素，时长 1.6：天空收回上方、水面退回下方、落日缩回地平线、飞鸟淡出，露出下一座城市的实景；
+            这一座的楼、倒影、字没配对，自己淡出；落日和飞鸟在实景页写 duration 0.6，幕布刚拉开就收掉，不压在实景上。
+            下一座的实景在海报页就加进来（延迟 1.5 秒淡入，那时天空和水面已经合拢，看不见它进来）；
+            这一座的实景在海报页同样等合拢后才变透明（delay 1.5、duration 0.1），下次翻页时就不会在拉开的幕布里闪一下。
+海报页停住以后一直在动：飞鸟两层 .s-drift 从左往右飞（动图里每只鸟自己扇翅膀），水面闪光、倒影水波都是循环动图。
+素材：实景由 codex-imagegen 生成；楼群抠图用 cutout.swift（Vision，重庆）和 cutout-sky.py（按天空抠，上海、广州）；
+天空、落日、水面、飞鸟、金属字、倒影由 make-art.py 生成。
+-->
+
+<div class="slides">
+
+  <!-- 1 重庆实景：楼群抠图和实景叠在一起，看起来就是一张照片 -->
+  <section data-page="cover" data-auto-animate data-auto-animate-duration="1.6" data-hold="2.5">
+    <img data-id="city-chongqing" src="art/city-chongqing.jpg" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:-570px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:1090px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" style="left:900px; top:530px; width:120px; height:120px; opacity:0;">
+    <div data-id="birds-far" class="s-drift" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-chongqing" src="art/reflection-chongqing.webp" alt="" style="left:268px; top:956px; width:926px; height:44px; opacity:0;">
+    <img data-id="tower-chongqing" src="art/tower-chongqing.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="title-chongqing" src="art/title-chongqing.png" alt="CHONGQING" style="left:1960px; top:600px; width:1104px; height:169px;">
+  </section>
+
+  <!-- 2 重庆落日海报：天空落下、水面升起，实景被夹没，楼群站到落日前，倒影显出来，字从右边飞进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.6" data-hold="4">
+    <img data-id="city-shanghai" src="art/city-shanghai.jpg" alt="" data-auto-animate-delay="1.5" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="city-chongqing" src="art/city-chongqing.jpg" alt="" data-auto-animate-delay="1.5" data-auto-animate-duration="0.1" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:0px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:560px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" style="left:510px; top:90px; width:900px; height:900px;">
+    <div data-id="birds-far" class="s-drift" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-chongqing" src="art/reflection-chongqing.webp" alt="" style="left:724px; top:560px; width:472px; height:440px;">
+    <img data-id="tower-chongqing" src="art/tower-chongqing.webp" alt="" style="left:587px; top:72px; width:979px; height:551px;">
+    <img data-id="title-chongqing" src="art/title-chongqing.png" alt="CHONGQING" style="left:408px; top:600px; width:1104px; height:169px;">
+  </section>
+
+  <!-- 3 上海实景：楼群抠图和实景叠在一起，看起来就是一张照片 -->
+  <section data-auto-animate data-auto-animate-duration="1.6" data-hold="2.5">
+    <img data-id="city-chongqing" src="art/city-chongqing.jpg" alt="" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <img data-id="city-shanghai" src="art/city-shanghai.jpg" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:-570px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:1090px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" data-auto-animate-duration="0.6" style="left:900px; top:530px; width:120px; height:120px; opacity:0;">
+    <div data-id="birds-far" class="s-drift" data-auto-animate-duration="0.6" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-auto-animate-duration="0.6" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-shanghai" src="art/reflection-shanghai.webp" alt="" style="left:384px; top:890px; width:693px; height:110px; opacity:0;">
+    <img data-id="tower-shanghai" src="art/tower-shanghai.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="title-shanghai" src="art/title-shanghai.png" alt="SHANGHAI" style="left:1960px; top:606px; width:960px; height:156px;">
+  </section>
+
+  <!-- 4 上海落日海报：天空落下、水面升起，实景被夹没，楼群站到落日前，倒影显出来，字从右边飞进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.6" data-hold="4">
+    <img data-id="city-guangzhou" src="art/city-guangzhou.jpg" alt="" data-auto-animate-delay="1.5" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="city-shanghai" src="art/city-shanghai.jpg" alt="" data-auto-animate-delay="1.5" data-auto-animate-duration="0.1" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:0px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:560px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" style="left:510px; top:90px; width:900px; height:900px;">
+    <div data-id="birds-far" class="s-drift" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-shanghai" src="art/reflection-shanghai.webp" alt="" style="left:773px; top:560px; width:374px; height:440px;">
+    <img data-id="tower-shanghai" src="art/tower-shanghai.webp" alt="" style="left:566px; top:79px; width:1037px; height:583px;">
+    <img data-id="title-shanghai" src="art/title-shanghai.png" alt="SHANGHAI" style="left:480px; top:606px; width:960px; height:156px;">
+  </section>
+
+  <!-- 5 广州实景：楼群抠图和实景叠在一起，看起来就是一张照片 -->
+  <section data-auto-animate data-auto-animate-duration="1.6" data-hold="2.5">
+    <img data-id="city-shanghai" src="art/city-shanghai.jpg" alt="" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <img data-id="city-guangzhou" src="art/city-guangzhou.jpg" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:-570px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:1090px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" data-auto-animate-duration="0.6" style="left:900px; top:530px; width:120px; height:120px; opacity:0;">
+    <div data-id="birds-far" class="s-drift" data-auto-animate-duration="0.6" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-auto-animate-duration="0.6" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px; opacity:0;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-guangzhou" src="art/reflection-guangzhou.webp" alt="" style="left:304px; top:864px; width:653px; height:136px; opacity:0;">
+    <img data-id="tower-guangzhou" src="art/tower-guangzhou.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="title-guangzhou" src="art/title-guangzhou.png" alt="GUANGZHOU" style="left:1960px; top:606px; width:1118px; height:156px;">
+  </section>
+
+  <!-- 6 广州落日海报：天空落下、水面升起，实景被夹没，楼群站到落日前，倒影显出来，字从右边飞进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.6" data-hold="4">
+    <img data-id="city-guangzhou" src="art/city-guangzhou.jpg" alt="" data-auto-animate-delay="1.5" data-auto-animate-duration="0.1" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <img data-id="sky" src="art/sky.png" alt="" style="left:0px; top:0px; width:1920px; height:560px;">
+    <img data-id="water" src="art/water-loop.webp" alt="" style="left:0px; top:560px; width:1920px; height:520px;">
+    <img data-id="sun" src="art/sun.png" alt="" style="left:510px; top:90px; width:900px; height:900px;">
+    <div data-id="birds-far" class="s-drift" data-drift="26 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-far.webp" alt=""></div>
+    <div data-id="birds-near" class="s-drift" data-drift="64 0" style="left:0px; top:0px; width:1920px; height:560px;"><img src="art/birds-near.webp" alt=""></div>
+    <img data-id="reflection-guangzhou" src="art/reflection-guangzhou.webp" alt="" style="left:777px; top:560px; width:366px; height:440px;">
+    <img data-id="tower-guangzhou" src="art/tower-guangzhou.webp" alt="" style="left:607px; top:76px; width:1075px; height:605px;">
+    <img data-id="title-guangzhou" src="art/title-guangzhou.png" alt="GUANGZHOU" style="left:401px; top:606px; width:1118px; height:156px;">
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

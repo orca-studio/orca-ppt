@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 撕纸效果</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/ink-wash.css">
+  <link rel="stylesheet" href="../../runtime/palettes/celadon.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Ink Wash，配色 celadon，版式 standard）
+样稿：一份「古城四时」游记，四幅插画四个去处。每页左边撕开一块纸写标题，换画时纸卷跟着卷进卷出。
+撕开的纸是 tear 组（填色多边形 .s-surface-2 + 毛边图，同一个框、坐标严丝合缝），纸卷是 roll。
+tear 组的框一直是 1060×1080，撕开、卷回只改组自己的四点 clip-path 右边两点（揭开位置）：-12%（没撕）、83%、100%。
+纸卷卡在揭开的那条边上，三个位置的坐标由 make-paper.py 算出（圆心 = 揭开位置 − 15，上下两头 = 那里的上下撕边）。
+换画：下一幅画在上一页透明待命（同 data-id），翻页时淡入；上一幅画留在它下面，淡入时不露底色。
+1    整幅城楼插画，纸还没撕
+1→2  关系：同一幅画，左边被撕开一大块，标题写在纸上
+     手法：共享元素（tear 揭开到 100%，roll 从画外滚到城楼前）  时长 1.6
+     标题、正文、印章 1.1 秒起进场，纸卷快到位就出，和转场叠着
+2→3、3→4、4→5  关系：换一个去处：换画，纸卷回去一截 / 再撕开，标题换成新的
+     手法：共享元素（下一幅画淡入；tear 在 100% 和 83% 之间来回；roll 跟着；seal 换位）  时长 1.4
+     旧字 0.3 秒让开，新标题 0.9 秒起进场
+5→6  关系：收尾：纸卷回画外，整幅雪景露出来，落一句告别
+     手法：共享元素（tear 收回 -12%，roll 滚出画外）  时长 1.6
+插画由 codex-imagegen 生成；毛边、纸卷、多边形坐标由 make-paper.py 生成。文案是示意。
+-->
+
+<div class="slides">
+
+  <!-- 1 整幅插画：城楼、古树、白鹤 -->
+  <section data-page="cover" data-auto-animate data-hold="2">
+    <img data-id="gate" src="art/gate.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, -12% 0%, -12% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:-227px; top:88px; width:170px; height:906px;">
+  </section>
+
+  <!-- 2 撕开：纸卷从左边滚到城楼前，标题写在撕开的纸上 -->
+  <section data-page="cover" data-auto-animate data-auto-animate-duration="1.6" data-hold="3.5">
+    <img data-id="gate" src="art/gate.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="pavilion" src="art/pavilion.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, 100% 0%, 100% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:960px; top:341px; width:170px; height:535px;">
+    <p class="t-display" data-auto-animate-delay="1.1" style="left:150px; top:430px;">檐下鹤归</p>
+    <div data-id="seal" class="s-accent" data-enter="pop" data-auto-animate-delay="1.45" style="left:810px; top:420px; width:64px; height:64px;"></div>
+    <p class="t-label t-on-accent" data-enter="pop" data-auto-animate-delay="1.45" style="left:810px; top:426px; width:64px; height:52px; text-align:center; letter-spacing:0.05em; white-space:normal; line-height:1.1;">清<br>欢</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.30" style="left:156px; top:650px;">古城墙外，一行白鹤掠过檐角，</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.38" style="left:156px; top:700px;">晚风把城楼的影子拉得很长。</p>
+  </section>
+
+  <!-- 3 换到山间茶亭：纸往回卷一截 -->
+  <section data-auto-animate data-auto-animate-duration="1.4" data-hold="3.5">
+    <img data-id="gate" src="art/gate.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="pavilion" src="art/pavilion.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="bamboo" src="art/bamboo.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, 83% 0%, 83% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:780px; top:296px; width:170px; height:588px;">
+    <p class="t-display" data-auto-animate-delay="0.9" style="left:120px; top:440px;">松亭听云</p>
+    <div data-id="seal" class="s-accent" style="left:126px; top:350px; width:64px; height:64px;"></div>
+    <p class="t-label t-on-accent" data-enter="pop" data-auto-animate-delay="1.25" style="left:126px; top:356px; width:64px; height:52px; text-align:center; letter-spacing:0.05em; white-space:normal; line-height:1.1;">山<br>居</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.10" style="left:126px; top:650px;">半山一座茶亭，松针落在栏杆上，</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.18" style="left:126px; top:700px;">云从脚下慢慢走过。</p>
+  </section>
+
+  <!-- 4 换到竹林小径：纸再撕开 -->
+  <section data-auto-animate data-auto-animate-duration="1.4" data-hold="3.5">
+    <img data-id="pavilion" src="art/pavilion.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="bamboo" src="art/bamboo.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="plum" src="art/plum.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, 100% 0%, 100% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:960px; top:341px; width:170px; height:535px;">
+    <p class="t-display" data-auto-animate-delay="0.9" style="left:150px; top:430px;">竹径通幽</p>
+    <div data-id="seal" class="s-accent" style="left:810px; top:420px; width:64px; height:64px;"></div>
+    <p class="t-label t-on-accent" data-enter="pop" data-auto-animate-delay="1.25" style="left:810px; top:426px; width:64px; height:52px; text-align:center; letter-spacing:0.05em; white-space:normal; line-height:1.1;">幽<br>篁</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.10" style="left:156px; top:650px;">石桥那头是一片竹林，小路拐进去，</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.18" style="left:156px; top:700px;">只听得见溪水和风。</p>
+  </section>
+
+  <!-- 5 换到雪中梅园：纸往回卷一截 -->
+  <section data-auto-animate data-auto-animate-duration="1.4" data-hold="3.5">
+    <img data-id="bamboo" src="art/bamboo.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <img data-id="plum" src="art/plum.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, 83% 0%, 83% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:780px; top:296px; width:170px; height:588px;">
+    <p class="t-display" data-auto-animate-delay="0.9" style="left:120px; top:440px;">踏雪寻梅</p>
+    <div data-id="seal" class="s-accent" style="left:126px; top:350px; width:64px; height:64px;"></div>
+    <p class="t-label t-on-accent" data-enter="pop" data-auto-animate-delay="1.25" style="left:126px; top:356px; width:64px; height:52px; text-align:center; letter-spacing:0.05em; white-space:normal; line-height:1.1;">寻<br>梅</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.10" style="left:126px; top:650px;">月洞门里一树红梅，雪压着枝头，</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.18" style="left:126px; top:700px;">冷香一阵一阵地漫过墙来。</p>
+  </section>
+
+  <!-- 6 收尾：纸卷回画外，整幅雪景露出来 -->
+  <section data-page="closing" data-auto-animate data-auto-animate-duration="1.6" data-hold="3">
+    <img data-id="plum" src="art/plum.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px;">
+    <div data-id="tear" class="s-group" style="left:0px; top:0px; width:1060px; height:1080px; clip-path:polygon(-12% 0%, -12% 0%, -12% 100%, -12% 100%);">
+      <div class="s-surface-2" style="left:0px; top:0px; width:1060px; height:1080px; border-radius:0px; opacity:0.8; clip-path:polygon(0.00% 17.56%, 2.49% 19.19%, 4.98% 20.84%, 7.47% 21.33%, 9.97% 21.56%, 12.46% 22.00%, 14.95% 23.14%, 17.44% 23.16%, 19.93% 23.50%, 22.42% 23.45%, 24.92% 24.35%, 27.41% 24.63%, 29.90% 25.75%, 32.39% 26.27%, 34.88% 26.48%, 37.37% 26.22%, 39.86% 26.17%, 42.36% 26.40%, 44.85% 26.67%, 47.34% 26.92%, 49.83% 27.86%, 52.32% 28.45%, 54.81% 28.58%, 57.31% 28.26%, 59.80% 29.14%, 62.29% 29.19%, 64.78% 30.34%, 67.27% 31.02%, 69.76% 31.21%, 72.25% 31.17%, 74.75% 31.48%, 77.24% 31.44%, 79.73% 32.71%, 82.22% 33.10%, 84.71% 33.93%, 87.20% 35.30%, 89.70% 35.67%, 92.19% 35.48%, 94.68% 36.42%, 97.17% 36.07%, 97.17% 76.64%, 94.68% 76.29%, 92.19% 75.97%, 89.70% 76.27%, 87.20% 75.99%, 84.71% 75.52%, 82.22% 76.15%, 79.73% 77.64%, 77.24% 78.58%, 74.75% 77.31%, 72.25% 77.87%, 69.76% 77.81%, 67.27% 77.67%, 64.78% 77.77%, 62.29% 79.11%, 59.80% 79.37%, 57.31% 79.36%, 54.81% 79.08%, 52.32% 79.41%, 49.83% 79.44%, 47.34% 79.33%, 44.85% 79.57%, 42.36% 80.29%, 39.86% 80.72%, 37.37% 81.22%, 34.88% 81.24%, 32.39% 81.03%, 29.90% 80.53%, 27.41% 81.10%, 24.92% 81.34%, 22.42% 82.28%, 19.93% 82.39%, 17.44% 82.82%, 14.95% 83.44%, 12.46% 82.93%, 9.97% 82.74%, 7.47% 83.83%, 4.98% 82.98%, 2.49% 83.22%, 0.00% 82.91%);"></div>
+      <img src="art/torn-edges.png" alt="" style="left:0px; top:0px; width:1060px; height:1080px;">
+    </div>
+    <img data-id="roll" src="art/torn-roll.png" alt="" style="left:-227px; top:88px; width:170px; height:906px;">
+    <p class="t-display" data-auto-animate-delay="1.1" style="left:150px; top:380px;">后会有期</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.3" style="left:156px; top:600px;">古城四时 · 游记</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
