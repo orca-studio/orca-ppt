@@ -32,12 +32,59 @@
 | `.t-credits` | — | 只用在回顾片尾的名单列表（见「结尾页 · 回顾片尾」） | — |
 | `.t-knockout` | 320 | 只用在文字镂空的 `<mask>` 里（见「文字镂空」） | 8 个字母 / 5 个汉字 |
 
-修饰类：`.t-accent`（强调色），`.t-dim`（暗色）。
+修饰类：`.t-accent`（强调色），`.t-dim`（暗色），`.t-gradient`（渐变字，见下面「渐变字」）。
 
 `.t-accent` 和 `.t-metric` 用的是 `--accent-text`（强调色的**文字档**），不是 `.s-accent`
 色块那个 `--accent` —— 两者是同一个强调色的深浅两档，合成一个值的话，落在浅色页面底上的
 强调文字会消失（blush 的奶油黄压在腮红粉上只有 1.02:1）。落到面板或强调块上时另说，
 见下面 `.t-on-surface` / `.t-on-accent`。
+
+### 渐变字
+
+`.t-gradient` 写在包着字的 `<span>` 上，不写在 `<p>` 上（写在 p 上，框比字宽多少，后面的颜色就丢多少）。
+只给大字用：`.t-display`、`.t-h1` 里的一句话或一个产品名。**一页只有一组渐变**，其余的字是黑白灰。
+
+不带别的类时，渐变走配色的三档（强调色 → 柔和强调色 → 主面色），换配色跟着变。方向写 `--grad-angle`：
+
+```html
+<p class="t-display" style="left:460px; top:440px; width:1000px; text-align:center;"><span class="t-gradient" style="--grad-angle: 180deg;">Apple Card</span></p>
+```
+
+`90deg` 横向（默认），`180deg` 竖向（上 → 下），`135deg` 斜向。
+
+**性格渐变**：七组定好的渐变，各是一种性格。用户说的是气质（「轻一点」「更有冲劲」「浪漫些」），
+就按下表换成那一组；用户点名哪一组，就用哪一组。它们不跟配色走，换配色不会把性格换掉。
+
+| 用户这样说 | 渐变 | 类 | 方向和色标 | 放在 |
+| --- | --- | --- | --- | --- |
+| 轻、轻薄、通透、克制、高级灰 | 极致轻薄 | `.g-thin` | 竖向，上深下浅 #4E5D68 → #647582 → #929FAB；字重跟着落到 400 | 浅底 |
+| 冲劲、有力、燃、强、撞色 | 高能猛进 | `.g-power-1` + `.g-power-2` | 两段，各自斜向：#F06620 → #EEB355 ｜ #164BC5 → #7BAED1 | 黑底最好，浅底也行 |
+| 浪漫、梦幻、多彩、文艺 | 神通妙彩 | `.g-spectrum` | 横向 #A07AC7 → #8580C7 → #7189BC → #659955 | 浅底 |
+| 稳、冷静、可靠、专业 | 超拉风 | `.g-wind` | 竖向 #024F97 → #1D6EB6 | 浅底 |
+| 亲切、温柔、友好、活泼 | 嘿 Siri | `.g-hey` | 横向 #FD9F59 → #F487A3 → #C488C8 → #81C4FD | 浅底 |
+| 优雅、华丽、有个性 | 美美写照 | `.g-portrait` | 竖向 #8846AA → #B93886 | 浅底 |
+| 醒目、张扬、智能、科技感 | 都来看我 | `.g-look` | 斜向 97° #0096FF → #BB64FF → #F2416B → #EB7500 | 浅底、黑底都行 |
+
+一个词说不准是哪一组时，选最接近的一组做出来，在回复里说一句换成了哪一组、还有哪一组也合适。
+
+写法：
+
+```html
+<!-- 一处换性格：类写在那个 span 上 -->
+<p class="t-display" style="left:460px; top:440px; width:1000px; text-align:center;"><span class="t-gradient g-thin">Apple Card</span></p>
+
+<!-- 整页换性格：类写在 section 上，这一页所有 .t-gradient 一起换 -->
+<section class="g-spectrum">
+  <p class="t-h1" style="left:120px; top:440px;"><span class="t-gradient">为 Apple 智能预备好</span></p>
+</section>
+
+<!-- 高能猛进是两段：一个词拆两个 span，前半 g-power-1、后半 g-power-2；有空格就在靠中间的空格处拆 -->
+<p class="t-display" style="left:460px; top:440px; width:1000px; text-align:center;"><span class="t-gradient g-power-1">Apple</span><span class="t-gradient g-power-2"> Card</span></p>
+<p class="t-h1" style="left:120px; top:440px;"><span class="t-gradient g-power-1">高能</span><span class="t-gradient g-power-2">猛进</span></p>
+```
+
+用户说「轻一点」，就是把这一页（或整份）渐变字上的类换成 `g-thin`，别的不动；高能猛进换成别的组时，
+两个 span 合回一个。`.g-power-*` 不能写在 section 上：两段要落在同一个词的前后两半。
 
 **`.t-display` 的数量**：
 - 当标题用（封面、章节、结尾）时，一页只有一个。

@@ -98,9 +98,24 @@ html, body, .reveal { background: var(--bg); }
    写在包着字的 <span> 上：<p class="t-h1" style="…"><span class="t-gradient">About me.</span></p> ——
    渐变铺满的是字本身，不是整个文字框，短字也走得完三档；写在 p 上的话，框比字宽多少，后面的颜色就丢多少。
    三档都来自配色，换配色跟着变；想换某一档就在行内写变量，比如 style="--grad-b: var(--surface-2)"（只许写变量）。
-   深底配色上最好看。只给一两行大字用：满屏渐变就没有重点了。 */
-.t-gradient { background: linear-gradient(90deg, var(--grad-a, var(--accent)), var(--grad-b, var(--accent-soft)) 55%, var(--grad-c, var(--surface)));
+   方向写 --grad-angle：90deg 横向（默认）、180deg 竖向（上 → 下）、135deg 斜向。
+   深底配色上最好看。只给一两行大字用：满屏渐变就没有重点了。
+   性格渐变（下面的 .g-*）整组替换这条渐变：方向、色标都是定好的，用法和性格词见 visual-spec.md「渐变字」。 */
+.t-gradient { background: var(--grad, linear-gradient(var(--grad-angle, 90deg), var(--grad-a, var(--accent)), var(--grad-b, var(--accent-soft)) 55%, var(--grad-c, var(--surface))));
               -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+/* 性格渐变：七组定好的渐变，每组是一种性格。不跟配色走 —— 它们本身就是那种性格的颜色，换配色不该把「冲劲」换没了。
+   写在 .t-gradient 那个 <span> 上只换这一处；写在 <section> 上，整页的渐变字一起换（--grad 会往下继承）。
+   高能猛进是两段：一个词拆成两个 <span>，前半 .g-power-1、后半 .g-power-2，各走各的斜向渐变，所以不能写在 <section> 上。
+   极致轻薄连字重一起轻：渐变字落到 400。 */
+.g-power-1   { --grad: linear-gradient(135deg, #f06620, #eeb355); }                          /* 高能猛进 · 前段 */
+.g-power-2   { --grad: linear-gradient(135deg, #164bc5, #7baed1); }                          /* 高能猛进 · 后段 */
+.g-spectrum  { --grad: linear-gradient(90deg, #a07ac7, #8580c7, #7189bc, #659955); }        /* 神通妙彩 */
+.g-wind      { --grad: linear-gradient(180deg, #024f97, #1d6eb6); }                         /* 超拉风 */
+.g-thin      { --grad: linear-gradient(180deg, #4e5d68, #647582, #929fab); }                /* 极致轻薄（上深下浅） */
+.g-hey       { --grad: linear-gradient(90deg, #fd9f59, #f487a3, #c488c8, #81c4fd); }        /* 嘿 Siri */
+.g-portrait  { --grad: linear-gradient(180deg, #8846aa, #b93886); }                         /* 美美写照 */
+.g-look      { --grad: linear-gradient(97deg, #0096ff, #bb64ff 42%, #f2416b 74%, #eb7500); } /* 都来看我 */
+.t-gradient.g-thin, .g-thin .t-gradient { font-weight: 400; }
 .t-dim     { color: var(--text-dim); }
 .t-on-surface { color: var(--text-on-surface); }
 /* 强调色块（.s-accent / .s-accent-soft）上的文字。Bento 的 highlight 格必须用它 ——
