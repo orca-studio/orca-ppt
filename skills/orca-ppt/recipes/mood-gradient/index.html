@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 性格渐变</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/bento-type.css">
+  <link rel="stylesheet" href="../../runtime/palettes/porcelain.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 版式 standard
+     纯展示稿：苹果官网那种字 —— 一族字体从细到粗分层、标题拉满说明压小、大字走一道渐变，再把渐变按性格分成四种。
+     主题 bento-type（Inter + 思源黑体，标题 600 / 副标题 500 / 正文 400 / 辅助 300）+ 配色 porcelain。
+     渐变字用 tokens.css 的性格渐变（.g-*），一页一组，其余黑白灰。
+     转场计划
+1→2  关系：黑底的字体页换成白底的反差页，换一个讲法                      手法：遮挡剪辑   方向：up（色块用 surface-2，和下一页的整页白面板同色）
+2→3  关系：白面板不动，同一个位置的大字和说明换成另一句                  手法：原地替换   替换：hero、note
+3→4  关系：一道渐变分成四种性格 —— 整页白面板收成四张性格卡            手法：一变多     键：mood
+4→5  关系：第一张卡「高能猛进」推进去，成了它自己的一页                  手法：放大进元素内部（in）   元素：power
+5→6  关系：同一个版式，下一种性格                                        手法：元素交接   方向：left   交接：prod、word、note
+6→7  关系：同上                                                          手法：元素交接   方向：left
+7→8  关系：同上                                                          手法：元素交接   方向：left
+8→9  关系：「超拉风」三个字缩进七组渐变色卡里它那一行                    手法：共享元素   共享：wind
+-->
+<div class="slides">
+<section data-hold="3">
+  <div class="s-ink" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+  <p class="t-display t-on-surface" style="left:120px; top:330px; width:1680px; text-align:center;">一体成型机身，<br>锻造一身强悍。</p>
+  <p class="t-label t-on-surface" style="left:120px; top:740px; width:1680px; text-align:center;">锻造铝金属一体成型机身，散热更出色，也更经得起日常磕碰。</p>
+</section>
+
+<section data-st="mask" data-st-direction="up" data-st-mask-color="surface-2" data-auto-animate data-hold="3">
+  <div class="s-surface-2" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+  <p class="t-label t-dim" style="left:120px; top:250px; width:1680px; text-align:center;">AI</p>
+  <p data-swap="hero" class="t-display" style="left:120px; top:330px; width:1680px; text-align:center;"><span class="t-gradient">从头打造芯片，</span><br><span class="t-gradient">为 AI 精心构建。</span></p>
+  <p data-swap="note" class="t-copy" style="left:560px; top:730px; width:800px; text-align:center;">搭载 M5 的 MacBook Air，让学生、小企业主和创意人在日常工作里用上各种 AI 功能，同时守好隐私。无论在 Mac 上跑大语言模型，还是氛围编程，效率始终在线。</p>
+</section>
+
+<section data-auto-animate data-hold="3">
+  <div class="s-surface-2" data-split="mood" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+  <p data-swap="hero" class="t-display" style="left:120px; top:418px; width:1680px; text-align:center;"><span class="t-gradient g-look">为 Apple 智能预备好</span></p>
+  <p data-swap="note" class="t-copy" style="left:560px; top:730px; width:800px; text-align:center;">Apple 智能推出时间依监管部门审批情况而定。</p>
+</section>
+
+<section data-st="split" data-st-split="mood" data-hold="4">
+  <div class="s-surface-2" data-split="mood" data-zoom="power" style="left:120px; top:80px; width:830px; height:450px;"></div>
+  <div class="s-surface-2" data-split="mood" style="left:970px; top:80px; width:830px; height:450px;"></div>
+  <div class="s-surface-2" data-split="mood" style="left:120px; top:550px; width:830px; height:450px;"></div>
+  <div class="s-surface-2" data-split="mood" style="left:970px; top:550px; width:830px; height:450px;"></div>
+  <p class="t-h2" style="left:120px; top:170px; width:830px; text-align:center;">iPad Pro</p>
+  <p class="t-h1" style="left:120px; top:250px; width:830px; text-align:center;"><span class="t-gradient g-power-1">高能</span><span class="t-gradient g-power-2">猛进</span></p>
+  <p class="t-copy" style="left:200px; top:380px; width:670px; text-align:center;"><b>撞色直给。</b>橙黄撞上深蓝，一眼就有力量。</p>
+  <p class="t-h2" style="left:970px; top:170px; width:830px; text-align:center;">iPhone Air</p>
+  <p class="t-h1" style="left:970px; top:250px; width:830px; text-align:center;"><span class="t-gradient g-thin">极致轻薄</span></p>
+  <p class="t-copy" style="left:1050px; top:380px; width:670px; text-align:center;"><b>上深下浅。</b>灰蓝往下渐亮，字也跟着变轻。</p>
+  <p class="t-h2" style="left:120px; top:640px; width:830px; text-align:center;">iPhone 17</p>
+  <p class="t-h1" style="left:120px; top:720px; width:830px; text-align:center;"><span class="t-gradient g-spectrum">神通妙彩</span></p>
+  <p class="t-copy" style="left:200px; top:850px; width:670px; text-align:center;"><b>梦幻光谱。</b>紫、蓝、绿横着铺开，浪漫又不俗。</p>
+  <p class="t-h2" style="left:970px; top:640px; width:830px; text-align:center;">iPad Air</p>
+  <p class="t-h1" style="left:970px; top:720px; width:830px; text-align:center;"><span class="t-gradient g-wind">超拉风</span></p>
+  <p class="t-copy" style="left:1050px; top:850px; width:670px; text-align:center;"><b>深海渐变。</b>两档蓝上深下浅，冷静里带一点飞扬。</p>
+</section>
+
+<section data-st="zoom-into" data-st-direction="in" data-st-from="power" data-hold="3">
+  <div class="s-ink" style="left:0px; top:0px; width:1920px; height:1080px; border-radius:0;"></div>
+  <p data-carry="prod" class="t-h2 t-on-surface" style="left:120px; top:280px; width:1680px; text-align:center;">iPad Pro</p>
+  <p data-carry="word" class="t-display" style="left:120px; top:370px; width:1680px; text-align:center;"><span class="t-gradient g-power-1">高能</span><span class="t-gradient g-power-2">猛进</span></p>
+  <p data-carry="note" class="t-copy t-on-surface" style="left:460px; top:640px; width:1000px; text-align:center;"><b>撞色直给。</b>橙黄撞上深蓝，一眼就有力量。</p>
+</section>
+
+<section data-st="carry" data-st-direction="left" data-hold="3">
+  <p data-carry="prod" class="t-h2" style="left:120px; top:280px; width:1680px; text-align:center;">iPhone Air</p>
+  <p data-carry="word" class="t-display" style="left:120px; top:370px; width:1680px; text-align:center;"><span class="t-gradient g-thin">极致轻薄</span></p>
+  <p data-carry="note" class="t-copy" style="left:460px; top:640px; width:1000px; text-align:center;"><b>上深下浅。</b>灰蓝往下渐亮，字也跟着变轻。</p>
+</section>
+
+<section data-st="carry" data-st-direction="left" data-hold="3">
+  <p data-carry="prod" class="t-h2" style="left:120px; top:280px; width:1680px; text-align:center;">iPhone 17</p>
+  <p data-carry="word" class="t-display" style="left:120px; top:370px; width:1680px; text-align:center;"><span class="t-gradient g-spectrum">神通妙彩</span></p>
+  <p data-carry="note" class="t-copy" style="left:460px; top:640px; width:1000px; text-align:center;"><b>梦幻光谱。</b>紫、蓝、绿横着铺开，浪漫又不俗。</p>
+</section>
+
+<section data-st="carry" data-st-direction="left" data-auto-animate data-hold="3">
+  <p data-carry="prod" class="t-h2" style="left:120px; top:280px; width:1680px; text-align:center;">iPad Air</p>
+  <!-- 下一页它缩进色卡、左对齐：这里不靠 text-align 居中（对齐方式不会过渡，第一帧就跳到左边），按字宽算 left：3 字 × 160 = 480，960 − 240 -->
+  <p data-carry="word" data-id="wind" class="t-display" style="left:720px; top:370px;"><span class="t-gradient g-wind">超拉风</span></p>
+  <p data-carry="note" class="t-copy" style="left:460px; top:640px; width:1000px; text-align:center;"><b>深海渐变。</b>两档蓝上深下浅，冷静里带一点飞扬。</p>
+</section>
+
+<section data-auto-animate data-hold="5">
+  <p class="t-h1" style="left:120px; top:80px;">七组渐变</p>
+  <p class="t-h1" style="left:120px; top:200px;"><span class="t-gradient g-power-1">高能</span><span class="t-gradient g-power-2">猛进</span></p>
+  <div class="s-grad g-power-1" style="left:520px; top:208px; width:140px; height:32px; border-radius:16px 16px 0 0;"></div>
+  <div class="s-grad g-power-2" style="left:520px; top:240px; width:140px; height:32px; border-radius:0 0 16px 16px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:222px;">两段 · 斜向</p>
+  <p class="t-label t-dim" style="left:960px; top:222px;">#F06620 → #EEB355 ｜ #164BC5 → #7BAED1</p>
+  <p class="t-h1" style="left:120px; top:312px;"><span class="t-gradient g-spectrum">神通妙彩</span></p>
+  <div class="s-grad g-spectrum" style="left:520px; top:320px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:334px;">横向</p>
+  <p class="t-label t-dim" style="left:960px; top:334px;">#A07AC7 → #8580C7 → #7189BC → #659955</p>
+  <p data-id="wind" class="t-h1" style="left:120px; top:424px;"><span class="t-gradient g-wind">超拉风</span></p>
+  <div class="s-grad g-wind" style="left:520px; top:432px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:446px;">竖向</p>
+  <p class="t-label t-dim" style="left:960px; top:446px;">#024F97 → #1D6EB6</p>
+  <p class="t-h1" style="left:120px; top:536px;"><span class="t-gradient g-thin">极致轻薄</span></p>
+  <div class="s-grad g-thin" style="left:520px; top:544px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:558px;">竖向 · 上深下浅</p>
+  <p class="t-label t-dim" style="left:960px; top:558px;">#4E5D68 → #647582 → #929FAB</p>
+  <p class="t-h1" style="left:120px; top:648px;"><span class="t-gradient g-hey">嘿 Siri</span></p>
+  <div class="s-grad g-hey" style="left:520px; top:656px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:670px;">横向</p>
+  <p class="t-label t-dim" style="left:960px; top:670px;">#FD9F59 → #F487A3 → #C488C8 → #81C4FD</p>
+  <p class="t-h1" style="left:120px; top:760px;"><span class="t-gradient g-portrait">美美写照</span></p>
+  <div class="s-grad g-portrait" style="left:520px; top:768px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:782px;">竖向</p>
+  <p class="t-label t-dim" style="left:960px; top:782px;">#8846AA → #B93886</p>
+  <p class="t-h1" style="left:120px; top:872px;"><span class="t-gradient g-look">都来看我</span></p>
+  <div class="s-grad g-look" style="left:520px; top:880px; width:140px; height:64px;"></div>
+  <p class="t-label t-dim" style="left:720px; top:894px;">斜向 97°</p>
+  <p class="t-label t-dim" style="left:960px; top:894px;">#0096FF → #BB64FF → #F2416B → #EB7500</p>
+</section>
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
