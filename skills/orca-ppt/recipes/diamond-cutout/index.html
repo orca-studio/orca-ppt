@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 菱形镂空</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/grove.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 grove，版式 standard）
+参考：抖音 @感觉鹿PPT《PPT屎盆子镶金边之菱形！》。
+做法照原片：一个菱形（正方形转 45°）复制几份，沿对角线排成一条斜带、边对边留一道等宽的缝，有几块伸出画外；
+整页矩形「合并形状 → 剪除」掉它们，得到一层带菱形窗的蒙版：白色、透明度 20%、无线条、加阴影（.s-cutout，opacity 0.8）。
+照片置于底层铺满整页，从菱形窗里清楚地透出来；蒙版左上的大片白上写标题和正文。
+每页进来：照片「放大/缩小」到 150%，持续 8 秒，和进页同时开始（data-anim="grow 150% 8s"）。蒙版和字不动。
+菱形的路径：中心 (cx, cy)、半对角线 h，一段 M 上顶点 → 右 → 下 → 左。相邻两块中心横竖各差 d，缝宽 = (d − h)·√2。
+封面是原片的排法（h 345、d 365，缝约 28）：五块沿右下的斜带排开；第 2、3 页是它整组水平 / 上下翻转；
+第 4 页四块小一号拼成一个大菱形；第 5 页两排交错铺满底边；结尾蒙版换成深林绿（--cutout: var(--surface)），四块小菱形居中。
+1→2 … 5→6  关系：换一个环节，同一套手法换一种排法            手法：直切 + 页内放大
+示例内容：品牌名和文案是占位，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：原片的排法，五块菱形沿右下的斜带排开，两块出画；字在左上的大片白里 -->
+  <section data-hold="9" data-page="cover">
+    <img src="art/tea-terraces.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1310 -353L1655 -8L1310 337L965 -8ZM1675 12L2020 357L1675 702L1330 357ZM1310 377L1655 722L1310 1067L965 722ZM945 742L1290 1087L945 1432L600 1087ZM1675 742L2020 1087L1675 1432L1330 1087Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:160px; top:220px;">MISTY TEA · 2026</p>
+    <p class="t-display t-accent" style="left:160px; top:290px;">雾里茶山</p>
+    <p class="t-body" style="left:160px; top:520px; width:520px;">海拔九百米的山坳，一年两百多天起雾。茶从雾里长出来，也在雾里采、在雾里焙。</p>
+    <p class="t-label t-accent" style="left:160px; top:820px;">品牌介绍 · 春茶季</p>
+    <p class="t-label t-accent" style="left:160px; top:860px;">2026.04</p>
+  </section>
+
+  <!-- 2　产地：封面整组水平翻转，菱形在左、字在右 -->
+  <section data-hold="9">
+    <img src="art/tea-ridge.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM610 -353L955 -8L610 337L265 -8ZM245 12L590 357L245 702L-100 357ZM610 377L955 722L610 1067L265 722ZM975 742L1320 1087L975 1432L630 1087ZM245 742L590 1087L245 1432L-100 1087Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:1240px; top:240px;">01 · ORIGIN</p>
+    <p class="t-display t-accent" style="left:1240px; top:310px;">云中坳</p>
+    <p class="t-body" style="left:1240px; top:540px; width:540px;">三面是山，一面朝东。早上的太阳先晒到茶园，雾到中午才散。</p>
+  </section>
+
+  <!-- 3　采摘：封面整组上下翻转，菱形在右上、缝压到上半；字在左下 -->
+  <section data-hold="9">
+    <img src="art/tea-picking.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1310 743L1655 1088L1310 1433L965 1088ZM1675 378L2020 723L1675 1068L1330 723ZM1310 13L1655 358L1310 703L965 358ZM945 -352L1290 -7L945 338L600 -7ZM1675 -352L2020 -7L1675 338L1330 -7Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:160px; top:540px;">02 · PICKING</p>
+    <p class="t-display t-accent" style="left:160px; top:610px;">一芽两叶</p>
+    <p class="t-body" style="left:160px; top:820px; width:600px;">清明前后十天，只采最嫩的那一截，露水干了再下山。</p>
+  </section>
+
+  <!-- 4　工艺：四块小一号，拼成一个大菱形放在右边，中间一道十字缝 -->
+  <section data-hold="9">
+    <img src="art/tea-firing.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1500 -40L1780 240L1500 520L1220 240ZM1800 260L2080 540L1800 820L1520 540ZM1500 560L1780 840L1500 1120L1220 840ZM1200 260L1480 540L1200 820L920 540Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:160px; top:340px;">03 · CRAFT</p>
+    <p class="t-display t-accent" style="left:160px; top:410px;">慢焙</p>
+    <p class="t-body" style="left:160px; top:620px; width:440px;">摊青、杀青、揉捻、烘干，四道工序全靠手，一锅只炒两斤。</p>
+  </section>
+
+  <!-- 5　品鉴：两排菱形交错铺满底边，像一排山；字在上面一栏 -->
+  <section data-hold="9">
+    <img src="art/tea-cup.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM320 790L620 1090L320 1390L20 1090ZM960 790L1260 1090L960 1390L660 1090ZM1600 790L1900 1090L1600 1390L1300 1090ZM0 470L300 770L0 1070L-300 770ZM640 470L940 770L640 1070L340 770ZM1280 470L1580 770L1280 1070L980 770ZM1920 470L2220 770L1920 1070L1620 770Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:160px; top:130px;">04 · TASTING</p>
+    <p class="t-display t-accent" style="left:160px; top:190px;">一杯山</p>
+    <p class="t-body" style="left:1000px; top:200px; width:720px;">八十度的水，三克茶，等一分钟。叶子在杯里慢慢立起来，像回到了山上。</p>
+  </section>
+
+  <!-- 6　结尾：夜景配深色蒙版（--cutout 换成 --surface），四块小菱形居中，字在下面 -->
+  <section data-hold="9">
+    <img src="art/tea-night.webp" alt="" data-anim="grow 150% 8s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8; --cutout:var(--surface);">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM960 -10L1150 180L960 370L770 180ZM1170 200L1360 390L1170 580L980 390ZM960 410L1150 600L960 790L770 600ZM750 200L940 390L750 580L560 390Z"/></svg>
+    </div>
+    <p class="t-h1 t-on-surface" style="left:560px; top:840px; width:800px; text-align:center;">谢谢品鉴</p>
+    <p class="t-label t-on-surface" style="left:560px; top:940px; width:800px; text-align:center;">MISTY TEA · 2026</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

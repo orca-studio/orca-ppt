@@ -218,8 +218,8 @@ PowerPoint 里的做法是「矩形 + 文本框 → 合并形状 · 剪除 → �
 
 ### 形状镂空（`.s-cutout`）
 
-整页照片上盖一层半透明的白，几块形状（泪滴、圆、拱门）从里面剪掉，照片只从洞里清楚地透出来，字写在蒙版上。
-PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 → 填白、透明度 15%、无线条、阴影模糊 10 磅」。完整写法照抄同款 `teardrop-cutout` 的样稿：
+整页照片上盖一层半透明的白，几块形状（泪滴、菱形、圆、拱门）从里面剪掉，照片只从洞里清楚地透出来，字写在蒙版上。
+PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 → 填白、透明度 15%、无线条、阴影模糊 10 磅」。完整写法照抄同款 `teardrop-cutout` 的样稿（一串斜排的菱形看 `diamond-cutout`）：
 
 ```html
 <img src="art/forest.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
