@@ -20,6 +20,7 @@
 | `noir.css` | 近黑底 + 一种饱和橙撞色，纹理大图撑场面；Inter 400 细标题、收紧字距，小标签不转大写，小圆角。默认配色 `ember` | 公众号「妙想Design」版式分享 vol21（同款 `recipes/black-orange`） |
 | `split.css` | 白纸 + 纯黑整块 + 一种荧光绿，黑块在页与页之间变形成分屏；Anton 压缩超粗标题和数字（中文落苹方粗体）+ Inter，圆角全零，`.t-tag` 压缩粗小字。默认配色 `lime` | 公众号「妙想Design」版式分享（同款 `recipes/black-white-split`） |
 | `bento.css` | 苹果官网式 bento 卡片墙：浅灰底 + 白卡 + 纯黑卡，圆角统一 28、卡片间距统一 20（apple.com 实测）；Inter 600 收紧字距（中文落苹方），`.s-ink` 纯黑卡、`.t-copy` 会换行的说明小字、`.s-cell` 底色卡、`.s-smooth` squircle 圆角。默认配色 `porcelain` | 抖音 · PT老农《为什么苹果的卡片很高级》 + apple.com.cn 实测 |
+| `bento-type.css` | 和 bento 同一套圆角底色，换的是字：一族字体按字重分层（标题 600 / 副标题 500 / 正文 400 / 辅助 300），标题拉满、`.t-copy` 说明压到 20px；Inter + 思源黑体（中文不落苹方），`.s-ink` 纯黑、`.s-grad` 渐变色块。默认配色 `porcelain` | apple.com.cn 实测字重 + 一篇讲苹果「高级感」的笔记（同款 `recipes/mood-gradient`） |
 
 ## 使用主题
 

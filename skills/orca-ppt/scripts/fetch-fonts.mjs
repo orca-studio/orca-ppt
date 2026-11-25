@@ -32,7 +32,8 @@ const FAMILIES = [
   'Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700',
   'Instrument+Serif:ital@0;1',
   'JetBrains+Mono:wght@400;500',
-  'Inter:wght@400;500;600;700',
+  // 300 给 Bento Type 的辅助小字（Light）
+  'Inter:wght@300;400;500;600;700',
   'Cormorant+Garamond:wght@400;500;600',
   'Work+Sans:wght@400;500;600',
   'Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,800;6..96,900',
@@ -51,7 +52,16 @@ const FAMILIES = [
 ]
 
 /**
- * 只留这两个子集。中文不走这些字体(它们根本没有中文字形),交给退路里的 PingFang;
+ * 中文字体:Google 把它切成一百来个按字符范围分的小文件,全留 ——
+ * 每片带 unicode-range,页面用到哪些字浏览器才下哪几片。可变字体,一份覆盖整个字重区间。
+ */
+const CJK_FAMILIES = [
+  // 思源黑体(Bento Type 主题):中文也按字重分层,不落苹方
+  'Noto+Sans+SC:wght@300..700',
+]
+
+/**
+ * 西文字体只留这两个子集。中文不走这些字体(它们根本没有中文字形),交给退路里的 PingFang;
  * 西里尔、希腊、越南语我们的稿子用不到,拖进来只是白占体积。
  */
 const SUBSETS = new Set(['latin', 'latin-ext'])
@@ -67,13 +77,17 @@ async function fetchText(url) {
   return response.text()
 }
 
-/** 把 Google 回的 css 拆成一个个 @font-face,带上它前面那行 `/* latin *\/` 注释。 */
+/**
+ * 把 Google 回的 css 拆成一个个 @font-face,带上它前面那行 `/* latin *\/` 注释。
+ * 中文分片前面没有注释,子集名取文件名里的分片号(`….12.woff2` → `12`)。
+ */
 function parseFaces(css) {
   const faces = []
-  const pattern = /\/\*\s*([\w-]+)\s*\*\/\s*(@font-face\s*\{[^}]*\})/g
+  const pattern = /(?:\/\*\s*([\w-]+)\s*\*\/\s*)?(@font-face\s*\{[^}]*\})/g
   let match
   while ((match = pattern.exec(css)) !== null) {
-    faces.push({ subset: match[1], block: match[2] })
+    const chunk = match[2].match(/\.(\d+)\.woff2\)/)?.[1]
+    faces.push({ subset: match[1] ?? (chunk ? `part-${chunk}` : 'unknown'), block: match[2] })
   }
   return faces
 }
@@ -98,11 +112,12 @@ async function main() {
   let downloaded = 0
   let reused = 0
 
-  for (const spec of FAMILIES) {
+  const specs = [...FAMILIES.map((spec) => ({ spec, cjk: false })), ...CJK_FAMILIES.map((spec) => ({ spec, cjk: true }))]
+  for (const { spec, cjk } of specs) {
     const url = `https://fonts.googleapis.com/css2?family=${spec}&display=swap`
     const css = await fetchText(url)
-    const faces = parseFaces(css).filter((face) => SUBSETS.has(face.subset))
-    if (faces.length === 0) throw new Error(`${spec} 一个 latin 子集都没取到,查询串写错了?`)
+    const faces = parseFaces(css).filter((face) => cjk || SUBSETS.has(face.subset))
+    if (faces.length === 0) throw new Error(`${spec} 一个子集都没取到,查询串写错了?`)
 
     for (const face of faces) {
       const family = field(face.block, 'font-family')
@@ -113,7 +128,7 @@ async function main() {
       if (!source) throw new Error(`${family} 没拿到 woff2 —— UA 没生效?`)
 
       // 文件名要能看懂,也要唯一:同一家族的正体/斜体、不同字重会落到不同文件。
-      const name = `${slug(family)}-${style}-${slug(weight)}-${face.subset}.woff2`
+      const name = `${slug(family)}-${style}-${slug(weight)}-${slug(face.subset)}.woff2`
       const file = join(OUT, name)
       if (existsSync(file)) {
         reused += 1
@@ -148,8 +163,9 @@ async function main() {
     ' *   node scripts/fetch-fonts.mjs',
     ' *',
     ' * 主题 @import 它,而不是 @import Google Fonts:断网也能放映,录制首帧也确定。',
-    ' * 每个 @font-face 都带 unicode-range,只认拉丁字形 —— 中文会落到主题 --font 退路链',
-    ' * 末尾的 PingFang,两边都拿到确定的字形,中英混排时版面不会跳。',
+    ' * 每个 @font-face 都带 unicode-range:西文字体只认拉丁字形,中文落到主题 --font 退路链',
+    ' * 里的中文字体(思源黑体,或者末尾的 PingFang),两边都拿到确定的字形,中英混排时版面不会跳。',
+    ' * 思源黑体切成一百来片,页面用到哪些字才下哪几片。',
     ' */',
     '',
   ].join('\n')

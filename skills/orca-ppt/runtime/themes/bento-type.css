@@ -1,0 +1,38 @@
+/* 主题：Bento Type（苹果风字重）
+ * 标签：premium
+ * 一句话：产品发布、品牌宣传 —— 苹果官网那种字：一族字体从细到粗分层，标题拉满、说明压到极小，大字走一道渐变
+ * 默认配色：porcelain
+ * 在 tokens.css 之后引入。规则见 references/themes.md。
+ *
+ * 和 bento 同一套圆角、底色（apple.com 实测：圆角 28、卡片间距 20），区别在字：
+ *   英文 Inter、中文思源黑体（Noto Sans SC），中文也按字重分层，不落苹方；
+ *   层级靠字重拉开 —— 标题 600（官网大标题实测一律 Semibold）、副标题 500、正文 400、辅助小字 300。
+ *   大小反差靠选字号档位：标题用 .t-display，说明用 .t-copy（20px），中间几档少用。
+ *   渐变字配 tokens.css 的性格渐变（.g-*），一页只有一组，其余黑白灰。
+ *
+ * 新增类：
+ *   .s-ink     纯黑卡片 / 整页黑底，颜色从 --surface 推出来、亮度压到 0，圆角同 .s-surface-2
+ *   .t-copy    极小的说明文字：20px 常规、行高 1.6、暗色、按宽度自然换行（要写 width）；句首的引子包 <b> 加粗
+ *   .s-grad    渐变色块：和渐变字同一道渐变（性格渐变 .g-* 写在它或外层上），用在色卡、色条
+ */
+@import url("../fonts/fonts.css");
+
+:root {
+  --radius-s: 16px;
+  --radius-m: 28px;
+  --radius-l: 28px;
+
+  --font: "Inter", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+}
+
+.t-display { font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.t-metric { font-weight: 600; letter-spacing: -0.045em; }
+.t-h1 { font-weight: 600; letter-spacing: -0.02em; }
+.t-h2 { font-weight: 500; letter-spacing: -0.01em; }
+.t-body { font-weight: 400; }
+.t-label { font-weight: 300; letter-spacing: 0; text-transform: none; line-height: 1.35; }
+
+.s-ink { background: oklch(from var(--surface) 0 0 0); border-radius: var(--radius-m); }
+.t-copy { font-size: 20px; font-weight: 400; line-height: 1.6; color: var(--text-dim); white-space: normal; }
+.t-copy b { font-weight: 600; }
+.s-grad { background: var(--grad, linear-gradient(var(--grad-angle, 90deg), var(--grad-a, var(--accent)), var(--grad-b, var(--accent-soft)) 55%, var(--grad-c, var(--surface)))); border-radius: var(--radius-s); }
