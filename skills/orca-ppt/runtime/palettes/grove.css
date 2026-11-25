@@ -1,0 +1,30 @@
+/* 配色：林荫
+ * 一句话：整页风景照上压一层半透明的白，照片只从镂空里透出来；标题用深林绿，正文灰。浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          近白                  --surface     深林绿（整页深色形状、深面板）
+ *   --surface-2   纯白（镂空蒙版、白卡片） --accent      林绿（小色块、圆点）
+ *   --accent-soft 深苔绿（高亮底）
+ *   --text / --text-dim  墨绿黑 / 灰
+ *   --text-on-surface    近白（深林绿上的文字）
+ *   --text-on-accent     白（林绿上的文字）
+ *   --accent-text        深林绿（白蒙版上的大标题、署名）
+ *
+ * 为「泪滴镂空」配的：蒙版是 85% 的白，字压在蒙版上，照片里的绿和标题的深林绿同一色相。
+ * 可以互变的颜色：accent ↔ accent-soft（同是绿）。surface（深绿）和 surface-2（纯白）明度差太大，不能互变。
+ * 背景是浅色：满屏深色用整页形状（themes.md「浅色主题的注意事项」）。
+ */
+
+:root {
+  --bg: #f4f6f2;
+  --surface: #12361f;
+  --surface-2: #ffffff;
+  --text: #1c2a21;
+  --text-dim: #56625a;
+  --text-on-surface: #eef4ee;
+  --accent: #2f7a45;
+  --accent-soft: #3d6b4c;
+  --text-on-accent: #ffffff;
+  --accent-text: #0f4a2a;
+}

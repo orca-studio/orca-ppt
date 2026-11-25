@@ -44,6 +44,7 @@
 | `apple-bento` | 苹果卡片 | 产品发布、功能亮点、宣传短片：苹果官网式 bento 卡片墙（圆角统一 28、间距统一 20），拼贴封面里的缩略卡片墙放大成整页，黑卡墙从下往上扫上来，再收成半屏黑白、钻进一张卡里长出主图 | [apple-bento/RECIPE.md](apple-bento/RECIPE.md) |
 | `number-split` | 数字拆分 | 章节过渡页、目录分节：倾斜的大数字把整页色块切开，数字留白、右边色块压在照片上写标题，整组自右侧飞入；0–9 和问号的形状在 `shapes.json` 里现成 | [number-split/RECIPE.md](number-split/RECIPE.md) |
 | `trapezoid-morph` | 梯形变形 | 产品发布、荣誉展示、能力分级：同一个梯形当展示台、叠成台阶、转成放大镜的光束、竖成悬浮产品的光柱，一路变过去 | [trapezoid-morph/RECIPE.md](trapezoid-morph/RECIPE.md) |
+| `teardrop-cutout` | 泪滴镂空 | 封面、章节页、目的地介绍：整页照片上压一层半透明的白，四个泪滴大小错落地挖开，照片只从泪滴里透出来并缓慢放大 | [teardrop-cutout/RECIPE.md](teardrop-cutout/RECIPE.md) |
 | `torn-paper` | 撕纸效果 | 国风封面、章节页、文旅介绍：纸卷把整页插画的左边撕开一大块浅色纸，标题写在纸上；换画时纸卷跟着卷回一截、再撕开，收尾卷回画外 | [torn-paper/RECIPE.md](torn-paper/RECIPE.md) |
 | `sunset-poster` | 杀死比尔转场 | 城市名片、旅行开场、地方宣传：白天实景被落下的天空和升起的水面夹没，楼群站到落日前变成《杀死比尔》式海报，再拉开幕布换下一座城市；海报页飞鸟和水波一直在动 | [sunset-poster/RECIPE.md](sunset-poster/RECIPE.md) |
 | `mood-gradient` | 性格渐变 | 产品发布、品牌宣传、讲高级感：一族字体按字重分层、标题拉满说明压小，一道渐变的白面板分成四张性格卡，钻进一张卡逐个讲，最后一张的大字缩进七组渐变色卡 | [mood-gradient/RECIPE.md](mood-gradient/RECIPE.md) |

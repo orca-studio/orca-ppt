@@ -2249,11 +2249,12 @@
   //   fade 淡入 / rise 上浮 / zoom 弹出 / fly 方向 飞入 / wipe 方向 擦除 / trail 方向 拖影飞入 / shine 擦亮 / out 淡出
   //   spin 回旋（转一圈由小长大）/ emerge 升起（飞入 + 遮罩：从自己的底边里升上来）
   //   ink 墨晕（一团墨从中心或某一边洇开，洇到哪元素露到哪）
+  //   grow 放大/缩小（强调：元素一直在，绕中心缩放到「尺寸」，停在那里；尺寸写百分比，默认 150%）
   //   方向是「从哪边来」：fly right 从右边飞进来，wipe left 从左往右擦出来。
   // 点击分步（data-step="n"）：写了的元素（或它所在的组）等第 n 次按翻页键才动，没写的是第 0 步，进页自己动。
   //   放映时每一步放完停住，按键放下一步；全部放完再按才翻页。录制没人按键，步与步之间空 STEP_GAP 秒连着放。
   const STEP_GAP = 0.6;
-  const ANIM_DUR = { fade: 0.5, rise: 0.6, zoom: 0.5, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6 };
+  const ANIM_DUR = { fade: 0.5, rise: 0.6, zoom: 0.5, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6, grow: 2 };
   const ANIM_DIR = { fly: "down", wipe: "left", trail: "right" };
   const TRAIL = [0.45, 0.28, 0.14]; // 拖影：每份副本的不透明度，越往后越淡
   const TRAIL_LAG = 0.05;           // 拖影：副本之间错开的秒数
@@ -2265,19 +2266,21 @@
   const stepOf = (el) => Math.max(0, Math.round(+el.closest("[data-step]")?.dataset.step || 0));
   function parseAnims(el) {
     return el.dataset.anim.split(";").map((s) => s.trim()).filter(Boolean).map((s) => {
-      const a = { kind: null, dir: null, at: 0, dur: null };
+      const a = { kind: null, dir: null, at: 0, dur: null, size: null };
       for (const tok of s.split(/\s+/)) {
         if (tok in VECTOR) a.dir = tok;
         else if (tok.startsWith("@")) a.at = +tok.slice(1);
         else if (/^\d*\.?\d+s$/.test(tok)) a.dur = +tok.slice(0, -1);
+        else if (/^\d*\.?\d+%$/.test(tok)) a.size = +tok.slice(0, -1) / 100;
         else a.kind = tok;
       }
-      if (!(a.kind in ANIM_DUR) || !Number.isFinite(a.at)) {
+      if (!(a.kind in ANIM_DUR) || !Number.isFinite(a.at) || (a.size !== null && (a.kind !== "grow" || !(a.size > 0)))) {
         console.error(`[orca-transition-skill] data-anim 读不懂：「${s}」，可选：${Object.keys(ANIM_DUR).join(" / ")}，写成「效果 方向 时长 @开始」`);
         return null;
       }
       a.dur ??= ANIM_DUR[a.kind];
       a.dir ??= ANIM_DIR[a.kind] ?? null;
+      if (a.kind === "grow") a.size ??= 1.5;
       // 拖影最后一份副本落地后还要淡掉
       a.len = a.dur + (a.kind === "trail" ? TRAIL.length * TRAIL_LAG + 0.25 : 0);
       return a;
@@ -2365,6 +2368,11 @@
         tl.fromTo(el, { "--ink": 0 }, { "--ink": reach, duration: d, ease: "power1.inOut" }, at);
         break;
       }
+      case "grow":
+        // PowerPoint「放大/缩小」（强调）：元素进页就在，绕自己的中心匀速缩放到 a.size，放完停在那个大小。
+        // 整页底图写一个长时长（10s）就是镂空里的画面缓慢推近；两头不缓，画面一直在动、不会停顿
+        tl.fromTo(el, { scale: 1 }, { scale: a.size, duration: d, ease: "none", transformOrigin: "50% 50%" }, at);
+        break;
       case "emerge":
         // 飞入 + 遮罩：元素从自己的底边下面升上来，底边以下一直看不见（PowerPoint 里压一块和底色一样的矩形）。
         // 往下挪了几成，底下就裁掉几成，两者同一条缓动，看得见的部分底边钉在原处

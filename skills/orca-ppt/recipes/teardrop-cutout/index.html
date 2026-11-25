@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 泪滴镂空</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/grove.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 grove，版式 standard）
+参考：抖音 @感觉鹿PPT《用泪滴形状，做出PPT高级创意排版！》。
+做法照原片：四个泪滴（复制、旋转、水平 / 垂直翻转）尖角朝里拼成一组，大小错落；整页矩形「合并形状 → 剪除」掉它们，
+得到一层带洞的蒙版：白色、透明度 15%、无线条、阴影模糊 10 磅（.s-cutout，opacity 0.85）。
+风景照置于底层铺满整页，只从洞里清楚地透出来；蒙版上写标题和说明。
+每页进来：照片「放大/缩小」到 150%，持续 10 秒，和进页同时开始（data-anim="grow 150% 10s"）。蒙版和字不动。
+泪滴的路径：尖角 (x, y)、半径 r、尖角朝向，一段 M 尖角 → 竖边 → 270° 的大弧 → 回到尖角。
+封面是原片的四片（十字中心 1155 495，缝 30）；第 2、3 页是它整组水平 / 上下翻转；第 4 页四片一样大；
+第 5 页只留一大一小两片；结尾蒙版换成深林绿（--cutout: var(--surface)）。
+1→2 … 5→6  关系：换一站，同一套手法换一种排法            手法：直切 + 页内放大
+示例内容：地名和文案是占位，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：原片的四片泪滴，大小错落，十字缝在右半边 -->
+  <section data-hold="11" data-page="cover">
+    <img src="art/forest-sun.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1140 480L1140 359A121 121 0 1 0 1019 480ZM1170 480L1170 135A345 345 0 1 1 1515 480ZM1140 510L1140 739A229 229 0 1 1 911 510ZM1170 510L1170 1010A500 500 0 1 0 1670 510Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:120px; top:240px;">FOREST NOTES · 2026</p>
+    <p class="t-display t-accent" style="left:120px; top:320px;">林间漫游</p>
+    <p class="t-body" style="left:120px; top:540px; width:560px;">走进一片老林子，从溪水、晨雾、落叶，一路看到满天星空。</p>
+    <p class="t-label t-accent" style="left:120px; top:840px;">主讲人：林野研究组</p>
+    <p class="t-label t-accent" style="left:120px; top:880px;">2026.10.15</p>
+  </section>
+
+  <!-- 2　第 1 站：封面整组水平翻转，泪滴在左、字在右 -->
+  <section data-hold="11">
+    <img src="art/misty-lake.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM780 480L780 359A121 121 0 1 1 901 480ZM750 480L750 135A345 345 0 1 0 405 480ZM780 510L780 739A229 229 0 1 0 1009 510ZM750 510L750 1010A500 500 0 1 1 250 510Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:1320px; top:240px;">01 · DAWN</p>
+    <p class="t-display t-accent" style="left:1320px; top:320px;">晨雾湖</p>
+    <p class="t-body" style="left:1320px; top:540px; width:480px;">天亮前，雾贴着水面走，对岸的松林只剩一道剪影。</p>
+  </section>
+
+  <!-- 3　第 2 站：封面整组上下翻转，大泪滴在上、缝压低；字在左下 -->
+  <section data-hold="11">
+    <img src="art/waterfall.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1140 600L1140 721A121 121 0 1 1 1019 600ZM1170 600L1170 945A345 345 0 1 0 1515 600ZM1140 570L1140 341A229 229 0 1 0 911 570ZM1170 570L1170 70A500 500 0 1 1 1670 570Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:120px; top:560px;">02 · GORGE</p>
+    <p class="t-display t-accent" style="left:120px; top:640px;">谷底瀑布</p>
+    <p class="t-body" style="left:120px; top:840px; width:640px;">水从四十米高处落进潭里，雾气打湿两岸的苔藓。</p>
+  </section>
+
+  <!-- 4　第 3 站：四片一样大，拼成一朵端正的四叶，放在左边 -->
+  <section data-hold="11">
+    <img src="art/autumn-path.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM545 525L545 325A200 200 0 1 0 345 525ZM575 525L575 325A200 200 0 1 1 775 525ZM545 555L545 755A200 200 0 1 1 345 555ZM575 555L575 755A200 200 0 1 0 775 555Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:1120px; top:360px;">03 · AUTUMN</p>
+    <p class="t-display t-accent" style="left:1120px; top:440px;">秋天小径</p>
+    <p class="t-body" style="left:1120px; top:640px; width:640px;">白桦和枫树一起变色，落叶把土路铺成一条金色的线。</p>
+  </section>
+
+  <!-- 5　第 4 站：只留两片，一大一小，尖角隔着缝对上 -->
+  <section data-hold="11">
+    <img src="art/fern-dew.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1110 600L1110 180A420 420 0 1 1 1530 600ZM1080 630L1080 780A150 150 0 1 1 930 630Z"/></svg>
+    </div>
+    <p class="t-label t-dim" style="left:120px; top:200px;">04 · UNDERSTORY</p>
+    <p class="t-display t-accent" style="left:120px; top:280px;">苔与蕨</p>
+    <p class="t-body" style="left:120px; top:480px; width:640px;">低头看，林下才是最热闹的地方：每片新叶都挂着露水。</p>
+  </section>
+
+  <!-- 6　结尾：夜景配深色蒙版（--cutout 换成 --surface），四叶居中，字在下面 -->
+  <section data-hold="11">
+    <img src="art/night-forest.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.85; --cutout:var(--surface);">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM945 405L945 245A160 160 0 1 0 785 405ZM975 405L975 245A160 160 0 1 1 1135 405ZM945 435L945 595A160 160 0 1 1 785 435ZM975 435L975 595A160 160 0 1 0 1135 435Z"/></svg>
+    </div>
+    <p class="t-h1 t-on-surface" style="left:560px; top:800px; width:800px; text-align:center;">谢谢观看</p>
+    <p class="t-label t-on-surface" style="left:560px; top:900px; width:800px; text-align:center;">FOREST NOTES · 2026</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
