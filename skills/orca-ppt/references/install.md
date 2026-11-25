@@ -7,13 +7,13 @@
 同一块画布:用户和你看着同一份稿子、你改哪里画布就框出哪里、改错了能用 `undo` 退回去。
 桌面版通过 MCP 连接,下面是怎么连。
 
-这份文档也发布在 https://ppt.orca-studio.ai/connect-desktop.txt ,桌面版菜单「帮助 > 连接 AI 助手」
+这份文档也发布在 https://ppt.orca-studio.cn/connect-desktop.txt ,桌面版菜单「帮助 > 连接 AI 助手」
 给用户的那句话指向它。
 
 ## 连上桌面版
 
 1. **桌面版要开着。** MCP 跟着应用走,在 `http://127.0.0.1:6722/mcp`(Streamable HTTP,本机,无鉴权);
-   GET 它返回 406 就是在跑。没装就请用户从 https://ppt.orca-studio.ai 下载安装。
+   GET 它返回 406 就是在跑。没装就请用户从 https://ppt.orca-studio.cn 下载安装。
 2. **加 MCP**,名字一律 `orca-ppt`。改配置文件前先读原文件、留备份,只加这一条;
    要用户「批准 / 信任」的,让用户自己点,别改批准记录。
 
@@ -33,7 +33,7 @@
      「MCP 服务管理」,在「我的 MCP」里找到 `orca-ppt` 点「信任」→ 新建任务再用(旧任务里看不到工具)。
 
    - **其他助手**:在 MCP 设置里加,名字 `orca-ppt`,HTTP / Streamable HTTP,地址同上。
-     只支持 stdio 的接不上,如实告诉用户,改用浏览器工作台(https://ppt.orca-studio.ai/llms.txt)。
+     只支持 stdio 的接不上,如实告诉用户,改用浏览器工作台(https://ppt.orca-studio.cn/llms.txt)。
 
 3. **请用户重启你**(或新开会话 / 任务)。
 4. **验证**:调 `deck_status`,返回 `NO_DECK_OPEN` 或页数都算连上了。

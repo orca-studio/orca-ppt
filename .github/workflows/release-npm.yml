@@ -109,7 +109,7 @@ jobs:
           gh release create "$TAG" "$TGZ" orca-ppt.tgz SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Orca PPT $VERSION" \
-            --notes "Orca PPT ${VERSION}。把这句话发给 AI 助手：读 https://ppt.orca-studio.ai/llms.txt ，帮我装好 Orca PPT。或者自己装：\`npm install -g https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$TGZ\`，然后 \`orca-ppt serve\`。这一版不带桌面版安装包。"
+            --notes "Orca PPT ${VERSION}。把这句话发给 AI 助手：读 https://ppt.orca-studio.cn/llms.txt ，帮我装好 Orca PPT。或者自己装：\`npm install -g https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$TGZ\`，然后 \`orca-ppt serve\`。这一版不带桌面版安装包。"
           # 匿名下载回来对一遍摘要
           mkdir -p ../verify && cd ../verify
           curl -fsSL -o "$TGZ" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$TGZ"

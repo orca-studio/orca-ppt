@@ -150,7 +150,7 @@ Cursor 手动加进 `~/.cursor/mcp.json`:
 
 应用菜单「帮助 > 连接 AI 助手…」不给命令,给的是一句发给助手的话(读 `connect-desktop.txt`,自己连上)。
 各家怎么加 MCP、连不上怎么办写在 skill 的 `references/install.md`,官网构建时把它发布成
-`https://ppt.orca-studio.ai/connect-desktop.txt`。官网的 `llms.txt` 只装浏览器工作台(npm 包 + `orca-ppt` 命令),
+`https://ppt.orca-studio.cn/connect-desktop.txt`。官网的 `llms.txt` 只装浏览器工作台(npm 包 + `orca-ppt` 命令),
 不讲桌面版(2026-11-09)。
 
 **为什么是 HTTP 不是 stdio:** stdio 要在 agent 配置里写一条指向本仓 `dist` 的路径

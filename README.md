@@ -2,7 +2,7 @@
 
 **和 AI 一起，把想法做成演示稿。**
 
-[官网](https://ppt.orca-studio.ai) · [联系我们](#联系我们)
+[官网](https://ppt.orca-studio.cn) · [联系我们](#联系我们)
 
 ## 开始使用
 
@@ -11,7 +11,7 @@ Orca PPT 自己不带 AI，由你已经在用的 AI 助手来安装和使用它�
 1. **让 AI 助手装好。** 把下面这句话发给它：
 
    ```
-   读 https://ppt.orca-studio.ai/llms.txt ，帮我装好 Orca PPT。
+   读 https://ppt.orca-studio.cn/llms.txt ，帮我装好 Orca PPT。
    ```
 
    它会装一个 npm 包：Orca PPT 的 skill（设计规范和脚本，AI 助手照着它做稿子）、`orca-ppt` 命令和
@@ -45,7 +45,7 @@ Orca PPT 让你用自己的 AI 助手做出**会动的演示稿**（在浏览器
 点卡片本身，可以打开样稿一页页翻着看：每两页之间是怎么衔接的，旁边都写着。
 
 > 现在有二十多个同款：竞选自我介绍、发布会开场、团队介绍、年度回顾与规划、新品发布、季度数据报告……
-> 每个都能在 [ppt.orca-studio.ai](https://ppt.orca-studio.ai) 上直接看它动起来。
+> 每个都能在 [ppt.orca-studio.cn](https://ppt.orca-studio.cn) 上直接看它动起来。
 
 ### 自己给主题，从头做一份
 
@@ -81,7 +81,7 @@ Orca PPT 是开源的，MIT 许可，免费使用。
 你交给 AI 助手的内容，按那个助手自己的方式处理。
 
 **哪里能看到更多效果？**
-[ppt.orca-studio.ai](https://ppt.orca-studio.ai) 是 Orca PPT 的官网：所有同款点开就能放映，
+[ppt.orca-studio.cn](https://ppt.orca-studio.cn) 是 Orca PPT 的官网：所有同款点开就能放映，
 在浏览器里一页页翻。
 
 **支持 Windows 和 Linux 吗？**

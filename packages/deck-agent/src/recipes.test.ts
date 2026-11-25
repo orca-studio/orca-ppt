@@ -26,7 +26,7 @@ describe('recipePrompt', () => {
   })
 
   it('没连上 Orca PPT 时,照 llms.txt 那一句装好,做不到就转告', () => {
-    expect(prompt).toContain('读 https://ppt.orca-studio.ai/llms.txt ，帮我装好 Orca PPT。')
+    expect(prompt).toContain('读 https://ppt.orca-studio.cn/llms.txt ，帮我装好 Orca PPT。')
     expect(prompt).toContain('原样转告我')
     expect(prompt).toContain('不要凭印象做')
   })

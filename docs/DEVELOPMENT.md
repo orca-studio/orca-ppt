@@ -63,7 +63,7 @@ ln -s "$PWD/skills/orca-ppt" ~/.claude/skills/orca-ppt
 
 - [orca-motion-skill](https://github.com/zhenwusw/orca-motion-skill) — 场景内部的 MG 动画。
   可选件,app 不读它;稿子页面自己加载它时,skill 的 engine 在转场后播放场景
-- [ppt.orca-studio.ai](https://ppt.orca-studio.ai) — 示例库
+- [ppt.orca-studio.cn](https://ppt.orca-studio.cn) — 示例库
 
 ## 文档索引
 

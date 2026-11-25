@@ -11,7 +11,7 @@
 
 ## 全部示例在这里
 
-### **[ppt.orca-studio.ai](https://ppt.orca-studio.ai)**
+### **[ppt.orca-studio.cn](https://ppt.orca-studio.cn)**
 
 点开就能翻页，不用装任何东西。
 
@@ -19,9 +19,9 @@
 
 <table>
 <tr>
-<td width="33%"><a href="https://ppt.orca-studio.ai/examples/emerald-editorial/"><img src="https://ppt.orca-studio.ai/examples/emerald-editorial/thumb.jpg" alt="emerald-editorial"></a></td>
-<td width="33%"><a href="https://ppt.orca-studio.ai/examples/editorial-tri-tone/"><img src="https://ppt.orca-studio.ai/examples/editorial-tri-tone/thumb.jpg" alt="editorial-tri-tone"></a></td>
-<td width="33%"><a href="https://ppt.orca-studio.ai/examples/story-circle/"><img src="https://ppt.orca-studio.ai/examples/story-circle/thumb.jpg" alt="story-circle"></a></td>
+<td width="33%"><a href="https://ppt.orca-studio.cn/examples/emerald-editorial/"><img src="https://ppt.orca-studio.cn/examples/emerald-editorial/thumb.jpg" alt="emerald-editorial"></a></td>
+<td width="33%"><a href="https://ppt.orca-studio.cn/examples/editorial-tri-tone/"><img src="https://ppt.orca-studio.cn/examples/editorial-tri-tone/thumb.jpg" alt="editorial-tri-tone"></a></td>
+<td width="33%"><a href="https://ppt.orca-studio.cn/examples/story-circle/"><img src="https://ppt.orca-studio.cn/examples/story-circle/thumb.jpg" alt="story-circle"></a></td>
 </tr>
 <tr>
 <td><b>emerald-editorial</b><br>一变多 · 整页推近 · 形态变换 · 遮挡剪辑</td>
@@ -29,9 +29,9 @@
 <td><b>story-circle</b><br>推近式匹配剪辑 · 遮挡 · 形态变换</td>
 </tr>
 <tr>
-<td><a href="https://ppt.orca-studio.ai/examples/spec-wall/"><img src="https://ppt.orca-studio.ai/examples/spec-wall/thumb.jpg" alt="spec-wall"></a></td>
-<td><a href="https://ppt.orca-studio.ai/examples/forest-timeline/"><img src="https://ppt.orca-studio.ai/examples/forest-timeline/thumb.jpg" alt="forest-timeline"></a></td>
-<td><a href="https://ppt.orca-studio.ai/examples/soft-editorial/"><img src="https://ppt.orca-studio.ai/examples/soft-editorial/thumb.jpg" alt="soft-editorial"></a></td>
+<td><a href="https://ppt.orca-studio.cn/examples/spec-wall/"><img src="https://ppt.orca-studio.cn/examples/spec-wall/thumb.jpg" alt="spec-wall"></a></td>
+<td><a href="https://ppt.orca-studio.cn/examples/forest-timeline/"><img src="https://ppt.orca-studio.cn/examples/forest-timeline/thumb.jpg" alt="forest-timeline"></a></td>
+<td><a href="https://ppt.orca-studio.cn/examples/soft-editorial/"><img src="https://ppt.orca-studio.cn/examples/soft-editorial/thumb.jpg" alt="soft-editorial"></a></td>
 </tr>
 <tr>
 <td><b>spec-wall</b><br>整页视频 · 匹配剪辑 · 形态变换 · 镂空聚焦</td>

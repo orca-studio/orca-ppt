@@ -563,7 +563,7 @@ let serverPort = 0
 async function showConnectAgent(): Promise<void> {
   const url = `http://127.0.0.1:${serverPort}/mcp`
   const prompt =
-    '读 https://ppt.orca-studio.ai/connect-desktop.txt ，把你自己连上 Orca PPT 桌面版。'
+    '读 https://ppt.orca-studio.cn/connect-desktop.txt ，把你自己连上 Orca PPT 桌面版。'
   const result = await dialog.showMessageBox({
     type: 'info',
     message: '连上你的 AI 助手',
