@@ -615,6 +615,27 @@ describe('按页读写,画布只换那一页', () => {
     ])
   })
 
+  it('稿子自带的样式表变了:版本号跟着变,不推 deck.patched,整份重载', async () => {
+    const deck = await builtDeck(two)
+    await writeFile(join(deck.dir, 'type.css'), 'h2 { color: red }')
+    await vi.waitFor(() => expect(pushes.some((p) => p.channel === 'deck.changed')).toBe(true), {
+      timeout: 3000,
+    })
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    const before = pushes.filter((p) => p.channel === 'deck.changed').at(-1)!.data.revision
+    pushes.length = 0
+    // 成品的页一起改了也一样:页面不重新加载的话,样式表和字体永远停在第一次拿到的那份
+    await writeFile(join(deck.dir, 'type.css'), 'h2 { color: green }')
+    await writeFile(join(deck.dir, 'deck.html'), two.replace('<h2>一</h2>', '<h2>壹</h2>'))
+    await vi.waitFor(() => expect(pushes.some((p) => p.channel === 'deck.changed')).toBe(true), {
+      timeout: 3000,
+    })
+    expect(pushes.filter((p) => p.channel === 'deck.changed').at(-1)!.data.revision).not.toBe(
+      before,
+    )
+    expect(pushes.some((p) => p.channel === 'deck.patched')).toBe(false)
+  })
+
   it('增删了页:不推 deck.patched,整份重载', async () => {
     const deck = await builtDeck(two)
     pushes.length = 0

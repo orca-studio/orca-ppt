@@ -157,7 +157,7 @@ function unescapeHtml(text: string): string {
 }
 
 /**
- * 稿子的版本号:成品文件、`.deck/` 里各阶段产物和 `assets/` 里素材的内容哈希。内容一变它就变,
+ * 稿子的版本号:成品文件、`.deck/` 里各阶段产物和目录里其余文件(素材、样式表、字体)的内容哈希。内容一变它就变,
  * 只是被打开、被看、翻了页都不变 —— 宿主拿它判断一次调用到底动没动稿子。
  *
  * 素材也要算:换一张图,观众看到的就变了。按内容算而不是按修改时间,改了又改回去版本号也回得去
@@ -192,10 +192,16 @@ export async function deckSnapshot(
       // 读的时候刚好被删了:当它不在。
     }
   }
-  for (const file of await listFiles(join(root, 'assets'))) {
+  // 素材不只在 assets/:稿子自带的样式表、字体、art/ 里的图都是画面的一部分。以前只算 assets/,
+  // 改了它们版本号不动,画布就当自己是最新的,不重载;连着改了成品的话又只就地换页 ——
+  // 页面不重新加载,样式表和字体永远停在第一次拿到的那份(包括第一次拿到的 404)。
+  // 成品单独算过,跳过;以 . 开头的(.deck/、.DS_Store)listFiles 本来就不进。
+  // 路径按相对 deck 根写进去:assets/ 里的文件写进哈希的字节和以前一样,只有 assets/ 的稿子版本号不变。
+  for (const file of await listFiles(root)) {
+    if (entry && file.path === entry.file) continue
     const digest = await fileDigest(file.path)
     for (const target of [hash, assets]) {
-      target.update('\0assets/').update(file.relative).update('\0')
+      target.update('\0').update(file.relative).update('\0')
       target.update(digest)
     }
   }

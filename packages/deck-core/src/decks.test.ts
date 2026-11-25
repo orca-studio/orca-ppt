@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -5,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import {
   countTopLevelSections,
   deckRevision,
+  deckSnapshot,
   readPageTypes,
   readSlideTexts,
   readSlideTitles,
@@ -219,6 +221,42 @@ describe('deckRevision', () => {
     await writeFile(join(root, 'assets/a.png'), 'v2')
     await writeFile(join(root, 'assets/a.png'), 'v1')
     expect(await deckRevision(root)).toBe(original)
+  })
+
+  it('assets/ 之外的样式表、字体也算 —— 不然画布不重载,一直用旧的那份', async () => {
+    const root = await deck(
+      '<link rel="stylesheet" href="type.css"><div class="slides"><section>a</section></div>',
+    )
+    await writeFile(join(root, 'type.css'), 'p { color: red }')
+    const before = await deckRevision(root)
+    await writeFile(join(root, 'type.css'), 'p { color: green }')
+    const afterCss = await deckRevision(root)
+    expect(afterCss).not.toBe(before)
+    await mkdir(join(root, 'fonts'))
+    await writeFile(join(root, 'fonts/late.woff2'), 'font')
+    expect(await deckRevision(root)).not.toBe(afterCss)
+  })
+
+  it('assets/ 以外的素材变了,素材摘要也变 —— 画布整份重载,不就地换页', async () => {
+    const root = await deck('<div class="slides"><section>a</section></div>')
+    await writeFile(join(root, 'type.css'), 'p { color: red }')
+    const before = (await deckSnapshot(root)).assets
+    await writeFile(join(root, 'type.css'), 'p { color: green }')
+    expect((await deckSnapshot(root)).assets).not.toBe(before)
+  })
+
+  it('只有 assets/ 的稿子,版本号和以前一样', async () => {
+    const root = await deck('<div class="slides"><section>a</section></div>')
+    await mkdir(join(root, 'assets'))
+    await writeFile(join(root, 'assets/a.png'), 'v1')
+    const legacy = createHash('sha256')
+    legacy
+      .update(join(root, 'index.html'))
+      .update('\0')
+      .update('<div class="slides"><section>a</section></div>')
+    legacy.update('\0assets/').update('a.png').update('\0')
+    legacy.update(createHash('sha256').update('v1').digest('hex'))
+    expect(await deckRevision(root)).toBe(legacy.digest('hex').slice(0, 16))
   })
 
   it('还没出稿的目录也有版本号', async () => {
