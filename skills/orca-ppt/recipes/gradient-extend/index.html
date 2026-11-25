@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 渐变补齐</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/bento-type.css">
+  <link rel="stylesheet" href="../../runtime/palettes/porcelain.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 版式 standard
+     渐变补齐：图片不够宽（或不够高），空白那侧放一块色块补齐。色块的颜色吸图片边缘：沿那条边分 6 段取平均色，
+     顺着边排成渐变；再盖一道透明度蒙版 —— 外侧实色，靠图片那端透明，透明段盖进图片 260px，图片的边看不出来。
+     颜色是照片的，不跟配色走，写在色块行内的 --e1…--e6 里（由脚本从图片取样生成）。
+     页内：图先淡入（这时能看见图片的硬边），色块从外侧飞进来，透明的那端扫过图片边缘把接缝盖住，最后出字。
+     页与页之间每页一张独立的图，不做转场，看点在页内。
+1  city-dusk：图片左边取 6 段边缘色，横向（靠图片透明 → 外侧实色）
+2  office-bright：图片右边取 6 段边缘色，横向（靠图片透明 → 外侧实色）
+3  earbuds-dark：图片右边取 6 段边缘色，横向（靠图片透明 → 外侧实色）
+4  sunrise-warm：图片左边取 6 段边缘色，横向（靠图片透明 → 外侧实色）
+5  waterfront-wide：图片底边取 6 段边缘色，纵向（上透明 → 下实色）
+6  night-desk：图片右边取 6 段边缘色，横向（靠图片透明 → 外侧实色）
+-->
+<div class="slides">
+<section data-hold="4">
+  <img src="art/city-dusk.jpg" alt="" data-anim="fade .6s" style="left:840px; top:0px; width:1080px; height:1080px; object-fit:cover; border-radius:0;">
+  <div data-anim="fly left .9s @.4" style="left:0px; top:0px; width:1100px; height:1080px; --e1: #3d59bb; --e2: #5069c6; --e3: #6b7acf; --e4: #908cce; --e5: #af91b9; --e6: #685889; background: linear-gradient(180deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(90deg, black 76%, transparent); mask-image: linear-gradient(90deg, black 76%, transparent);"></div>
+  <p class="t-label t-on-surface" data-anim="rise @1.2" style="left:120px; top:300px;">远岚科技 · 2026 品牌发布会</p>
+  <p class="t-display t-on-surface" data-anim="rise @1.35" style="left:120px; top:360px;">向光而行</p>
+  <p class="t-copy t-on-surface" data-anim="fade @1.6" style="color: var(--text-on-surface); left:120px; top:570px; width:640px;">让每一座城市的夜晚，都多一盏亮着的灯。</p>
+</section>
+
+<section data-hold="4">
+  <img src="art/office-bright.jpg" alt="" data-anim="fade .6s" style="left:0px; top:0px; width:1080px; height:1080px; object-fit:cover; border-radius:0;">
+  <div data-anim="fly right .9s @.4" style="left:820px; top:0px; width:1100px; height:1080px; --e1: #d1c6ba; --e2: #d8cfc5; --e3: #ded4cb; --e4: #e2d8d2; --e5: #e5ded8; --e6: #e1dad3; background: linear-gradient(180deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(90deg, transparent, black 24%); mask-image: linear-gradient(90deg, transparent, black 24%);"></div>
+  <p class="t-label" data-anim="rise @1.2" style="left:1160px; top:360px;">关于我们</p>
+  <p class="t-h1" data-anim="rise @1.35" style="left:1160px; top:420px;">把复杂留给自己</p>
+  <p class="t-copy" data-anim="fade @1.6" style="left:1160px; top:540px; width:640px;">2016 年成立，320 位同事分在杭州、深圳、新加坡三地，给 1200 家企业做协作软件。</p>
+</section>
+
+<section data-hold="4">
+  <img src="art/earbuds-dark.jpg" alt="" data-anim="fade .6s" style="left:0px; top:0px; width:1080px; height:1080px; object-fit:cover; border-radius:0;">
+  <div data-anim="fly right .9s @.4" style="left:820px; top:0px; width:1100px; height:1080px; --e1: #2d2d2f; --e2: #2b2b2d; --e3: #242426; --e4: #1f1f21; --e5: #1a1a1c; --e6: #151517; background: linear-gradient(180deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(90deg, transparent, black 24%); mask-image: linear-gradient(90deg, transparent, black 24%);"></div>
+  <p class="t-display t-on-surface" data-anim="rise @1.2" style="left:1590px; top:180px; width:200px; writing-mode:vertical-rl; letter-spacing:0.08em;">听见细节</p>
+  <p class="t-label t-on-surface" data-anim="fade @1.5" style="left:1160px; top:200px;">LANSOUND Pods 3</p>
+  <p class="t-copy t-on-surface" data-anim="fade @1.6" style="color: var(--text-on-surface); left:1160px; top:250px; width:400px;">双馈式主动降噪，单次续航 9 小时。<br>戴上它，地铁里也听得清弦乐的尾音。</p>
+</section>
+
+<section data-hold="4">
+  <img src="art/sunrise-warm.jpg" alt="" data-anim="fade .6s" style="left:840px; top:0px; width:1080px; height:1080px; object-fit:cover; border-radius:0;">
+  <div data-anim="fly left .9s @.4" style="left:0px; top:0px; width:1100px; height:1080px; --e1: #e5c0ad; --e2: #f2c49e; --e3: #fdc473; --e4: #fcaf5e; --e5: #e69968; --e6: #9c6b51; background: linear-gradient(180deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(90deg, black 76%, transparent); mask-image: linear-gradient(90deg, black 76%, transparent);"></div>
+  <p class="t-label" data-anim="rise @1.2" style="left:120px; top:300px;">2026 年终总结</p>
+  <p class="t-display" data-anim="rise @1.35" style="left:120px; top:360px;">稳步向上</p>
+  <p class="t-copy" data-anim="fade @1.6" style="left:120px; top:570px; width:640px;">营收同比增长 38%，新签客户 410 家，海外收入第一次超过三成。</p>
+</section>
+
+<section data-hold="4">
+  <img src="art/waterfront-wide.jpg" alt="" data-anim="fade .6s" style="left:0px; top:0px; width:1920px; height:640px; object-fit:fill; border-radius:0;">
+  <div data-anim="fly down .9s @.4" style="left:0px; top:380px; width:1920px; height:700px; --e1: #806452; --e2: #ba8669; --e3: #c88a5d; --e4: #eca35d; --e5: #bd9070; --e6: #6e5b4e; background: linear-gradient(90deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(180deg, transparent, black 37%); mask-image: linear-gradient(180deg, transparent, black 37%);"></div>
+  <p class="t-label" data-anim="rise @1.2" style="left:120px; top:700px; width:1680px; text-align:center;">下一站</p>
+  <p class="t-display" data-anim="rise @1.35" style="left:120px; top:750px; width:1680px; text-align:center;">走向更远的海</p>
+  <p class="t-copy" data-anim="fade @1.6" style="left:460px; top:940px; width:1000px; text-align:center;">2027 年，我们在新加坡和迪拜各开一间办公室。</p>
+</section>
+
+<section data-hold="4">
+  <img src="art/night-desk.jpg" alt="" data-anim="fade .6s" style="left:0px; top:0px; width:1080px; height:1080px; object-fit:cover; border-radius:0;">
+  <div data-anim="fly right .9s @.4" style="left:820px; top:0px; width:1100px; height:1080px; --e1: #191e25; --e2: #21252f; --e3: #252a34; --e4: #282d34; --e5: #262a32; --e6: #1f232b; background: linear-gradient(180deg, var(--e1) 8%, var(--e2) 25%, var(--e3) 42%, var(--e4) 58%, var(--e5) 75%, var(--e6) 92%); -webkit-mask-image: linear-gradient(90deg, transparent, black 24%); mask-image: linear-gradient(90deg, transparent, black 24%);"></div>
+  <p class="t-label t-on-surface" data-anim="rise @1.2" style="left:1160px; top:300px;">远岚科技 · 2026</p>
+  <p class="t-display t-on-surface" data-anim="rise @1.35" style="left:1160px; top:360px;">谢谢</p>
+  <p class="t-copy t-on-surface" data-anim="fade @1.6" style="color: var(--text-on-surface); left:1160px; top:570px; width:640px;">灯一直亮着，我们明年见。</p>
+</section>
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
