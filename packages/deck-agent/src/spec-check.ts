@@ -160,6 +160,32 @@ const offstage = (box: Box) =>
   box.height !== undefined &&
   (box.left + box.width <= 0 || box.top + box.height <= 0 || box.left >= 1920 || box.top >= 1080)
 
+/**
+ * 斜切刀口(`.s-slash`,同款 `slash-reveal`):一块和页面同色的平行四边形,左边一道往右上斜的刀口。
+ * - 刀口块本身只量左、上、下:它往右盖出画布的那一截和页面同色,看不见,收在最右边的那道本来就要盖到画外。
+ * - 被它整块盖住的元素(写在它前面、整个落在刀口右边)看不见,不量:收起的那几组,字藏在刀口下面,
+ *   最右那组的字伸到了画外。只露出一点的照常量。
+ * 字没写 height 时只按上边和左右核 —— 刀口块比一行字高得多,按上边核已经够了。
+ */
+const isSlash = (box: Box) => box.cls.split(' ').includes('s-slash')
+const slashCovers = (slash: Box, box: Box): boolean => {
+  const { left, top, width, height } = slash
+  if (left === undefined || top === undefined || width === undefined || height === undefined)
+    return false
+  if (box.left === undefined || box.top === undefined) return false
+  const angle = Number(slash.raw.match(/--slash-angle\s*:\s*(-?[\d.]+)deg/)?.[1] ?? 11)
+  const lean = Math.tan((angle * Math.PI) / 180)
+  const bottom = box.top + (box.height ?? 0)
+  // 刀口往右上斜:元素上边那一高度的刀口最靠右,元素左边要过了它
+  const cutAtTop = left + (top + height - box.top) * lean
+  return (
+    box.top >= top &&
+    bottom <= top + height &&
+    box.left >= cutAtTop &&
+    (box.width === undefined || box.left + box.width <= left + width)
+  )
+}
+
 function checkSafeArea(
   section: string,
   spec: Spec,
@@ -170,17 +196,19 @@ function checkSafeArea(
   const SAFE = showcase && spec.showcaseSafeArea ? spec.showcaseSafeArea : spec.safeArea
   // 容差和 check-deck 一样是 8px:2px 的细线压在边界上、描边撑出来的几像素不是构图错误
   const SLACK = 8
-  for (const box of boxes(section)) {
-    if (box.depth !== 1) continue
-    if (fullBleed(box)) continue
-    if (box.cls.split(' ').some((name) => spec.safeAreaExempt.includes(name))) continue
+  const items = boxes(section).filter((box) => box.depth === 1)
+  items.forEach((box, i) => {
+    if (fullBleed(box)) return
+    if (items.slice(i + 1).some((later) => isSlash(later) && slashCovers(later, box))) return
+    if (box.cls.split(' ').some((name) => spec.safeAreaExempt.includes(name))) return
     const id = box.raw.match(/data-id="([^"]+)"/)?.[1]
-    if (id && offstage(box) && pairedElsewhere(id)) continue
+    if (id && offstage(box) && pairedElsewhere(id)) return
     const where = box.cls ? `.${box.cls.split(' ')[0]}` : `<${box.tag}>`
     if (box.left !== undefined && box.left < SAFE.left - SLACK) {
       add(`${where} 的 left ${box.left} 越过左安全区(${SAFE.left})`)
     }
     if (
+      !isSlash(box) &&
       box.left !== undefined &&
       box.width !== undefined &&
       box.left + box.width > SAFE.right + SLACK
@@ -197,7 +225,7 @@ function checkSafeArea(
     ) {
       add(`${where} 底边到 ${box.top + box.height},越过下安全区(${SAFE.bottom})`)
     }
-  }
+  })
 }
 
 function checkBars(section: string, spec: Spec, add: (message: string) => void): void {

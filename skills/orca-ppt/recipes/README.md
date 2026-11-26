@@ -50,6 +50,7 @@
 | `mood-gradient` | 性格渐变 | 产品发布、品牌宣传、讲高级感：一族字体按字重分层、标题拉满说明压小，一道渐变的白面板分成四张性格卡，钻进一张卡逐个讲，最后一张的大字缩进七组渐变色卡 | [mood-gradient/RECIPE.md](mood-gradient/RECIPE.md) |
 | `gradient-extend` | 渐变补齐 | 品牌发布、公司介绍、年终总结、产品页：图片不够宽或不够高，沿图片边缘分段取色补一块渐变，靠图片那端透明盖住边缘，进场时渐变滑进来盖住接缝 | [gradient-extend/RECIPE.md](gradient-extend/RECIPE.md) |
 | `diamond-cutout` | 菱形镂空 | 封面、章节页、品牌和产地介绍：整页照片上压一层半透明的白，一串菱形沿对角线斜排挖开、缝宽一致，照片只从菱形窗里透出来并缓慢放大 | [diamond-cutout/RECIPE.md](diamond-cutout/RECIPE.md) |
+| `slash-reveal` | 斜切阴影 | 目录、分步计划、四条要点：一排空心大序号被斜刀口切开、刀口左边落一道灰影，翻一页刀口往右滑开一格，露出那一条的字 | [slash-reveal/RECIPE.md](slash-reveal/RECIPE.md) |
 
 ## 怎么用一个同款
 

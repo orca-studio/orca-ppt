@@ -115,18 +115,33 @@ function auditSlide(spec) {
         other !== el && other.closest("section") !== section &&
         other.dataset.id === el.dataset.id && other.tagName === el.tagName);
   };
+  /**
+   * 斜切刀口（.s-slash，同款 slash-reveal）：一块和页面同色的平行四边形，左边一道往右上斜的刀口。
+   * 刀口块只量左、上、下 —— 往右盖出画布的那截和页面同色，看不见；
+   * 被它整块盖住的元素（DOM 在它前面、整个落在刀口右边）也看不见，不量：收起那几组的字藏在刀口下面，
+   * 最右那组的字伸到了画外。只露出一点的照常量。和 deck-agent 的 spec-check 同一条。
+   */
+  const slashes = [...section.querySelectorAll(".s-slash")].filter(visible);
+  const slashCovers = (s, el, b) => {
+    if (!(s.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)) return false;
+    const sb = box(s);
+    const lean = Math.tan((parseFloat(getComputedStyle(s).getPropertyValue("--slash-angle")) || 11) * Math.PI / 180);
+    return b.top >= sb.top - 1 && b.bottom <= sb.bottom + 1 && b.right <= sb.right + 1 &&
+      b.left >= sb.left + (sb.bottom - b.top) * lean - 1;
+  };
   for (const el of all) {
     if (!el.getAttribute("style")?.includes("left")) continue;
     const b = box(el);
     if (b.width === 0 && b.height === 0) continue;
     if (isFullBleed(el, b)) continue;
+    if (slashes.some((s) => slashCovers(s, el, b))) continue;
     // Only fully offstage, explicitly paired elements may wait outside the canvas
     // (整组归位的起点、焦点移交的入画 / 出画). Partially clipped elements still fail,
     // as do unmatched accidental overflow elements. 组在画外待命时，组里的东西跟着组走，也不量
     if (waitingOffstage(el) || waitingOffstage(el.parentElement.closest(".s-group[data-id]"))) continue;
     const out = [];
     if (b.left < SAFE.left - SLACK) out.push(`左 ${Math.round(b.left)}`);
-    if (b.right > SAFE.right + SLACK) out.push(`右 ${Math.round(b.right)}`);
+    if (b.right > SAFE.right + SLACK && !el.classList.contains("s-slash")) out.push(`右 ${Math.round(b.right)}`);
     if (b.top < SAFE.top - SLACK) out.push(`上 ${Math.round(b.top)}`);
     if (b.bottom > SAFE.bottom + SLACK) out.push(`下 ${Math.round(b.bottom)}`);
     if (out.length) add("安全区", `${name(el)} 超出（${out.join("，")}）`);

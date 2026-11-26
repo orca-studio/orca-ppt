@@ -129,6 +129,35 @@ describe('画外待命', () => {
   })
 })
 
+describe('斜切刀口', () => {
+  const slash = (left: number) =>
+    `<div class="s-slash" data-id="cut" style="left:${left}px; top:250px; width:760px; height:620px;"></div>`
+
+  it('刀口块往右盖出画布不算越界 —— 盖出去的那截和页面同色', () => {
+    expect(msgs(deck(`<section>${slash(1500)}</section>`), [null])).toEqual([])
+  })
+
+  it('刀口本身越过左边照样报', () => {
+    expect(msgs(deck(`<section>${slash(40)}</section>`), [null]).join()).toContain('左安全区')
+  })
+
+  it('整个藏在刀口下面的字不量 —— 收起那组的字伸到画外也看不见', () => {
+    const body = '<p class="t-body" style="left:1700px; top:520px; width:470px;">x</p>'
+    expect(msgs(deck(`<section>${body}${slash(1500)}</section>`), [null])).toEqual([])
+  })
+
+  it('写在刀口后面、或只盖住一半的字照样报', () => {
+    const body = '<p class="t-body" style="left:1700px; top:520px; width:470px;">x</p>'
+    expect(msgs(deck(`<section>${slash(1500)}${body}</section>`), [null]).join()).toContain(
+      '右安全区',
+    )
+    const half = '<p class="t-body" style="left:1450px; top:520px; width:470px;">x</p>'
+    expect(msgs(deck(`<section>${half}${slash(1500)}</section>`), [null]).join()).toContain(
+      '右安全区',
+    )
+  })
+})
+
 describe('横向时间线页', () => {
   const dot = (left: number) =>
     `<div class="s-dot" style="left:${left}px; top:542px; width:40px; height:40px;"></div>`

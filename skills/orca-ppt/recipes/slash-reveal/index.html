@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 斜切阴影</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/indigo.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 indigo，版式 standard）
+参考：抖音 @感觉鹿PPT《这样高级感炫酷的效果，给你PPT镶上厚厚的金边！》。
+做法照原片：每组是「空心大数字 + 标题 + 正文」，后面压一道刀口（.s-slash）：和页面同色的平行四边形盖住右边，
+刀口左侧落一道半个柔化椭圆的灰影 —— 像纸被刀划开。四组等距排开，每个数字都被自己那道刀口切掉一截，字藏在刀口下面。
+DOM 顺序就是叠放顺序：1 组（数字、字、刀口）在最底，4 组在最上；后一组的数字压在前一组的刀口上。
+翻页只挪位置：展开的那组，刀口退到正文后面；它左边的组收拢、被下一组的刀口切住；右边的组往右让、等距排到 1500。
+1→2 … 4→5  关系：同一排东西，讲到哪一条哪一条被「划开」   手法：共享元素（整组重排：16 个元素同时挪，不错开）
+5→6       关系：讲完了收回去，回到封面的样子                手法：共享元素（同上），结束语上浮淡入
+示例内容：一份产品年度路线的四个阶段，文案是占位。
+-->
+<div class="slides">
+
+  <!-- 1　封面：四组收起，每个数字被自己那道刀口切掉一截，四道斜影等距排开 -->
+  <section data-auto-animate data-hold="3" data-page="cover">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:178px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:381px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:381px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:383px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:381px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:217px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:595px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:899px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:899px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:901px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:899px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:702px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:1032px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:1345px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:1345px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:1347px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1345px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:1142px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:1463px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:1790px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:1790px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:1792px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1790px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1581px; top:250px; width:760px; height:620px;"></div>
+  </section>
+
+  <!-- 2　第一步：后面三组整组往右滑，第一道刀口退到文字后面，露出 1 的标题和正文 -->
+  <section data-auto-animate data-hold="3">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:138px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:341px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:341px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:343px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:341px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:777px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:898px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:1202px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:1202px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:1204px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1202px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:1005px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:1188px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:1502px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:1502px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:1504px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1502px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:1298px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:1473px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:1800px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:1800px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:1802px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1800px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1591px; top:250px; width:760px; height:620px;"></div>
+  </section>
+
+  <!-- 3　第二步：1 收回左边被 2 的刀口切住，2 展开，3、4 往右让 -->
+  <section data-auto-animate data-hold="3">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:138px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:341px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:341px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:343px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:341px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:177px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:246px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:550px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:550px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:552px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:550px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:986px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:1114px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:1428px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:1428px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:1430px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1428px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:1224px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:1473px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:1800px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:1800px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:1802px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1800px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1591px; top:250px; width:760px; height:620px;"></div>
+  </section>
+
+  <!-- 4　第三步：1、2 收在左边，3 展开，4 退到右边 -->
+  <section data-auto-animate data-hold="3">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:138px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:341px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:341px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:343px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:341px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:177px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:246px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:550px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:550px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:552px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:550px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:353px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:430px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:743px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:743px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:745px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:743px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:1178px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:1473px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:1800px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:1800px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:1802px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1800px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1591px; top:250px; width:760px; height:620px;"></div>
+  </section>
+
+  <!-- 5　第四步：前三组收在左边，4 展开，最后一道刀口独自停在右边 -->
+  <section data-auto-animate data-hold="3">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:138px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:341px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:341px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:343px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:341px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:177px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:246px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:550px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:550px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:552px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:550px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:353px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:430px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:743px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:743px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:745px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:743px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:539px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:617px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:944px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:944px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:946px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:944px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1379px; top:250px; width:760px; height:620px;"></div>
+  </section>
+
+  <!-- 6　结尾：四组收回封面的样子，下面一行结束语 -->
+  <section data-auto-animate data-hold="3">
+    <p class="t-label t-dim" style="left:160px; top:110px;">ROADMAP 2026 · 一年四步</p>
+    <p class="t-outline" data-id="num-1" style="left:178px; top:330px;">1</p>
+    <p class="t-label t-accent" style="left:381px; top:407px;">01 · INSIGHT</p>
+    <p class="t-h1" style="left:381px; top:451px;"><span class="t-gradient g-wind">听见问题</span></p>
+    <div class="s-accent" data-id="rule-1" style="left:383px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:381px; top:589px; width:400px;">走进门店听用户说，<br>把抱怨整理成清单。</p>
+    <div class="s-slash" data-id="cut-1" style="left:217px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-2" style="left:595px; top:330px;">2</p>
+    <p class="t-label t-accent" style="left:899px; top:407px;">02 · PROTOTYPE</p>
+    <p class="t-h1" style="left:899px; top:451px;"><span class="t-gradient g-wind">做出样子</span></p>
+    <div class="s-accent" data-id="rule-2" style="left:901px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:899px; top:589px; width:400px;">挑最痛的三个问题，<br>每周做一版给用户试。</p>
+    <div class="s-slash" data-id="cut-2" style="left:702px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-3" style="left:1032px; top:330px;">3</p>
+    <p class="t-label t-accent" style="left:1345px; top:407px;">03 · LAUNCH</p>
+    <p class="t-h1" style="left:1345px; top:451px;"><span class="t-gradient g-wind">先开一城</span></p>
+    <div class="s-accent" data-id="rule-3" style="left:1347px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1345px; top:589px; width:400px;">先在一座城市上线，<br>跑顺了再往外铺。</p>
+    <div class="s-slash" data-id="cut-3" style="left:1142px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-outline" data-id="num-4" style="left:1463px; top:330px;">4</p>
+    <p class="t-label t-accent" style="left:1790px; top:407px;">04 · REVIEW</p>
+    <p class="t-h1" style="left:1790px; top:451px;"><span class="t-gradient g-wind">写下复盘</span></p>
+    <div class="s-accent" data-id="rule-4" style="left:1792px; top:557px; width:56px; height:4px;"></div>
+    <p class="t-body" style="left:1790px; top:589px; width:400px;">写下做对和做错的，<br>留给下一年的自己。</p>
+    <div class="s-slash" data-id="cut-4" style="left:1581px; top:250px; width:760px; height:620px;"></div>
+    <p class="t-h1" style="left:460px; top:880px; width:1000px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient g-look">一步一个脚印，明年见</span></p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

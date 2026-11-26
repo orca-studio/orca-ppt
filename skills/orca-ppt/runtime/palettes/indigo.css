@@ -1,0 +1,30 @@
+/* 配色：藏青
+ * 一句话：浅灰纸面 + 一种藏青，正文中灰。像一张印了蓝色线稿的灰卡纸，安静、利落。浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          浅灰 #F0F0F0          --surface     藏青（整页深色形状、深面板）
+ *   --surface-2   纯白（白卡片）         --accent      藏青（小色块、圆点）
+ *   --accent-soft 浅一档的蓝（高亮底）
+ *   --text / --text-dim  深藏青 / 中灰
+ *   --text-on-surface    浅灰（藏青上的文字）
+ *   --text-on-accent     白（藏青上的文字）
+ *   --accent-text        藏青（空心大数字的描边、小标题）
+ *
+ * 为「斜切阴影」配的：刀口的平行四边形填的就是 --bg，空心数字描藏青，灰影落在浅灰纸面上才看得出是一道划痕。
+ * 可以互变的颜色：accent ↔ accent-soft（同是蓝）。surface（藏青）和 surface-2（纯白）明度差太大，不能互变。
+ * 背景是浅色：满屏深色用整页形状（themes.md「浅色主题的注意事项」）。
+ */
+
+:root {
+  --bg: #f0f0f0;
+  --surface: #14235c;
+  --surface-2: #ffffff;
+  --text: #1b2340;
+  --text-dim: #5f6472;
+  --text-on-surface: #f0f0f0;
+  --accent: #1d2f7a;
+  --accent-soft: #2f4596;
+  --text-on-accent: #ffffff;
+  --accent-text: #14235c;
+}
