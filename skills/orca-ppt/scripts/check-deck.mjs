@@ -263,11 +263,15 @@ function auditSlide(spec) {
 
   // —— 毛玻璃卡片上的文字必须加 .t-on-glass（visual-spec.md「毛玻璃卡片」）。
   //    玻璃的底是照片，不是 --bg：继承 --text 的话，浅底配色的深字压在暗玻璃上就读不出来
-  for (const glass of [...section.querySelectorAll(".s-glass")].filter(visible)) {
+  for (const glass of [...section.querySelectorAll(".s-glass, .s-pane")].filter(visible)) {
     const gb = box(glass);
     for (const t of texts) {
       if (!contains(gb, box(t)) || t.closest(".t-on-glass")) continue;
-      add("毛玻璃上的文字", `${name(t)} 压在 .s-glass 上但没加 .t-on-glass（visual-spec.md「毛玻璃卡片」）`);
+      // 玻璃上的强调块（站名、按钮）上的字归 .t-on-accent 管，同 .s-surface 那条
+      const onAccent = [...section.querySelectorAll(".s-accent, .s-accent-soft")]
+        .filter(visible).some((blk) => contains(box(blk), box(t)));
+      if (onAccent) continue;
+      add("毛玻璃上的文字", `${name(t)} 压在毛玻璃（.s-glass / .s-pane）上但没加 .t-on-glass（visual-spec.md「毛玻璃卡片」）`);
     }
   }
 
@@ -326,7 +330,7 @@ async function auditGlass(page) {
       return o >= 0.05;
     };
     const out = [];
-    for (const glass of section.querySelectorAll(".s-glass")) {
+    for (const glass of section.querySelectorAll(".s-glass, .s-pane")) {
       if (!shown(glass)) continue;
       const g = glass.getBoundingClientRect();
       for (const t of section.querySelectorAll(".t-on-glass")) {

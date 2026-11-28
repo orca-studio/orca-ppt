@@ -209,6 +209,16 @@ html, body, .reveal { background: var(--bg); }
 .s-drawer { background: linear-gradient(90deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.14));
             -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
             border: 2px solid rgb(255 255 255 / 0.7); border-left: 0; }
+/* 毛玻璃面板（同款 frosted-panel）：照片里要放字的那一块磨成毛玻璃，字写在上面。照着 PowerPoint 的做法：
+   复制照片 → 艺术效果「模糊」半径 40（blur 28px）→ 「照片颗粒」大小 20（::before 一层灰度噪点，叠加混合）→
+   裁成面板 → 阴影透明度 30%、模糊 10 磅（黑 70%、模糊 20px）→ 亮度 −10（brightness 0.9）。
+   和 .s-glass 的区别：不加暗色底、不提饱和、直角、有颗粒 —— 就是那张照片本身磨砂了，像一块切下来的玻璃。
+   阴影四面一样（原片距离 3 磅、角度 0° 偏右一点），面板放在左右上下都对。字用 .t-on-glass，对比度 check-deck 照样量；
+   照片亮、白字读不动时调 --pane-brightness（PowerPoint 里同一个「亮度」格子，0.9 是 −10，0.7 是 −30），最低 0.6。 */
+.s-pane { overflow: hidden; box-shadow: 0 0 20px rgb(0 0 0 / 0.7);
+          -webkit-backdrop-filter: blur(28px) brightness(var(--pane-brightness, 0.9)); backdrop-filter: blur(28px) brightness(var(--pane-brightness, 0.9)); }
+.s-pane::before { content: ""; position: absolute; inset: 0; opacity: 0.32; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* 立体柱（visual-spec.md「立体柱」）：一根等轴的方柱，顶面菱形高 40、左右两个侧面，全用背景渐变画，不用 clip-path ——
    页内动画「升起」（emerge）要用 clip-path 裁底边，两个不能写在同一个元素上。宽 160（顶面菱形 160×40），高至少 60。

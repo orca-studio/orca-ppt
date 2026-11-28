@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 毛玻璃</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/ink-wash.css">
+  <link rel="stylesheet" href="../../runtime/palettes/washi.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Ink Wash，配色 washi，版式 standard）
+参考：抖音 @感觉鹿PPT《图片太满，文字放哪都不清晰怎么办？》。
+做法照原片：照片复制一份，模糊半径 40、照片颗粒大小 20，裁成放字的那一块压回原图，阴影透明度 30% 模糊 10 磅，亮度 −10。
+这里是 .s-pane：面板自己磨后面的照片（backdrop-filter），换照片、挪面板都不用重新裁图。
+每页一张满画面的水乡照片（data-swap="bg"），面板挪到这张照片里该放字的地方。
+1→2  关系：换一站，面板从左边平移到右边                    手法：共享元素 + 原地替换  共享：pane、tag；替换 bg
+2→3  关系：面板收成居中的卡片                              手法：同上
+3→4  关系：卡片压扁成底下一条                              手法：同上
+4→5  关系：底条立成左边一根竖条，字改竖排                  手法：同上
+5→6  关系：竖条撑满整页，整张照片都磨砂了，收尾            手法：同上
+字不配对：每页的字不同，等面板落位再出来（data-auto-animate-delay 0.7）。
+示例内容：地名、站名和文案是虚构的，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：原片的样子，面板占左边 42%、整页高 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9" data-page="cover">
+    <img data-swap="bg" src="art/canal.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:0px; top:0px; width:960px; height:1080px; --pane-brightness:0.6;"></div>
+    <p class="t-label t-on-glass" style="left:120px; top:304px; width:720px; text-align:center;">JIANGNAN · 江南</p>
+    <p class="t-display t-on-glass" style="left:120px; top:350px; width:720px; text-align:center;">晨渡水乡</p>
+    <svg style="left:240px; top:580px; width:480px; height:4px;" viewBox="0 0 480 4"><line class="l-on-glass" x1="0" y1="2" x2="480" y2="2" stroke-width="2"/></svg>
+    <p class="t-body t-on-glass" style="left:120px; top:620px; width:720px; text-align:center;">天刚亮，摇橹船已从石桥下穿过。<br>两岸白墙黛瓦，灯笼和晾衣竿挤满河道，<br>早市的菜摊沿着河埠头一路摆开。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:300px; top:890px; width:360px; height:72px;"></div>
+    <p class="t-label t-on-accent" style="left:300px; top:914px; width:360px; text-align:center;">第一站 · 西岸河埠</p>
+  </section>
+
+  <!-- 2　第二站：面板平移到右边，照片换成廊桥 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9">
+    <img data-swap="bg" src="art/bridge.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:960px; top:0px; width:960px; height:1080px; --pane-brightness:0.65;"></div>
+    <p class="t-label t-on-glass" data-auto-animate-delay="0.7" style="left:1080px; top:250px; width:720px; text-align:center;">02 · 廊桥</p>
+    <p class="t-display t-on-glass" data-auto-animate-delay="0.7" style="left:1080px; top:310px; width:720px; text-align:center;">廊桥半日</p>
+    <svg data-auto-animate-delay="0.7" style="left:1200px; top:540px; width:480px; height:4px;" viewBox="0 0 480 4"><line class="l-on-glass" x1="0" y1="2" x2="480" y2="2" stroke-width="2"/></svg>
+    <p class="t-body t-on-glass" data-auto-animate-delay="0.7" style="left:1080px; top:580px; width:720px; text-align:center;">桥上有顶，落雨也走得。<br>卖糖粥的、下棋的、歇脚的，<br>半天都坐在这条长凳上。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:1260px; top:850px; width:360px; height:72px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.7" style="left:1260px; top:874px; width:360px; text-align:center;">第二站 · 南市廊桥</p>
+  </section>
+
+  <!-- 3　第三站：面板收成居中的卡片，夜里的灯笼河 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9">
+    <img data-swap="bg" src="art/lanterns.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:520px; top:200px; width:880px; height:680px;"></div>
+    <p class="t-label t-on-glass" data-auto-animate-delay="0.7" style="left:620px; top:270px; width:680px; text-align:center;">03 · 夜河</p>
+    <p class="t-display t-on-glass" data-auto-animate-delay="0.7" style="left:600px; top:330px; width:720px; text-align:center;">灯影摇船</p>
+    <svg data-auto-animate-delay="0.7" style="left:720px; top:560px; width:480px; height:4px;" viewBox="0 0 480 4"><line class="l-on-glass" x1="0" y1="2" x2="480" y2="2" stroke-width="2"/></svg>
+    <p class="t-body t-on-glass" data-auto-animate-delay="0.7" style="left:620px; top:600px; width:680px; text-align:center;">天一黑，几百盏灯笼一起亮，<br>船从倒影里摇过去。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:780px; top:760px; width:360px; height:72px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.7" style="left:780px; top:784px; width:360px; text-align:center;">第三站 · 北栅夜河</p>
+  </section>
+
+  <!-- 4　第四站：卡片压扁成底下一条，标题在左、说明在中、站名在右 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9">
+    <img data-swap="bg" src="art/market.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:0px; top:700px; width:1920px; height:380px; --pane-brightness:0.6;"></div>
+    <p class="t-label t-on-glass" data-auto-animate-delay="0.7" style="left:120px; top:970px;">04 · 早市</p>
+    <p class="t-display t-on-glass" data-auto-animate-delay="0.7" style="left:120px; top:790px;">河埠早市</p>
+    <svg data-auto-animate-delay="0.7" style="left:880px; top:780px; width:4px; height:220px;" viewBox="0 0 4 220"><line class="l-on-glass" x1="2" y1="0" x2="2" y2="220" stroke-width="2"/></svg>
+    <p class="t-body t-on-glass" data-auto-animate-delay="0.7" style="left:940px; top:790px; width:540px;">天不亮就开张，<br>鱼、菜、刚出笼的包子，<br>一路摆到桥脚下。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:1480px; top:870px; width:320px; height:72px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.7" style="left:1480px; top:894px; width:320px; text-align:center;">第四站 · 东栅河埠</p>
+  </section>
+
+  <!-- 5　第五站：底条立成左边一根竖条，字改竖排 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9">
+    <img data-swap="bg" src="art/teahouse.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:160px; top:0px; width:440px; height:1080px;"></div>
+    <p class="t-label t-on-glass" data-auto-animate-delay="0.7" style="left:220px; top:120px; width:320px; text-align:center;">05 · 茶馆</p>
+    <p class="t-display t-on-glass" data-auto-animate-delay="0.7" style="left:380px; top:200px; width:200px; writing-mode:vertical-rl;">一壶慢茶</p>
+    <p class="t-body t-on-glass" data-auto-animate-delay="0.7" style="left:230px; top:240px; height:600px; writing-mode:vertical-rl;">老茶客天天来，<br>一坐就是一上午。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:220px; top:900px; width:320px; height:72px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.7" style="left:220px; top:924px; width:320px; text-align:center;">第五站 · 临河茶馆</p>
+  </section>
+
+  <!-- 6　结尾：竖条撑满整页，整张雨巷都磨砂了，字在正中 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="9">
+    <img data-swap="bg" src="art/rain.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div data-id="pane" class="s-pane" style="left:0px; top:0px; width:1920px; height:1080px; --pane-brightness:0.75;"></div>
+    <p class="t-label t-on-glass" data-auto-animate-delay="0.7" style="left:560px; top:300px; width:800px; text-align:center;">JIANGNAN · 江南</p>
+    <p class="t-display t-on-glass" data-auto-animate-delay="0.7" style="left:560px; top:360px; width:800px; text-align:center;">下回再来</p>
+    <svg data-auto-animate-delay="0.7" style="left:720px; top:590px; width:480px; height:4px;" viewBox="0 0 480 4"><line class="l-on-glass" x1="0" y1="2" x2="480" y2="2" stroke-width="2"/></svg>
+    <p class="t-body t-on-glass" data-auto-animate-delay="0.7" style="left:560px; top:630px; width:800px; text-align:center;">落雨天的水乡最安静，<br>留一半，下次再来看。</p>
+    <div data-id="tag" class="s-accent-soft" style="left:780px; top:820px; width:360px; height:72px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.7" style="left:780px; top:844px; width:360px; text-align:center;">水乡六记 · 完</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

@@ -51,6 +51,7 @@
 | `gradient-extend` | 渐变补齐 | 品牌发布、公司介绍、年终总结、产品页：图片不够宽或不够高，沿图片边缘分段取色补一块渐变，靠图片那端透明盖住边缘，进场时渐变滑进来盖住接缝 | [gradient-extend/RECIPE.md](gradient-extend/RECIPE.md) |
 | `diamond-cutout` | 菱形镂空 | 封面、章节页、品牌和产地介绍：整页照片上压一层半透明的白，一串菱形沿对角线斜排挖开、缝宽一致，照片只从菱形窗里透出来并缓慢放大 | [diamond-cutout/RECIPE.md](diamond-cutout/RECIPE.md) |
 | `slash-reveal` | 斜切阴影 | 目录、分步计划、四条要点：一排空心大序号被斜刀口切开、刀口左边落一道灰影，翻一页刀口往右滑开一格，露出那一条的字 | [slash-reveal/RECIPE.md](slash-reveal/RECIPE.md) |
+| `frosted-panel` | 毛玻璃 | 封面、目的地、产品场景介绍：照片很满、字放哪都看不清，放字的那一块照片磨成毛玻璃（模糊、颗粒、压暗一点），翻页时面板边走边变形、后面的照片跟着换 | [frosted-panel/RECIPE.md](frosted-panel/RECIPE.md) |
 
 ## 怎么用一个同款
 
