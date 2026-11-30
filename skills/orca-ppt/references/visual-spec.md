@@ -236,7 +236,15 @@ PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 �
 2. 透明度写在元素的 `opacity` 上（原片 0.85），不要写进颜色。蒙版颜色默认 `--surface-2`（白）；夜景这类暗照片换深色写 `style="--cutout: var(--surface)"`，字跟着换 `.t-on-surface`。
 3. 洞的边可以出画（大泪滴的弧切到画布边），外框还是画布这一圈。
 4. 字写在蒙版上，不进洞：洞里是照片，字压上去就读不动了。
-5. 一页一个 `.s-cutout`，写在照片后面、字前面。
+5. 一页一个 `.s-cutout`，写在照片后面、字前面。立方体换面（`rotate-cutout`）时一面一块，各在自己的组里。
+6. **字做洞**：路径画不了字，换成 `<mask>`：白 `rect` 加 `.t-knockout` 的字，再挖一块 `rect`（和文字镂空同一个写法，只是不淡出）。
+   字号用 `style="--type-knockout:520px"` 调。字要粗：细衬线、旧式数字的笔画太细，照片透不出来。完整写法照抄同款 `rotate-cutout`：
+
+```html
+<div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+  <svg viewBox="0 0 1680 900"><mask id="ko-2-f1"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">01</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-2-f1)"/></svg>
+</div>
+```
 
 ### 斜切刀口（`.s-slash`）
 

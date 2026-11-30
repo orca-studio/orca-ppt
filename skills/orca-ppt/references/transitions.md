@@ -175,6 +175,26 @@
     - 转过的元素要挪位置时，包一个组挪组，元素自己的框不动。reveal 的位移写在 `transform` 里，排在 `rotate` 后面，
       直接挪会顺着它转过的方向平移；一叠转角各不相同的元素就会各飞各的。这时透视写在组上，页面上的透视管不到组里。
 
+#### 常用组合：立方体换面
+
+PowerPoint 的「旋转」切换：背景不动，内容像立方体的一面转走、下一面从旁边转进来。观众看得见这一面怎么变成下一面，
+所以它是共享元素，不是下面「组合规则」里不许用的整页立方体。同款 `rotate-cutout`。
+
+```html
+<section data-auto-animate data-auto-animate-duration="1.2" style="perspective:2000px;">
+  <img data-id="photo" src="art/sea.webp" …>
+  <div class="s-group" data-id="panel-1" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">…上一面…</div>
+  <div class="s-group" data-id="panel-2" style="… rotate:y 0deg; …">…这一面…</div>
+  <div class="s-group" data-id="panel-3" style="… rotate:y 90deg; …">…下一面…</div>
+</section>
+```
+
+1. **转轴在面板正后方半个板宽**：`transform-origin:50% 50% -(宽/2)px`。每面盒子位置、大小都一样，两页之间只差 `rotate`。
+2. 当前这面 `0deg`，下一面 `90deg`（立在右侧），上一面 `-90deg`（立在左侧）。每页只放这三面，再远的不用写。
+3. **`backface-visibility:hidden` 必写**：立在两侧的面朝外，从镜头看是背面，藏起来；不写就能看见立方体的内壁。
+4. 面板里的字、线、镂空都编进同一个 `.s-group`，组里的不写 `data-id`，跟着组转。
+5. 背景照片两页都写、同一个 `data-id`，不动。
+
 #### 常用组合：整页照片交叉淡化
 
 换一张整页照片（同一份稿子里换到另一处地方）时，**前后两页都写两张照片**，都用 `data-id`，要隐去的那张写 `opacity:0`。
@@ -820,9 +840,9 @@ URL 带 `?calm`,或者 `<html>` / `<body>` 上写 `data-motion="calm"`,就打开
 ## 组合规则
 
 - 任何手法的页之后，下一页都可以用任何手法（包括共享元素）。
-- 不要连续三次翻页用同一种手法。元素交接走列表、焦点移交走目录或时间轴（包括绕圆心转）时例外 —— 都是「顺序往前走」，同一个动作重复正是看点。
+- 不要连续三次翻页用同一种手法。元素交接走列表、焦点移交走目录或时间轴（包括绕圆心转）、立方体换面一面一条时例外 —— 都是「顺序往前走」，同一个动作重复正是看点。
 - **不要用 reveal 自带的 `data-transition`**（slide / zoom / convex），也不要用淡入淡出当页间转场。
-  这类整页特效看不出「什么变成了什么」，违背开篇的核心原则；PowerPoint 里的立方体、涡流、碎片同理不用。
+  这类整页特效看不出「什么变成了什么」，违背开篇的核心原则；PowerPoint 里连背景一起转的立方体、涡流、碎片同理不用（背景不动、只转一块面板的看「立方体换面」）。
 - 一页里 `data-st` 只能写一个。
 - 回顾片尾只看进入它的那一次翻页，不算进「连续三次同一种手法」。
 

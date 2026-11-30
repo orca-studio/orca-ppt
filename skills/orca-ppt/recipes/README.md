@@ -52,6 +52,7 @@
 | `diamond-cutout` | 菱形镂空 | 封面、章节页、品牌和产地介绍：整页照片上压一层半透明的白，一串菱形沿对角线斜排挖开、缝宽一致，照片只从菱形窗里透出来并缓慢放大 | [diamond-cutout/RECIPE.md](diamond-cutout/RECIPE.md) |
 | `slash-reveal` | 斜切阴影 | 目录、分步计划、四条要点：一排空心大序号被斜刀口切开、刀口左边落一道灰影，翻一页刀口往右滑开一格，露出那一条的字 | [slash-reveal/RECIPE.md](slash-reveal/RECIPE.md) |
 | `frosted-panel` | 毛玻璃 | 封面、目的地、产品场景介绍：照片很满、字放哪都看不清，放字的那一块照片磨成毛玻璃（模糊、颗粒、压暗一点），翻页时面板边走边变形、后面的照片跟着换 | [frosted-panel/RECIPE.md](frosted-panel/RECIPE.md) |
+| `rotate-cutout` | 镂空旋转 | 目录、章节页、几条并列的要点：整页照片不动，一块半透明的白圆角板挖空大序号、照片从数字里透出来；翻一页板子像立方体一样转过一面 | [rotate-cutout/RECIPE.md](rotate-cutout/RECIPE.md) |
 
 ## 怎么用一个同款
 

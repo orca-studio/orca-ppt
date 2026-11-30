@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 镂空旋转</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/lagoon.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 lagoon，版式 standard）
+参考：抖音 @感觉鹿PPT《页面字太少？镂空排版，炫酷旋转！》。
+做法照原片：整页照片不动；一块圆角矩形（白、透明度 20%、无线条）和大序号「合并形状 → 剪除」，照片从序号里透出来；
+序号右边写标题、一道细线、一段正文。每页一块板子，翻页用 PowerPoint 的「旋转」：照片不动，板子像立方体的一面转走，下一面从右边转进来。
+板子是一个 .s-group（.s-turn），转轴在板子正后方半个板宽处（transform-origin:50% 50% -840px）：
+当前这面 rotate:y 0，下一面 90deg 立在右侧，上一面 -90deg 立在左侧；背面朝外，立着的两面看不见。
+翻页时两面同时转 90°，转到一半两面都看得见，像一个立方体在照片前面转。
+1→2 … 5→6  关系：同一块板子换一面，下一条内容转过来     手法：共享元素（板子绕立方体中轴转 90°，照片不动）
+示例内容：小组名和文案是占位，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：板子上挖空年份，照片从字里透出来。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" data-page="cover" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-cover" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-1-cover"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="500" y="572" style="--type-knockout:340px;">2026</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-1-cover)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:1000px; top:270px;">COASTAL SURVEY · 2026</p>
+      <p class="t-h1" style="left:1000px; top:316px;">海岸带调研</p>
+      <div class="s-accent" style="left:1000px; top:418px; width:560px; height:3px;"></div>
+      <p class="t-body" style="left:1000px; top:452px; width:560px;">沿着一段海岸走了一年，<br>记下浪、沙和岸上的变化。</p>
+      <p class="t-label t-accent" style="left:1000px; top:700px;">潮间带研究小组</p>
+    </div>
+    <div class="s-group" data-id="panel-f1" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-1-f1"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">01</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-1-f1)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">BACKGROUND</p>
+      <p class="t-h1" style="left:760px; top:316px;">研究背景</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">这段海岸的沙滩一年年变窄，退潮后露出的礁石越来越多。我们想弄清楚沙子去了哪里。</p>
+    </div>
+  </section>
+
+  <!-- 2　研究背景：板子转过来一面，挖空 01。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-cover" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-2-cover"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="500" y="572" style="--type-knockout:340px;">2026</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-2-cover)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:1000px; top:270px;">COASTAL SURVEY · 2026</p>
+      <p class="t-h1" style="left:1000px; top:316px;">海岸带调研</p>
+      <div class="s-accent" style="left:1000px; top:418px; width:560px; height:3px;"></div>
+      <p class="t-body" style="left:1000px; top:452px; width:560px;">沿着一段海岸走了一年，<br>记下浪、沙和岸上的变化。</p>
+      <p class="t-label t-accent" style="left:1000px; top:700px;">潮间带研究小组</p>
+    </div>
+    <div class="s-group" data-id="panel-f1" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-2-f1"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">01</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-2-f1)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">BACKGROUND</p>
+      <p class="t-h1" style="left:760px; top:316px;">研究背景</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">这段海岸的沙滩一年年变窄，退潮后露出的礁石越来越多。我们想弄清楚沙子去了哪里。</p>
+    </div>
+    <div class="s-group" data-id="panel-f2" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-2-f2"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">02</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-2-f2)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FIELDWORK</p>
+      <p class="t-h1" style="left:760px; top:316px;">调研过程</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">每月大潮时沿岸走一遍：航拍岸线、在固定点取沙样、记下浪向和退潮后的水线。</p>
+    </div>
+  </section>
+
+  <!-- 3　调研过程：板子转过来一面，挖空 02。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-f1" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-3-f1"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">01</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-3-f1)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">BACKGROUND</p>
+      <p class="t-h1" style="left:760px; top:316px;">研究背景</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">这段海岸的沙滩一年年变窄，退潮后露出的礁石越来越多。我们想弄清楚沙子去了哪里。</p>
+    </div>
+    <div class="s-group" data-id="panel-f2" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-3-f2"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">02</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-3-f2)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FIELDWORK</p>
+      <p class="t-h1" style="left:760px; top:316px;">调研过程</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">每月大潮时沿岸走一遍：航拍岸线、在固定点取沙样、记下浪向和退潮后的水线。</p>
+    </div>
+    <div class="s-group" data-id="panel-f3" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-3-f3"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">03</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-3-f3)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FINDINGS</p>
+      <p class="t-h1" style="left:760px; top:316px;">主要发现</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">冬季的大浪把沙带往深处，春夏又慢慢推回来；但每年推回来的都比带走的少一点。</p>
+    </div>
+  </section>
+
+  <!-- 4　主要发现：板子转过来一面，挖空 03。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-f2" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-4-f2"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">02</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-4-f2)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FIELDWORK</p>
+      <p class="t-h1" style="left:760px; top:316px;">调研过程</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">每月大潮时沿岸走一遍：航拍岸线、在固定点取沙样、记下浪向和退潮后的水线。</p>
+    </div>
+    <div class="s-group" data-id="panel-f3" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-4-f3"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">03</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-4-f3)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FINDINGS</p>
+      <p class="t-h1" style="left:760px; top:316px;">主要发现</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">冬季的大浪把沙带往深处，春夏又慢慢推回来；但每年推回来的都比带走的少一点。</p>
+    </div>
+    <div class="s-group" data-id="panel-f4" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-4-f4"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">04</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-4-f4)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">NEXT STEPS</p>
+      <p class="t-h1" style="left:760px; top:316px;">下一步</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">在最窄的两段试种固沙植物，继续每月测量，看岸线能不能稳下来。</p>
+    </div>
+  </section>
+
+  <!-- 5　下一步：板子转过来一面，挖空 04。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-f3" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-5-f3"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">03</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-5-f3)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">FINDINGS</p>
+      <p class="t-h1" style="left:760px; top:316px;">主要发现</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">冬季的大浪把沙带往深处，春夏又慢慢推回来；但每年推回来的都比带走的少一点。</p>
+    </div>
+    <div class="s-group" data-id="panel-f4" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-5-f4"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">04</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-5-f4)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">NEXT STEPS</p>
+      <p class="t-h1" style="left:760px; top:316px;">下一步</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">在最窄的两段试种固沙植物，继续每月测量，看岸线能不能稳下来。</p>
+    </div>
+    <div class="s-group" data-id="panel-end" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-5-end"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="500" y="572" style="--type-knockout:340px;">谢谢</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-5-end)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:1000px; top:270px;">THANK YOU</p>
+      <p class="t-h1" style="left:1000px; top:316px;">感谢聆听</p>
+      <div class="s-accent" style="left:1000px; top:418px; width:560px; height:3px;"></div>
+      <p class="t-body" style="left:1000px; top:452px; width:560px;">海岸一直在变，<br>我们会接着走下去。</p>
+      <p class="t-label t-accent" style="left:1000px; top:700px;">潮间带研究小组</p>
+    </div>
+  </section>
+
+  <!-- 6　结尾：最后一面，挖空「谢谢」。前后两面立在立方体的左右两侧（±90°），背面朝外看不见 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" style="perspective:2000px;">
+    <img data-id="photo" src="art/sea-shore.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="panel-f4" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y -90deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-6-f4"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">04</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-6-f4)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:760px; top:270px;">NEXT STEPS</p>
+      <p class="t-h1" style="left:760px; top:316px;">下一步</p>
+      <div class="s-accent" style="left:760px; top:418px; width:800px; height:3px;"></div>
+      <p class="t-body" style="left:760px; top:452px; width:800px;">在最窄的两段试种固沙植物，继续每月测量，看岸线能不能稳下来。</p>
+    </div>
+    <div class="s-group" data-id="panel-end" style="left:120px; top:90px; width:1680px; height:900px; transform-origin:50% 50% -840px; rotate:y 0deg; backface-visibility:hidden;">
+      <div class="s-cutout" style="left:0px; top:0px; width:1680px; height:900px; opacity:0.8;">
+        <svg viewBox="0 0 1680 900"><mask id="ko-6-end"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="500" y="572" style="--type-knockout:340px;">谢谢</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-6-end)"/></svg>
+      </div>
+      <p class="t-label t-accent" style="left:1000px; top:270px;">THANK YOU</p>
+      <p class="t-h1" style="left:1000px; top:316px;">感谢聆听</p>
+      <div class="s-accent" style="left:1000px; top:418px; width:560px; height:3px;"></div>
+      <p class="t-body" style="left:1000px; top:452px; width:560px;">海岸一直在变，<br>我们会接着走下去。</p>
+      <p class="t-label t-accent" style="left:1000px; top:700px;">潮间带研究小组</p>
+    </div>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

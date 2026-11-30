@@ -160,6 +160,10 @@ html, body, .reveal { background: var(--bg); }
 .s-cutout { pointer-events: none; filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.32)); }
 .s-cutout > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 .s-cutout > svg > path { fill: var(--cutout, var(--surface-2)); fill-rule: evenodd; }
+/* 字做的洞：路径画不了字，换成 <mask>（白 rect + 字）挖一块 rect —— 和 .s-knockout 同一个写法，只是不淡出。
+   <svg> <mask id="…"> <rect/> <text class="t-knockout">01</text> </mask> <rect mask="url(#…)"/> </svg> */
+.s-cutout > svg > rect { fill: var(--cutout, var(--surface-2)); }
+.s-cutout mask > rect { fill: #fff; }
 /* 斜切刀口（.s-slash）：一块和页面同色的平行四边形，左边是一道斜的刀口，刀口左侧落一道柔和的灰影 ——
    像纸被刀划开、右边那片纸翘起来盖住了后面的东西。PowerPoint 里「平行四边形（填背景色、无轮廓）+
    一个柔化边缘的灰椭圆、粘贴成图片裁掉一半」组合成的那一组。
