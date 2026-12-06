@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 弧形分栏</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/meadow.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 meadow，版式 standard）
+参考：抖音 @感觉鹿PPT《不需要图片，也能做高级的PPT目录页》。
+做法照原片：五根竖条共用一条弧形屏的上下边（原片是矩形和上下两个椭圆「合并形状 · 拆分」，再删掉碎块），
+这里每根条写一个 clip-path 多边形，上下边各 7 个点，都从同一条弧上取 —— 条怎么挪、怎么变宽，五根拼起来还是那块弧形屏。
+1、3、5 深草绿（.s-surface），2、4 嫩绿（.s-accent-soft），颜色整份不变。
+1→2  关系：封面标题留下来，缩到左上角当页眉；目录五栏按顺序浮入        手法：共享元素   共享：deck；五栏 data-anim="float @0 / .2 / .4 / .6 / .8"
+2→3 … 6→7  关系：讲到哪一章，哪一栏拉宽、写出正文，其余收成窄条只留序号   手法：形态变换（整组重排：五根条、五个序号、五道短线同时动，不错开）
+7→8  关系：讲完了收回目录的样子                                      手法：形态变换（同上），标题换成谢谢
+示例内容：一个会员系统项目的年度汇报，五章文案是占位。
+-->
+<div class="slides">
+
+  <!-- 1　封面：标题居中，背后一行淡绿的大字；底部那层嫩绿渐变整份稿子都在 -->
+  <section data-auto-animate data-hold="3" data-page="cover">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">R E P O R T</span></p>
+    <p class="t-display" data-id="deck" style="left:120px; top:400px; width:1680px; text-align:center;">会员系统项目汇报</p>
+    <div class="s-surface" style="left:940px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:660px; width:1680px; text-align:center;">2026 年度汇报 · 华东事业部</p>
+  </section>
+
+  <!-- 2　目录：标题缩到左上角；五栏按顺序浮入，每栏比前一栏晚 0.2 秒（原片的「浮入 + 延迟」） -->
+  <section data-auto-animate data-hold="3.5">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">C O N T E N T S</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <p class="t-h1" data-auto-animate-delay="0.6" style="left:660px; top:120px; width:600px; text-align:center;">目　录</p>
+    <p class="t-label" data-auto-animate-delay="0.7" style="left:660px; top:236px; width:600px; text-align:center;">C O N T E N T S</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" data-anim="float @0.0" style="left:120px; top:320px; width:320px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 1.27%, 33.33% 2.46%, 50% 3.56%, 66.67% 4.58%, 83.33% 5.51%, 100% 6.37%, 100% 94.83%, 83.33% 95.52%, 66.67% 96.28%, 50% 97.11%, 33.33% 98.01%, 16.67% 98.97%, 0% 100%);"></div>
+    <p class="t-display t-on-surface" data-id="num-1" data-anim="float @0.0" style="left:120px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" data-anim="float @0.0" style="left:260px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-1" data-anim="float @0.0" style="left:120px; top:704px; width:320px; text-align:center;">背景分析</p>
+    <p class="t-label t-on-surface" data-id="en-1" data-anim="float @0.0" style="left:120px; top:780px; width:320px; text-align:center;">BACKGROUND</p>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" data-anim="float @0.2" style="left:460px; top:361px; width:320px; height:546px; border-radius:0; clip-path: polygon(0% 0.06%, 16.67% 0.90%, 33.33% 1.64%, 50% 2.29%, 66.67% 2.85%, 83.33% 3.31%, 100% 3.67%, 100% 96.96%, 83.33% 97.26%, 66.67% 97.63%, 50% 98.08%, 33.33% 98.61%, 16.67% 99.21%, 0% 99.89%);"></div>
+    <p class="t-display t-on-accent" data-id="num-2" data-anim="float @0.2" style="left:460px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" data-anim="float @0.2" style="left:600px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-accent" data-id="title-2" data-anim="float @0.2" style="left:460px; top:704px; width:320px; text-align:center;">项目介绍</p>
+    <p class="t-label t-on-accent" data-id="en-2" data-anim="float @0.2" style="left:460px; top:780px; width:320px; text-align:center;">PROJECT</p>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" data-anim="float @0.4" style="left:800px; top:381px; width:320px; height:509px; border-radius:0; clip-path: polygon(0% 0.13%, 16.67% 0.39%, 33.33% 0.54%, 50% 0.59%, 66.67% 0.54%, 83.33% 0.39%, 100% 0.13%, 100% 99.98%, 83.33% 99.77%, 66.67% 99.65%, 50% 99.61%, 33.33% 99.65%, 16.67% 99.77%, 0% 99.98%);"></div>
+    <p class="t-display t-on-surface" data-id="num-3" data-anim="float @0.4" style="left:800px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" data-anim="float @0.4" style="left:940px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-3" data-anim="float @0.4" style="left:800px; top:704px; width:320px; text-align:center;">项目运营</p>
+    <p class="t-label t-on-surface" data-id="en-3" data-anim="float @0.4" style="left:800px; top:780px; width:320px; text-align:center;">OPERATIONS</p>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" data-anim="float @0.6" style="left:1140px; top:361px; width:320px; height:546px; border-radius:0; clip-path: polygon(0% 3.67%, 16.67% 3.31%, 33.33% 2.85%, 50% 2.29%, 66.67% 1.64%, 83.33% 0.90%, 100% 0.06%, 100% 99.89%, 83.33% 99.21%, 66.67% 98.61%, 50% 98.08%, 33.33% 97.63%, 16.67% 97.26%, 0% 96.96%);"></div>
+    <p class="t-display t-on-accent" data-id="num-4" data-anim="float @0.6" style="left:1140px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" data-anim="float @0.6" style="left:1280px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-accent" data-id="title-4" data-anim="float @0.6" style="left:1140px; top:704px; width:320px; text-align:center;">企业规划</p>
+    <p class="t-label t-on-accent" data-id="en-4" data-anim="float @0.6" style="left:1140px; top:780px; width:320px; text-align:center;">PLANNING</p>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" data-anim="float @0.8" style="left:1480px; top:320px; width:320px; height:620px; border-radius:0; clip-path: polygon(0% 6.37%, 16.67% 5.51%, 33.33% 4.58%, 50% 3.56%, 66.67% 2.46%, 83.33% 1.27%, 100% 0%, 100% 100%, 83.33% 98.97%, 66.67% 98.01%, 50% 97.11%, 33.33% 96.28%, 16.67% 95.52%, 0% 94.83%);"></div>
+    <p class="t-display t-on-surface" data-id="num-5" data-anim="float @0.8" style="left:1480px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" data-anim="float @0.8" style="left:1620px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-5" data-anim="float @0.8" style="left:1480px; top:704px; width:320px; text-align:center;">风险评估</p>
+    <p class="t-label t-on-surface" data-id="en-5" data-anim="float @0.8" style="left:1480px; top:780px; width:320px; text-align:center;">RISK</p>
+  </section>
+
+  <!-- 3　第 1 章：第 1 栏拉宽成 960，其余收成 160 的窄条，五根条的上下边还是同一条弧 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">BACKGROUND</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <!-- 第 1 栏（展开） -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:960px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 3.56%, 33.33% 6.37%, 50% 8.43%, 66.67% 9.74%, 83.33% 10.30%, 100% 10.11%, 100% 91.78%, 83.33% 91.63%, 66.67% 92.09%, 50% 93.15%, 33.33% 94.83%, 16.67% 97.11%, 0% 100%);"></div>
+    <p class="t-display t-on-surface" data-id="num-1" style="left:200px; top:388px;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:208px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-id="title-1" style="left:200px; top:624px;">背景分析</p>
+    <p class="t-label t-on-surface" data-id="en-1" style="left:204px; top:724px;">BACKGROUND</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:200px; top:768px; width:760px;">行业三年增速放缓，存量竞争成为主线，<br>客户从比价格转向比服务。</p>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:1100px; top:375px; width:160px; height:520px; border-radius:0; clip-path: polygon(0% 1.39%, 16.67% 1.25%, 33.33% 1.08%, 50% 0.89%, 66.67% 0.67%, 83.33% 0.43%, 100% 0.16%, 100% 99.93%, 83.33% 99.71%, 66.67% 99.52%, 50% 99.34%, 33.33% 99.18%, 16.67% 99.05%, 0% 98.93%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-2" style="left:1100px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:1160px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" style="left:1280px; top:363px; width:160px; height:542px; border-radius:0; clip-path: polygon(0% 2.16%, 16.67% 1.86%, 33.33% 1.54%, 50% 1.20%, 66.67% 0.83%, 83.33% 0.44%, 100% 0.02%, 100% 100%, 83.33% 99.66%, 66.67% 99.34%, 50% 99.04%, 33.33% 98.76%, 16.67% 98.50%, 0% 98.26%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-3" style="left:1280px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:1340px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:1460px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 3%, 16.67% 2.57%, 33.33% 2.12%, 50% 1.64%, 66.67% 1.15%, 83.33% 0.63%, 100% 0.08%, 100% 99.84%, 83.33% 99.40%, 66.67% 98.98%, 50% 98.58%, 33.33% 98.19%, 16.67% 97.82%, 0% 97.47%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-4" style="left:1460px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:1520px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" style="left:1640px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 3.56%, 16.67% 3.02%, 33.33% 2.46%, 50% 1.87%, 66.67% 1.27%, 83.33% 0.64%, 100% 0%, 100% 100%, 83.33% 99.48%, 66.67% 98.97%, 50% 98.48%, 33.33% 98.01%, 16.67% 97.55%, 0% 97.11%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-5" style="left:1640px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:1700px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+  </section>
+
+  <!-- 4　第 2 章：第 2 栏拉宽成 960，其余收成 160 的窄条，五根条的上下边还是同一条弧 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">PROJECT</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 0.64%, 33.33% 1.27%, 50% 1.87%, 66.67% 2.46%, 83.33% 3.02%, 100% 3.56%, 100% 97.11%, 83.33% 97.55%, 66.67% 98.01%, 50% 98.48%, 33.33% 98.97%, 16.67% 99.48%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-1" style="left:120px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:180px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 2 栏（展开） -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:300px; top:344px; width:960px; height:577px; border-radius:0; clip-path: polygon(0% 0.08%, 16.67% 3%, 33.33% 5.12%, 50% 6.42%, 66.67% 6.93%, 83.33% 6.62%, 100% 5.52%, 100% 95.43%, 83.33% 94.53%, 66.67% 94.29%, 50% 94.69%, 33.33% 95.76%, 16.67% 97.47%, 0% 99.84%);"></div>
+    <p class="t-display t-on-accent" data-id="num-2" style="left:380px; top:388px;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:388px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-accent" data-id="title-2" data-auto-animate-delay="0.6" style="left:380px; top:624px;">项目介绍</p>
+    <p class="t-label t-on-accent" data-id="en-2" data-auto-animate-delay="0.6" style="left:384px; top:724px;">PROJECT</p>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:380px; top:768px; width:760px;">一套面向门店的会员系统，<br>从开卡、积分到复购一条链路打通。</p>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" style="left:1280px; top:363px; width:160px; height:542px; border-radius:0; clip-path: polygon(0% 2.16%, 16.67% 1.86%, 33.33% 1.54%, 50% 1.20%, 66.67% 0.83%, 83.33% 0.44%, 100% 0.02%, 100% 100%, 83.33% 99.66%, 66.67% 99.34%, 50% 99.04%, 33.33% 98.76%, 16.67% 98.50%, 0% 98.26%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-3" style="left:1280px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:1340px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:1460px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 3%, 16.67% 2.57%, 33.33% 2.12%, 50% 1.64%, 66.67% 1.15%, 83.33% 0.63%, 100% 0.08%, 100% 99.84%, 83.33% 99.40%, 66.67% 98.98%, 50% 98.58%, 33.33% 98.19%, 16.67% 97.82%, 0% 97.47%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-4" style="left:1460px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:1520px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" style="left:1640px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 3.56%, 16.67% 3.02%, 33.33% 2.46%, 50% 1.87%, 66.67% 1.27%, 83.33% 0.64%, 100% 0%, 100% 100%, 83.33% 99.48%, 66.67% 98.97%, 50% 98.48%, 33.33% 98.01%, 16.67% 97.55%, 0% 97.11%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-5" style="left:1640px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:1700px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+  </section>
+
+  <!-- 5　第 3 章：第 3 栏拉宽成 960，其余收成 160 的窄条，五根条的上下边还是同一条弧 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">OPERATIONS</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 0.64%, 33.33% 1.27%, 50% 1.87%, 66.67% 2.46%, 83.33% 3.02%, 100% 3.56%, 100% 97.11%, 83.33% 97.55%, 66.67% 98.01%, 50% 98.48%, 33.33% 98.97%, 16.67% 99.48%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-1" style="left:120px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:180px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:300px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 0.08%, 16.67% 0.63%, 33.33% 1.15%, 50% 1.64%, 66.67% 2.12%, 83.33% 2.57%, 100% 3%, 100% 97.47%, 83.33% 97.82%, 66.67% 98.19%, 50% 98.58%, 33.33% 98.98%, 16.67% 99.40%, 0% 99.84%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-2" style="left:300px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:360px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 3 栏（展开） -->
+    <div class="s-surface" data-id="bar-3" style="left:480px; top:363px; width:960px; height:542px; border-radius:0; clip-path: polygon(0% 0.02%, 16.67% 2.16%, 33.33% 3.45%, 50% 3.87%, 66.67% 3.45%, 83.33% 2.16%, 100% 0.02%, 100% 100%, 83.33% 98.26%, 66.67% 97.21%, 50% 96.86%, 33.33% 97.21%, 16.67% 98.26%, 0% 100%);"></div>
+    <p class="t-display t-on-surface" data-id="num-3" style="left:560px; top:388px;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:568px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-id="title-3" data-auto-animate-delay="0.6" style="left:560px; top:624px;">项目运营</p>
+    <p class="t-label t-on-surface" data-id="en-3" data-auto-animate-delay="0.6" style="left:564px; top:724px;">OPERATIONS</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:560px; top:768px; width:760px;">先在华东 12 家门店试点，<br>每两周复盘一次，跑通再铺开。</p>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:1460px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 3%, 16.67% 2.57%, 33.33% 2.12%, 50% 1.64%, 66.67% 1.15%, 83.33% 0.63%, 100% 0.08%, 100% 99.84%, 83.33% 99.40%, 66.67% 98.98%, 50% 98.58%, 33.33% 98.19%, 16.67% 97.82%, 0% 97.47%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-4" style="left:1460px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:1520px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" style="left:1640px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 3.56%, 16.67% 3.02%, 33.33% 2.46%, 50% 1.87%, 66.67% 1.27%, 83.33% 0.64%, 100% 0%, 100% 100%, 83.33% 99.48%, 66.67% 98.97%, 50% 98.48%, 33.33% 98.01%, 16.67% 97.55%, 0% 97.11%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-5" style="left:1640px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:1700px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+  </section>
+
+  <!-- 6　第 4 章：第 4 栏拉宽成 960，其余收成 160 的窄条，五根条的上下边还是同一条弧 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">PLANNING</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 0.64%, 33.33% 1.27%, 50% 1.87%, 66.67% 2.46%, 83.33% 3.02%, 100% 3.56%, 100% 97.11%, 83.33% 97.55%, 66.67% 98.01%, 50% 98.48%, 33.33% 98.97%, 16.67% 99.48%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-1" style="left:120px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:180px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:300px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 0.08%, 16.67% 0.63%, 33.33% 1.15%, 50% 1.64%, 66.67% 2.12%, 83.33% 2.57%, 100% 3%, 100% 97.47%, 83.33% 97.82%, 66.67% 98.19%, 50% 98.58%, 33.33% 98.98%, 16.67% 99.40%, 0% 99.84%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-2" style="left:300px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:360px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" style="left:480px; top:363px; width:160px; height:542px; border-radius:0; clip-path: polygon(0% 0.02%, 16.67% 0.44%, 33.33% 0.83%, 50% 1.20%, 66.67% 1.54%, 83.33% 1.86%, 100% 2.16%, 100% 98.26%, 83.33% 98.50%, 66.67% 98.76%, 50% 99.04%, 33.33% 99.34%, 16.67% 99.66%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-3" style="left:480px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:540px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 4 栏（展开） -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:660px; top:344px; width:960px; height:577px; border-radius:0; clip-path: polygon(0% 5.52%, 16.67% 6.62%, 33.33% 6.93%, 50% 6.42%, 66.67% 5.12%, 83.33% 3%, 100% 0.08%, 100% 99.84%, 83.33% 97.47%, 66.67% 95.76%, 50% 94.69%, 33.33% 94.29%, 16.67% 94.53%, 0% 95.43%);"></div>
+    <p class="t-display t-on-accent" data-id="num-4" style="left:740px; top:388px;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:748px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-accent" data-id="title-4" data-auto-animate-delay="0.6" style="left:740px; top:624px;">企业规划</p>
+    <p class="t-label t-on-accent" data-id="en-4" data-auto-animate-delay="0.6" style="left:744px; top:724px;">PLANNING</p>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:740px; top:768px; width:760px;">三年内覆盖 200 家门店，<br>会员贡献的营收占到一半以上。</p>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" style="left:1640px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 3.56%, 16.67% 3.02%, 33.33% 2.46%, 50% 1.87%, 66.67% 1.27%, 83.33% 0.64%, 100% 0%, 100% 100%, 83.33% 99.48%, 66.67% 98.97%, 50% 98.48%, 33.33% 98.01%, 16.67% 97.55%, 0% 97.11%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-5" style="left:1640px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:1700px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+  </section>
+
+  <!-- 7　第 5 章：第 5 栏拉宽成 960，其余收成 160 的窄条，五根条的上下边还是同一条弧 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">RISK</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:160px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 0.64%, 33.33% 1.27%, 50% 1.87%, 66.67% 2.46%, 83.33% 3.02%, 100% 3.56%, 100% 97.11%, 83.33% 97.55%, 66.67% 98.01%, 50% 98.48%, 33.33% 98.97%, 16.67% 99.48%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-1" style="left:120px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:180px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:300px; top:344px; width:160px; height:577px; border-radius:0; clip-path: polygon(0% 0.08%, 16.67% 0.63%, 33.33% 1.15%, 50% 1.64%, 66.67% 2.12%, 83.33% 2.57%, 100% 3%, 100% 97.47%, 83.33% 97.82%, 66.67% 98.19%, 50% 98.58%, 33.33% 98.98%, 16.67% 99.40%, 0% 99.84%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-2" style="left:300px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:360px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" style="left:480px; top:363px; width:160px; height:542px; border-radius:0; clip-path: polygon(0% 0.02%, 16.67% 0.44%, 33.33% 0.83%, 50% 1.20%, 66.67% 1.54%, 83.33% 1.86%, 100% 2.16%, 100% 98.26%, 83.33% 98.50%, 66.67% 98.76%, 50% 99.04%, 33.33% 99.34%, 16.67% 99.66%, 0% 100%);"></div>
+    <p class="t-h2 t-on-surface" data-id="num-3" style="left:480px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:540px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:660px; top:375px; width:160px; height:520px; border-radius:0; clip-path: polygon(0% 0.16%, 16.67% 0.43%, 33.33% 0.67%, 50% 0.89%, 66.67% 1.08%, 83.33% 1.25%, 100% 1.39%, 100% 98.93%, 83.33% 99.05%, 66.67% 99.18%, 50% 99.34%, 33.33% 99.52%, 16.67% 99.71%, 0% 99.93%);"></div>
+    <p class="t-h2 t-on-accent" data-id="num-4" style="left:660px; top:560px; width:160px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:720px; top:640px; width:40px; height:4px; border-radius:0;"></div>
+    <!-- 第 5 栏（展开） -->
+    <div class="s-surface" data-id="bar-5" style="left:840px; top:320px; width:960px; height:620px; border-radius:0; clip-path: polygon(0% 10.11%, 16.67% 10.30%, 33.33% 9.74%, 50% 8.43%, 66.67% 6.37%, 83.33% 3.56%, 100% 0%, 100% 100%, 83.33% 97.11%, 66.67% 94.83%, 50% 93.15%, 33.33% 92.09%, 16.67% 91.63%, 0% 91.78%);"></div>
+    <p class="t-display t-on-surface" data-id="num-5" style="left:920px; top:388px;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:928px; top:596px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-id="title-5" data-auto-animate-delay="0.6" style="left:920px; top:624px;">风险评估</p>
+    <p class="t-label t-on-surface" data-id="en-5" data-auto-animate-delay="0.6" style="left:924px; top:724px;">RISK</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:920px; top:768px; width:760px;">最大的风险在数据迁移和店员培训，<br>都留出了一个月的缓冲。</p>
+  </section>
+
+  <!-- 8　结尾：五栏收回目录的样子，标题换成谢谢 -->
+  <section data-auto-animate data-hold="3">
+    <div data-id="wash" style="left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(180deg, var(--bg) 35%, var(--surface-2));"></div>
+    <p class="t-display" style="left:120px; top:80px; width:1680px; text-align:center;" data-auto-animate-delay="0.6"><span class="t-gradient" style="--grad: linear-gradient(180deg, color-mix(in oklch, var(--accent-soft) 55%, transparent), color-mix(in oklch, var(--accent-soft) 0%, transparent) 90%);">T H A N K S</span></p>
+    <p class="t-label t-dim" data-id="deck" style="left:120px; top:100px;">会员系统项目汇报</p>
+    <p class="t-h1" data-auto-animate-delay="0.6" style="left:660px; top:120px; width:600px; text-align:center;">谢谢观看</p>
+    <p class="t-label" data-auto-animate-delay="0.7" style="left:660px; top:236px; width:600px; text-align:center;">T H A N K　Y O U</p>
+    <!-- 第 1 栏 -->
+    <div class="s-surface" data-id="bar-1" style="left:120px; top:320px; width:320px; height:620px; border-radius:0; clip-path: polygon(0% 0%, 16.67% 1.27%, 33.33% 2.46%, 50% 3.56%, 66.67% 4.58%, 83.33% 5.51%, 100% 6.37%, 100% 94.83%, 83.33% 95.52%, 66.67% 96.28%, 50% 97.11%, 33.33% 98.01%, 16.67% 98.97%, 0% 100%);"></div>
+    <p class="t-display t-on-surface" data-id="num-1" style="left:120px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">01</span></p>
+    <div class="s-surface-2" data-id="dash-1" style="left:260px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-1" data-auto-animate-delay="0.6" style="left:120px; top:704px; width:320px; text-align:center;">背景分析</p>
+    <p class="t-label t-on-surface" data-id="en-1" data-auto-animate-delay="0.6" style="left:120px; top:780px; width:320px; text-align:center;">BACKGROUND</p>
+    <!-- 第 2 栏 -->
+    <div class="s-accent-soft" data-id="bar-2" style="left:460px; top:361px; width:320px; height:546px; border-radius:0; clip-path: polygon(0% 0.06%, 16.67% 0.90%, 33.33% 1.64%, 50% 2.29%, 66.67% 2.85%, 83.33% 3.31%, 100% 3.67%, 100% 96.96%, 83.33% 97.26%, 66.67% 97.63%, 50% 98.08%, 33.33% 98.61%, 16.67% 99.21%, 0% 99.89%);"></div>
+    <p class="t-display t-on-accent" data-id="num-2" style="left:460px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">02</span></p>
+    <div class="s-surface" data-id="dash-2" style="left:600px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-accent" data-id="title-2" data-auto-animate-delay="0.6" style="left:460px; top:704px; width:320px; text-align:center;">项目介绍</p>
+    <p class="t-label t-on-accent" data-id="en-2" data-auto-animate-delay="0.6" style="left:460px; top:780px; width:320px; text-align:center;">PROJECT</p>
+    <!-- 第 3 栏 -->
+    <div class="s-surface" data-id="bar-3" style="left:800px; top:381px; width:320px; height:509px; border-radius:0; clip-path: polygon(0% 0.13%, 16.67% 0.39%, 33.33% 0.54%, 50% 0.59%, 66.67% 0.54%, 83.33% 0.39%, 100% 0.13%, 100% 99.98%, 83.33% 99.77%, 66.67% 99.65%, 50% 99.61%, 33.33% 99.65%, 16.67% 99.77%, 0% 99.98%);"></div>
+    <p class="t-display t-on-surface" data-id="num-3" style="left:800px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">03</span></p>
+    <div class="s-surface-2" data-id="dash-3" style="left:940px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-3" data-auto-animate-delay="0.6" style="left:800px; top:704px; width:320px; text-align:center;">项目运营</p>
+    <p class="t-label t-on-surface" data-id="en-3" data-auto-animate-delay="0.6" style="left:800px; top:780px; width:320px; text-align:center;">OPERATIONS</p>
+    <!-- 第 4 栏 -->
+    <div class="s-accent-soft" data-id="bar-4" style="left:1140px; top:361px; width:320px; height:546px; border-radius:0; clip-path: polygon(0% 3.67%, 16.67% 3.31%, 33.33% 2.85%, 50% 2.29%, 66.67% 1.64%, 83.33% 0.90%, 100% 0.06%, 100% 99.89%, 83.33% 99.21%, 66.67% 98.61%, 50% 98.08%, 33.33% 97.63%, 16.67% 97.26%, 0% 96.96%);"></div>
+    <p class="t-display t-on-accent" data-id="num-4" style="left:1140px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">04</span></p>
+    <div class="s-surface" data-id="dash-4" style="left:1280px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-accent" data-id="title-4" data-auto-animate-delay="0.6" style="left:1140px; top:704px; width:320px; text-align:center;">企业规划</p>
+    <p class="t-label t-on-accent" data-id="en-4" data-auto-animate-delay="0.6" style="left:1140px; top:780px; width:320px; text-align:center;">PLANNING</p>
+    <!-- 第 5 栏 -->
+    <div class="s-surface" data-id="bar-5" style="left:1480px; top:320px; width:320px; height:620px; border-radius:0; clip-path: polygon(0% 6.37%, 16.67% 5.51%, 33.33% 4.58%, 50% 3.56%, 66.67% 2.46%, 83.33% 1.27%, 100% 0%, 100% 100%, 83.33% 98.97%, 66.67% 98.01%, 50% 97.11%, 33.33% 96.28%, 16.67% 95.52%, 0% 94.83%);"></div>
+    <p class="t-display t-on-surface" data-id="num-5" style="left:1480px; top:452px; width:320px; text-align:center;"><span class="t-gradient" style="--grad-angle:180deg; --grad-a: var(--text-on-surface); --grad-b: color-mix(in oklch, var(--text-on-surface) 70%, transparent); --grad-c: color-mix(in oklch, var(--text-on-surface) 15%, transparent);">05</span></p>
+    <div class="s-surface-2" data-id="dash-5" style="left:1620px; top:668px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h2 t-on-surface" data-id="title-5" style="left:1480px; top:704px; width:320px; text-align:center;">风险评估</p>
+    <p class="t-label t-on-surface" data-id="en-5" style="left:1480px; top:780px; width:320px; text-align:center;">RISK</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

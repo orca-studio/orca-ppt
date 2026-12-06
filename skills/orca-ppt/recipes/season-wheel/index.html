@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 四季转盘</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/ink-wash.css">
+  <link rel="stylesheet" href="../../runtime/palettes/celadon.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Ink Wash，配色 celadon，版式 standard）
+样稿：一座虚构的江南园林「停云园」的四季游览手册。照片由 codex-imagegen 生成，文案是示意。
+参考的做法：一个大圆和一横一竖两根长条「合并形状 → 拆分」成四瓣，每瓣填一张照片；圆心钉在页面左上角，只露出右下那一瓣。
+每页把圆转 90°，切换选平滑：下一张照片从画面上方转下来，右边的字换成这一季的。
+转盘是一个 .s-group（data-id="wheel"），盒子 2200×2200、圆心 (0, 0)，每页只改 rotate：-90 → 0 → 90 → 180 → 270 → 360，一直顺时针。
+四张照片在组里各占一个象限，预先反着转好（夏 -90°、秋 -180°、冬 -270°），转到右下那格时正好是正的。圆心的小圆点是组里最上面一层整盘大小的径向渐变，跟着组转。
+1→2 … 5→6  关系：同一个转盘顺时针转一格，下一季转进来   手法：共享元素（绕圆心转，wheel）
+右栏的字不做共享元素：旧的上移淡出，新的 0.8 秒起上浮，依次加 0.08。
+-->
+<div class="slides">
+
+  <!-- 1　封面：转盘停在 -90°，露出左下那格的冬景（冬尽），右边写园名和总题 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" data-page="cover">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:-90deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">TINGYUN GARDEN · 江南</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">一园四时</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:640px;">粉墙黛瓦，一方池水，一座九曲桥。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:570px; width:640px;">同一座园子，春夏秋冬各是一副模样。</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.12" style="left:1120px; top:880px;">停云园 · 四季游览手册</p>
+  </section>
+
+  <!-- 2　春：转盘顺时针转 90°，春景从画面上方转下来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:0deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">CHUN · 三月至五月</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">花信</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1120px; top:495px; width:128px; text-align:center;">桃花</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1270px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1270px; top:495px; width:128px; text-align:center;">新柳</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1420px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1420px; top:495px; width:128px; text-align:center;">晨雾</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:582px; width:640px;">三月，桃花和白梅压过粉墙，新柳垂到水面上。</p>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1120px; top:732px; width:640px;">清晨起一层薄雾，从月洞门里望出去，像一幅没干的水彩。</p>
+  </section>
+
+  <!-- 3　夏：再转 90°，夏景转进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:90deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">XIA · 六月至八月</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">荷风</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1120px; top:495px; width:128px; text-align:center;">荷花</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1270px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1270px; top:495px; width:128px; text-align:center;">浓荫</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1420px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1420px; top:495px; width:128px; text-align:center;">晴空</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:582px; width:640px;">六月，荷叶铺满半个池塘，粉荷一朵朵从叶间冒出来。</p>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1120px; top:732px; width:640px;">九曲桥上风最凉，在亭子里坐一下午也不嫌热。</p>
+  </section>
+
+  <!-- 4　秋：再转 90°，秋景转进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:180deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">QIU · 九月至十一月</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">霜枫</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1120px; top:495px; width:128px; text-align:center;">红枫</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1270px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1270px; top:495px; width:128px; text-align:center;">银杏</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1420px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1420px; top:495px; width:128px; text-align:center;">落叶</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:582px; width:640px;">十月，亭边的红枫和银杏一起变色，落叶漂满池面。</p>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1120px; top:732px; width:640px;">傍晚的斜阳最好看，整座园子像镀了一层金。</p>
+  </section>
+
+  <!-- 5　冬：再转 90°，冬景转进来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:270deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">DONG · 十二月至二月</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">雪庭</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1120px; top:495px; width:128px; text-align:center;">初雪</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1270px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1270px; top:495px; width:128px; text-align:center;">腊梅</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1420px; top:486px; width:128px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1420px; top:495px; width:128px; text-align:center;">冰池</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:582px; width:640px;">一场雪后，瓦顶、假山和石桥都白了，池子结了半面薄冰。</p>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1120px; top:732px; width:640px;">腊梅和红梅这时开，雪里的一点红隔着月洞门也看得见。</p>
+  </section>
+
+  <!-- 6　结尾：转满一圈（360°），又回到春天 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="mist" src="art/mist.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="wheel" style="left:-1100px; top:-1100px; width:2200px; height:2200px; border-radius:50%; overflow:hidden; rotate:360deg;">
+        <img src="art/spring.webp" alt="" style="left:1100px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:0deg;">
+        <img src="art/summer.webp" alt="" style="left:1100px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-90deg;">
+        <img src="art/autumn.webp" alt="" style="left:0px; top:0px; width:1100px; height:1100px; object-fit:cover; rotate:-180deg;">
+        <img src="art/winter.webp" alt="" style="left:0px; top:1100px; width:1100px; height:1100px; object-fit:cover; rotate:-270deg;">
+        <div style="left:0px; top:0px; width:2200px; height:2200px; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0px, var(--accent) 118px, transparent 120px);"></div>
+      </div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.80" style="left:1120px; top:230px;">SI SHI LUN ZHUAN · 四时轮转</p>
+    <p class="t-display" data-auto-animate-delay="0.88" style="left:1120px; top:286px;">春又来</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1120px; top:486px; width:640px;">转完一圈，园子又回到了春天。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1120px; top:570px; width:640px;">下一个花信，停云园见。</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.12" style="left:1120px; top:880px;">停云园 · 四季游览手册</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

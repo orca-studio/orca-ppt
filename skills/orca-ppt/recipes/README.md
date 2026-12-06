@@ -53,6 +53,13 @@
 | `slash-reveal` | 斜切阴影 | 目录、分步计划、四条要点：一排空心大序号被斜刀口切开、刀口左边落一道灰影，翻一页刀口往右滑开一格，露出那一条的字 | [slash-reveal/RECIPE.md](slash-reveal/RECIPE.md) |
 | `frosted-panel` | 毛玻璃 | 封面、目的地、产品场景介绍：照片很满、字放哪都看不清，放字的那一块照片磨成毛玻璃（模糊、颗粒、压暗一点），翻页时面板边走边变形、后面的照片跟着换 | [frosted-panel/RECIPE.md](frosted-panel/RECIPE.md) |
 | `rotate-cutout` | 镂空旋转 | 目录、章节页、几条并列的要点：整页照片不动，一块半透明的白圆角板挖空大序号、照片从数字里透出来；翻一页板子像立方体一样转过一面 | [rotate-cutout/RECIPE.md](rotate-cutout/RECIPE.md) |
+| `trapezoid-cutout` | 梯形镂空 | 封面、章节页、路线和目的地介绍：整页照片上压一层半透明的白，四块竖梯形像一扇折开的屏风挖开，照片只从屏风里透出来并缓慢放大 | [trapezoid-cutout/RECIPE.md](trapezoid-cutout/RECIPE.md) |
+| `curve-columns` | 弧形分栏 | 目录、章节导航、五条并列的要点：一排深浅交替的竖条共用一条弧形屏的上下边，五栏依次浮入；翻一页讲到的那栏拉宽写出正文，其余收成窄条，拼起来还是那块弧形屏 | [curve-columns/RECIPE.md](curve-columns/RECIPE.md) |
+| `shape-mask` | 形状蒙版 | 时尚 lookbook、新品发布、作品集章节页：人像只从一组形状里透出来 —— 方格、融球、斜带切块、斜胶囊、弧边、波浪，翻一页形状直接变成下一种，照片跟着换 | [shape-mask/RECIPE.md](shape-mask/RECIPE.md) |
+| `stretch-reveal` | 拉伸展开 | 旅行手记、目录、四个并列的地点：四根竖条写竖排章名，照片藏在条后面，讲到哪章那张照片从条的右边拉宽成横幅、后面的条被推开 | [stretch-reveal/RECIPE.md](stretch-reveal/RECIPE.md) |
+| `paper-fold` | 折纸效果 | 名画赏析课、人物介绍、画展导览：图片不够宽，同一张图放大模糊压暗铺满整页，清晰的原图折回去一角，两片白灰渐变的纸盖住折痕；每页折痕带着模糊底和字从左边推进来，右边换一幅画 | [paper-fold/RECIPE.md](paper-fold/RECIPE.md) |
+| `season-wheel` | 四季转盘 | 四季游览、四个景点、四个系列：一个圆切成四瓣、每瓣一张照片，圆心钉在页面左上角只露出一瓣；翻一页整个圆顺时针转 90°，下一张照片从画面上方转下来 | [season-wheel/RECIPE.md](season-wheel/RECIPE.md) |
+| `curve-ribbon` | 曲线飘带 | 文旅宣传、城市名片、几处景点连着讲：一条飘带在右边盘旋上去，每折一张图、描一圈白边；封面上飘带顺着带子一折接一折擦出来，翻一页整条飘带往下流一圈，下一处转到最前面 | [curve-ribbon/RECIPE.md](curve-ribbon/RECIPE.md) |
 
 ## 怎么用一个同款
 

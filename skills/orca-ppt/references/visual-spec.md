@@ -131,6 +131,9 @@
 | `.s-slot` | 贴着左缘、铺满整高的侧板，右边沿一道亮线、往右投影子 | 和 `.s-drawer` 一起用，写在抽屉后面（同款 `drawer-tabs`） |
 | `.s-drawer` | 从侧板右边沿伸出来的磨砂序号格，左边不画边，上右下一圈白细线 | 章节、步骤的序号：这一步那格拉长，其余收着（同款 `drawer-tabs`） |
 | `.s-pane` | 毛玻璃面板：后面的照片模糊、带颗粒、压暗一点透出来，直角、四面一圈软影子，不加暗色底 | 照片太满、字放哪都看不清：在放字的地方磨出一块玻璃（见「毛玻璃面板」，同款 `frosted-panel`） |
+| `.s-fold` | 一片翻起来的纸：白、灰、白的锥形渐变，圆心在折痕尖 `--fold-x` / `--fold-y`，从角度 `--fold-a` 扫到 `--fold-b`；形状写在行内 `clip-path` 上。`.s-fold-shade` 是折痕往图里落的那道影子（下面那片加 `.is-back`） | 图片不够宽：清晰的图切出「<」形折痕，两侧各压一片纸，和 `.s-blur` 一起用（见「折纸」，同款 `paper-fold`） |
+| `.s-blur` | 一张图放大、模糊（`--blur`，默认 40px）、压暗（`--dim`，默认 0.6）铺满整页，四边各多铺 80px | 折纸后面那一层：同一张图补齐不够宽的那一边，字写在上面用 `.t-on-glass` |
+| `.s-ribbon` | 飘带的一折：整页大小，形状写在行内 `clip-path`（px 多边形），图写在行内 `background-image`，图框用 `--bx` / `--by` / `--bw` / `--bh`；`.is-back` 是转过去的背面（压暗）。`.s-ribbon-edge` 垫在下面，同一折外扩 3px、填页面底色，当描边 | 一条盘上去的带子，每折一张图（见「飘带」，同款 `curve-ribbon`） |
 | `.s-prism` | 一根等轴立体方柱：顶面菱形、左右两个侧面，颜色写 `--prism`（左面压暗、顶面提亮自动算）。`.is-glass` 玻璃外壳，`.is-base` 白底座，`.is-open` 不画顶面，`.is-reflect` 底下一道倒影 | 立体柱状图（见「立体柱」） |
 | `.s-arc` | 圆环扇形：一个正圆挖掉中间（`--hole`），`--band-in`–`--band-out` 是强调色的一圈、其余是 `--surface-2`；那一圈顺时针从 `--arc-a` 渐到 `--arc-b`（0 是 `--accent-soft`，1 是 `--accent`），带上的字用 `.t-on-accent`，象限用 `clip-path:inset(…)` 裁 | 拼成 S 的扇形、一整圈的季度环；几块接着排，色温一路升高，读得出往前冲的势能（同款 `swirl-rings`） |
 | `.s-shadow` | 落在地上的软阴影：一个中间深、往外淡没的椭圆 | 立体柱、立着的物件脚下 |
@@ -221,8 +224,8 @@ PowerPoint 里的做法是「矩形 + 文本框 → 合并形状 · 剪除 → �
 
 ### 形状镂空（`.s-cutout`）
 
-整页照片上盖一层半透明的白，几块形状（泪滴、菱形、圆、拱门）从里面剪掉，照片只从洞里清楚地透出来，字写在蒙版上。
-PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 → 填白、透明度 15%、无线条、阴影模糊 10 磅」。完整写法照抄同款 `teardrop-cutout` 的样稿（一串斜排的菱形看 `diamond-cutout`）：
+整页照片上盖一层半透明的白，几块形状（泪滴、菱形、梯形、圆、拱门）从里面剪掉，照片只从洞里清楚地透出来，字写在蒙版上。
+PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 → 填白、透明度 15%、无线条、阴影模糊 10 磅」。完整写法照抄同款 `teardrop-cutout` 的样稿（一串斜排的菱形看 `diamond-cutout`，折成屏风的竖梯形看 `trapezoid-cutout`）：
 
 ```html
 <img src="art/forest.webp" alt="" data-anim="grow 150% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
@@ -287,6 +290,41 @@ PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 �
 2. 面板可以整页高贴一边、可以是居中的卡片、底下一条、一根竖条，翻页时写同一个 `data-id`，面板边走边变形，后面的照片跟着换（`data-swap`）。
 3. 面板上的强调块（站名、按钮）用 `.s-accent-soft`，上面的字写 `.t-on-accent`。
 
+### 折纸（`.s-fold` + `.s-blur`）
+
+图片不够宽（方图、竖图放进横版页面），又不想拉伸、不想补纯色时用：同一张图放大、模糊、压暗铺满整页，
+清晰的原图压在一侧，靠这一侧的边折成一个「<」，两片翻起来的纸盖在折痕上 —— 看着像原图的一角被折回去，露出后面的同一张图。
+
+```html
+<img data-id="b-self" class="s-blur" src="art/self.webp" alt="" style="left:-80px; top:-80px; width:2080px; height:1240px;">
+<img data-id="self" src="art/self.webp" alt="" style="left:760px; top:0px; width:1160px; height:1080px; object-fit:cover;
+     clip-path:polygon(520px 0px, 1160px 0px, 1160px 1080px, 610px 1080px, 0px 500px);">
+<div data-id="shade-up" class="s-fold-shade" style="left:0px; top:0px; width:1920px; height:1080px; --fold-x:760px; --fold-y:500px; --fold-a:46.2deg; --fold-b:53.2deg;"></div>
+<div data-id="fold-up" class="s-fold" style="left:0px; top:0px; width:1920px; height:1080px; --fold-x:760px; --fold-y:500px; --fold-a:24.9deg; --fold-b:46.2deg; clip-path:polygon(…);"></div>
+```
+
+1. 从后往前：`.s-blur` → 清晰的图 → 两道影子 → 两片纸 → 字。纸片和影子都是整页大小，坐标都按画布算；
+   清晰的图的 `clip-path` 按图自己的框算（画布坐标减去图的 `left`）。
+2. 折痕尖落在清晰的图的左边上（或往图里一点），上下两条折线斜着切进图里。纸片的一条边就是折线，另一条是卷起来的弧；
+   影子的 `--fold-a` 写折线的角度，往图里扫 7° 淡没。坐标都由脚本算（同款 `paper-fold` 的配方里有算法），不要手估。
+3. 字写在模糊的那一边，用 `.t-on-glass`。模糊、压暗之后整片是一团暗色，对比度由 `check-deck` 量；不够就把这一页的 `--dim` 往下调，最低 0.45。
+4. 翻页时写同一个 `data-id`：折痕挪位置，纸片的形状和明暗一起插值。换图时下一张图（清晰和模糊各一份）在上一页透明待命，翻页时淡入。
+
+### 飘带（`.s-ribbon`）
+
+一条带子绕着竖轴盘上去，每一折填一张图、描一圈页面底色的边，越往上越远越小。PowerPoint 里是「曲线闭合 → 每个拐角和矩形相交、外面剪除 → 每块填一张图、白色线条 3 磅」。
+
+```html
+<div data-id="front-2-edge" class="s-ribbon-edge" style="left:0px; top:0px; width:1920px; height:1080px; clip-path:polygon(…外扩 3px…);"></div>
+<div data-id="front-2" class="s-ribbon" style="left:0px; top:0px; width:1920px; height:1080px;
+     background-image:url(art/mogao.webp); --bx:960px; --by:380px; --bw:840px; --bh:560px; clip-path:polygon(…);"></div>
+```
+
+1. 每一折是整页大小的元素，形状全在 `clip-path` 上（px 多边形，点数每页一样）。框不变，出血到页边不算越界，翻页只插值多边形和图框变量 —— 带子流到哪，图跟到哪。
+2. 叠放：背面（`.is-back`）全在正面下面；同一面里越远的越先写。每一折先写描边、再写图。
+3. 坐标由脚本算（螺旋的参数和多边形算法在同款 `curve-ribbon` 的 `build.mjs` 里），不要手估。
+4. 一折接一折画出来：每折写 `data-anim="wipe 方向 时长 @开始"`，方向跟着带子走（这一折从左往右走就 `wipe left`），下一折在上一折快擦完时接上。
+5. 图的 `url()` 写在行内 `background-image`，不能写进变量：变量里的相对路径会按 `tokens.css` 的位置去找。
 
 ## 页面类型
 

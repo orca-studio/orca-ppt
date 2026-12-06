@@ -1,0 +1,31 @@
+/* 配色：草地
+ * 一句话：白底往下透一点嫩绿，深草绿和嫩绿两种竖条交替排开；字是黑、白、深绿三种。浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          近白（带一点绿）        --surface     深草绿（深色竖条、深面板）
+ *   --surface-2   淡绿（底部渐变、浅卡片）  --accent      草绿（小色块、圆点）
+ *   --accent-soft 嫩绿（浅色竖条）
+ *   --text / --text-dim  近黑 / 灰绿
+ *   --text-on-surface    白（深草绿上的字）
+ *   --text-on-accent     深绿（草绿、嫩绿上的字）
+ *   --accent-text        深草绿（白底上的强调字）
+ *
+ * 为「弧形分栏」配的：取自参考视频里的两种绿（深 #377323、浅 #B1DDA1）。
+ * 原片浅条上也写白字，只有 1.6:1；这里浅条上的标题换成深绿，大序号仍是半透明的白（装饰，不靠它读）。
+ * 可以互变的颜色：accent ↔ accent-soft（同是绿）。surface（深草绿）和 accent-soft（嫩绿）明度差太大，不能互变。
+ * 背景是浅色：满屏深色用整页形状（themes.md「浅色主题的注意事项」）。
+ */
+
+:root {
+  --bg: #fbfdf9;
+  --surface: #387322;
+  --surface-2: #e2f1da;
+  --text: #161a14;
+  --text-dim: #5b6656;
+  --text-on-surface: #ffffff;
+  --accent: #8cc777;
+  --accent-soft: #b2dca2;
+  --text-on-accent: #1e4a10;
+  --accent-text: #2c5e19;
+}

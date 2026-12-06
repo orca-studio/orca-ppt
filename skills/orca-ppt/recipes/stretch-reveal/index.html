@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 拉伸展开</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/meadow.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 meadow，版式 standard）
+参考：抖音 @感觉鹿PPT《PPT超简单实用的拉伸切换动画！》。
+做法照原片：四根深绿竖条写竖排章名，每根条后面藏着一张照片；讲到哪一章，那张照片从条的右边拉宽，后面的条被推开。
+每栏是一个 .s-group（条 + 章名），照片画在组的背景上、从条的右边起、按像素定宽；组写 data-flip，每页只改组的 left / width，
+引擎直接补间宽度，组的边把照片一截截裁出来，照片本身不缩放（原片是把照片压扁再拉回去）。
+1→2  关系：讲第一章，第 1 栏拉宽露出照片，其余三栏推到右边          手法：翻面（内容不变，只补间位置和宽度）
+2→3 … 4→5  关系：上一栏收回成条，下一栏拉宽                        手法：同上，四栏同时动，不错开
+5→6  关系：讲完了，四栏一起拉成等宽，各露一截照片                    手法：同上
+地名和一句话是新元素，等照片拉开（0.8 秒）再上浮。
+示例内容：一份旅行手记，四个地方，照片是生成的示意图。
+-->
+<div class="slides">
+
+  <!-- 1　封面：四根竖条居中排开，照片都藏在各自的条后面（组只有条那么宽） -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="2.5" data-page="cover">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:620px; top:260px; width:140px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:800px; top:260px; width:140px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:980px; top:260px; width:140px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:1160px; top:260px; width:140px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-label t-dim" style="left:120px; top:872px; width:1680px; text-align:center;">旅行手记 · 2026 春</p>
+  </section>
+
+  <!-- 2　第壹章：第 1 栏拉宽，那拉提草原的照片从条的右边拉出来；后面的栏被推到右边 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:120px; top:260px; width:1140px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:1300px; top:260px; width:140px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:1480px; top:260px; width:140px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:1660px; top:260px; width:140px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:260px; top:852px; width:1000px;">那拉提草原</p>
+    <p class="t-body" data-auto-animate-delay="0.9" style="left:260px; top:920px; width:1000px;">雪山压在草原尽头，马群沿着河湾慢慢吃草。</p>
+  </section>
+
+  <!-- 3　第贰章：第 2 栏拉宽，元阳梯田的照片从条的右边拉出来；上一栏收回成条，后面的栏被推到右边 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:120px; top:260px; width:140px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:300px; top:260px; width:1140px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:1480px; top:260px; width:140px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:1660px; top:260px; width:140px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:440px; top:852px; width:1000px;">元阳梯田</p>
+    <p class="t-body" data-auto-animate-delay="0.9" style="left:440px; top:920px; width:1000px;">清早的雾还没散，一层层水田接住了光。</p>
+  </section>
+
+  <!-- 4　第叁章：第 3 栏拉宽，漓江的照片从条的右边拉出来；上一栏收回成条，后面的栏被推到右边 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:120px; top:260px; width:140px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:300px; top:260px; width:140px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:480px; top:260px; width:1140px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:1660px; top:260px; width:140px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:620px; top:852px; width:1000px;">漓江</p>
+    <p class="t-body" data-auto-animate-delay="0.9" style="left:620px; top:920px; width:1000px;">竹筏顺水漂下去，两岸的山一座接一座。</p>
+  </section>
+
+  <!-- 5　第肆章：第 4 栏拉宽，雾中松林的照片从条的右边拉出来；上一栏收回成条，后面的栏被推到右边 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:120px; top:260px; width:140px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:300px; top:260px; width:140px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:480px; top:260px; width:140px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:660px; top:260px; width:1140px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:800px; top:852px; width:1000px;">雾中松林</p>
+    <p class="t-body" data-auto-animate-delay="0.9" style="left:800px; top:920px; width:1000px;">最后一天进山，松林泡在雾里，很安静。</p>
+  </section>
+
+  <!-- 6　结尾：四栏一起拉开成等宽，每栏都露出一截自己的照片 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <p class="t-h1" style="left:120px; top:84px; width:1680px; text-align:center; letter-spacing:0.04em;">TRAVEL JOURNAL</p>
+    <div class="s-surface" style="left:920px; top:180px; width:80px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-dim" style="left:120px; top:204px; width:1680px; text-align:center;">四个地方，一段会一直记得的路</p>
+    <div class="s-group" data-flip="col-1" data-duration="1.2" style="left:120px; top:260px; width:390px; height:560px; background:url(art/grassland.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>壹<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-2" data-duration="1.2" style="left:550px; top:260px; width:390px; height:560px; background:url(art/terraces.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>贰<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-3" data-duration="1.2" style="left:980px; top:260px; width:390px; height:560px; background:url(art/river.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>叁<br>章</p>
+    </div>
+    <div class="s-group" data-flip="col-4" data-duration="1.2" style="left:1410px; top:260px; width:390px; height:560px; background:url(art/forest.webp) 140px 50% / 1000px auto no-repeat;">
+      <div class="s-surface" style="left:0px; top:0px; width:140px; height:560px; border-radius:0;"></div>
+      <p class="t-h2 t-on-surface" style="left:0px; top:193px; width:140px; text-align:center; line-height:1.2;">第<br>肆<br>章</p>
+    </div>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:120px; top:852px; width:1680px; text-align:center;">谢谢观看</p>
+    <p class="t-body" data-auto-animate-delay="0.9" style="left:120px; top:920px; width:1680px; text-align:center;">下一段路，再一起出发。</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

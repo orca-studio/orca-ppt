@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 梯形镂空</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/ink-wash.css">
+  <link rel="stylesheet" href="../../runtime/palettes/grove.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Ink Wash，配色 grove，版式 standard）
+参考：抖音 @感觉鹿PPT《PPT屎盆子镶金边之梯形！》。
+做法照原片：一个梯形转 90° 竖起来，复制成四块一字排开、留一道等宽的缝；右边两块水平翻转，四块像一扇屏风折出两道棱。
+整页矩形「合并形状 → 剪除」掉它们，得到一层带梯形窗的蒙版：白色、透明度 20%、无线条、加阴影（.s-cutout，opacity 0.8）。
+照片置于底层铺满整页，从梯形窗里清楚地透出来；蒙版左边的大片白上写楷书标题和正文。
+每页进来：所有字一起「浮入」—— 从低 108px 处匀速上来、同时淡入，1 秒（data-anim="float"）；照片「放大/缩小」到 150%、持续 9 秒，和浮入同时开始（data-anim="grow 150% 9s"）。蒙版不动。
+一块梯形一段路径：左右两条竖边，近的那条长、远的那条短，上下两条斜边各收进同样多。
+封面是原片的排法（板宽 232、缝 16，长边 896、短边 784）；第 2 页整组挪到左边；第 3 页六块一正一反折成一排，铺在下半页；
+第 4 页两块大的对开，像翻开的书；第 5 页三折屏，中间一块正对、两翼往前折；结尾蒙版换成深林绿（--cutout: var(--surface)），小一号的四块居中。
+1→2 … 5→6  关系：换一站，同一套手法换一种折法            手法：直切 + 字浮入 + 页内放大
+示例内容：路线名和文案是虚构的，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：原片的排法，四块梯形在右边折成屏风；楷书标题和正文在左边的大片白里 -->
+  <section data-hold="10" data-page="cover">
+    <img src="art/forest.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM876 92L1108 148L1108 932L876 988ZM1124 92L1356 148L1356 932L1124 988ZM1372 148L1604 92L1604 988L1372 932ZM1620 148L1852 92L1852 988L1620 932Z"/></svg>
+    </div>
+    <p class="t-label t-dim" data-anim="float" style="left:120px; top:250px;">WILD TRAILS · 2026</p>
+    <p class="t-display t-accent" data-anim="float" style="left:120px; top:310px;">向山野去</p>
+    <p class="t-body" data-anim="float" style="left:120px; top:540px; width:680px;">离开城市一天，沿一条老路走进山里。<br>不赶路，不打卡，雾散了再出发。</p>
+    <p class="t-label t-accent" data-anim="float" style="left:120px; top:820px;">山野徒步路线 · 春季</p>
+    <p class="t-label t-accent" data-anim="float" style="left:120px; top:866px;">2026.04</p>
+  </section>
+
+  <!-- 2　溪谷：同一扇屏风整组挪到左边，字在右边 -->
+  <section data-hold="10">
+    <img src="art/stream.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM68 92L300 148L300 932L68 988ZM316 92L548 148L548 932L316 988ZM564 148L796 92L796 988L564 932ZM812 148L1044 92L1044 988L812 932Z"/></svg>
+    </div>
+    <p class="t-label t-dim" data-anim="float" style="left:1140px; top:290px;">01 · VALLEY</p>
+    <p class="t-display t-accent" data-anim="float" style="left:1140px; top:350px;">溪谷</p>
+    <p class="t-body" data-anim="float" style="left:1140px; top:580px; width:640px;">沿溪往上走三公里，过四道石汀步。<br>水声一路跟着，苔藓比别处厚。</p>
+  </section>
+
+  <!-- 3　草甸：六块一正一反折成一排，像拉开的折扇，铺在下半页；字在上面一栏 -->
+  <section data-hold="10">
+    <img src="art/meadow.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM176 400L424 440L424 960L176 1000ZM440 440L688 400L688 1000L440 960ZM704 400L952 440L952 960L704 1000ZM968 440L1216 400L1216 1000L968 960ZM1232 400L1480 440L1480 960L1232 1000ZM1496 440L1744 400L1744 1000L1496 960Z"/></svg>
+    </div>
+    <p class="t-label t-dim" data-anim="float" style="left:176px; top:110px;">02 · MEADOW</p>
+    <p class="t-display t-accent" data-anim="float" style="left:176px; top:164px;">高山草甸</p>
+    <p class="t-body" data-anim="float" style="left:1040px; top:180px; width:704px;">翻过垭口，林子一下退开，草坡铺到天边。<br>五月底开花，路就在花里。</p>
+  </section>
+
+  <!-- 4　云海：两块大的对开，中缝往里收，像翻开的书；字在左边 -->
+  <section data-hold="10">
+    <img src="art/clouds.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM1000 100L1400 190L1400 890L1000 980ZM1416 190L1816 100L1816 980L1416 890Z"/></svg>
+    </div>
+    <p class="t-label t-dim" data-anim="float" style="left:160px; top:290px;">03 · SUMMIT</p>
+    <p class="t-display t-accent" data-anim="float" style="left:160px; top:350px;">云海</p>
+    <p class="t-body" data-anim="float" style="left:160px; top:580px; width:680px;">凌晨四点从营地出发，天亮前到顶。<br>运气好，脚下是一整片云，山尖像岛。</p>
+  </section>
+
+  <!-- 5　营地：三折屏，中间一块正对，两翼往前折；字在右边 -->
+  <section data-hold="10">
+    <img src="art/cabin.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8;">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM140 110L364 170L364 910L140 970ZM380 170L700 170L700 910L380 910ZM716 170L940 110L940 970L716 910Z"/></svg>
+    </div>
+    <p class="t-label t-dim" data-anim="float" style="left:1080px; top:290px;">04 · CAMP</p>
+    <p class="t-display t-accent" data-anim="float" style="left:1080px; top:350px;">林边小屋</p>
+    <p class="t-body" data-anim="float" style="left:1080px; top:580px; width:640px;">下山路过湖边的木屋，<br>热水、干柴和一张床。<br>走了一天，在这里把鞋脱下来。</p>
+  </section>
+
+  <!-- 6　结尾：星空配深色蒙版（--cutout 换成 --surface），小一号的屏风居中，字在下面 -->
+  <section data-hold="10">
+    <img src="art/night.webp" alt="" data-anim="grow 150% 9s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-cutout" style="left:0px; top:0px; width:1920px; height:1080px; opacity:0.8; --cutout:var(--surface);">
+      <svg viewBox="0 0 1920 1080"><path d="M0 0H1920V1080H0ZM662 140L802 172L802 628L662 660ZM814 140L954 172L954 628L814 660ZM966 172L1106 140L1106 660L966 628ZM1118 172L1258 140L1258 660L1118 628Z"/></svg>
+    </div>
+    <p class="t-h1 t-on-surface" data-anim="float" style="left:560px; top:760px; width:800px; text-align:center;">山里见</p>
+    <p class="t-label t-on-surface" data-anim="float" style="left:560px; top:870px; width:800px; text-align:center;">WILD TRAILS · 2026</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

@@ -735,6 +735,41 @@
     }, at);
   }
 
+  // 共享元素行内的自定义属性（--fold-x: 760px、--fold-a: 312deg、--pane-brightness: 0.6）：reveal 不插值它们，
+  // 翻页一开始就跳成新值。前后两页都写了、单位相同的数值，跟着位置和裁剪形状一起插值 ——
+  // 渐变的圆心、角度画在变量里时（.s-fold），形状变到哪，明暗跟到哪。
+  const AUTHORED_VARS = new WeakMap();
+  function authoredVars(el) {
+    if (!AUTHORED_VARS.has(el)) {
+      const m = new Map();
+      for (const name of el.style) if (name.startsWith("--")) m.set(name, el.style.getPropertyValue(name).trim());
+      AUTHORED_VARS.set(el, m);
+    }
+    return AUTHORED_VARS.get(el);
+  }
+  function varTween(tl, el, twin, d, at) {
+    const to = authoredVars(el);
+    const from = authoredVars(twin);
+    const num = /^(-?[\d.]+)(px|deg|%|)$/;
+    const list = [];
+    for (const [name, b] of to) {
+      const a = from.get(name);
+      const ma = a && num.exec(a);
+      const mb = num.exec(b);
+      if (!ma || !mb || ma[2] !== mb[2] || a === b) continue;
+      list.push([name, +ma[1], +mb[1], mb[2], b]);
+    }
+    if (!list.length) return;
+    const state = { k: 0 };
+    tl.fromTo(state, { k: 0 }, {
+      k: 1, duration: d, ease: "power2.inOut", immediateRender: true,
+      onUpdate: () => {
+        for (const [name, a, b, unit, end] of list)
+          el.style.setProperty(name, state.k === 1 ? end : `${(a + (b - a) * state.k).toFixed(3)}${unit}`);
+      },
+    }, at);
+  }
+
 
   // ───────── 元素级：原地替换（data-swap）和文字级匹配（data-text）─────────
   // 都发生在共享元素页（前后两页都写 data-auto-animate）内部，和页面上其他元素的移动同时进行。
@@ -1058,8 +1093,9 @@
     }
   }
   // 比较两张卡片的内容：图（含 .s-fill 的背景图）、字、类名
+  // 上一页的卡片是克隆出来的替身，多带一个 st-ghost-el 类，比较时去掉：不然内容一样也会翻面
   const faceOf = (el) => [
-    el.className, el.textContent.trim(),
+    [...el.classList].filter((c) => c !== "st-ghost-el").join(" "), el.textContent.trim(),
     ...[...el.querySelectorAll("*")].map((n) => n.getAttribute("src") || n.style.backgroundImage || ""),
   ].join("|");
   function flipPairs(section, source) {
@@ -1308,14 +1344,17 @@
     // 共享元素的裁剪形状跟着位置一起变：时长、延迟、缓动和 reveal 挪位置的那一下对齐
     for (const el of section.querySelectorAll(":scope > [data-id]")) {
       const twin = source.querySelector(`:scope > [data-id="${CSS.escape(el.dataset.id)}"]`);
-      if (!twin || el.matches(BUILD) || !el.style.clipPath || !twin.style.clipPath) continue;
+      if (!twin || el.matches(BUILD)) continue;
+      const d = +(el.dataset.autoAnimateDuration ?? section.dataset.autoAnimateDuration ?? Reveal.getConfig().autoAnimateDuration);
+      const at = +(el.dataset.autoAnimateDelay ?? 0);
+      varTween(tl, el, twin, d, at);
+      if (!el.style.clipPath || !twin.style.clipPath) continue;
       const to = AUTHORED_CLIP.get(el) ?? el.style.clipPath;
       const from = AUTHORED_CLIP.get(twin) ?? twin.style.clipPath;
       AUTHORED_CLIP.set(el, to);
       AUTHORED_CLIP.set(twin, from);
       if (from === to) continue;
-      const d = +(el.dataset.autoAnimateDuration ?? section.dataset.autoAnimateDuration ?? Reveal.getConfig().autoAnimateDuration);
-      clipTween(tl, el, from, to, d, +(el.dataset.autoAnimateDelay ?? 0));
+      clipTween(tl, el, from, to, d, at);
     }
     for (const p of pairs) {
       const g = ghostOf.get(p.old);
@@ -2246,7 +2285,7 @@
   }
   // 入场 / 强调（data-anim）：PowerPoint 动画窗格里最常用的那几种，写成「效果 方向 时长 @开始」，几段用分号隔开：
   //   data-anim="trail right .5s @.2; shine .8s @.9"
-  //   fade 淡入 / rise 上浮 / zoom 弹出 / fly 方向 飞入 / wipe 方向 擦除 / trail 方向 拖影飞入 / shine 擦亮 / out 淡出
+  //   fade 淡入 / rise 上浮 / float 浮入 / zoom 弹出 / fly 方向 飞入 / wipe 方向 擦除 / trail 方向 拖影飞入 / shine 擦亮 / out 淡出
   //   spin 回旋（转一圈由小长大）/ emerge 升起（飞入 + 遮罩：从自己的底边里升上来）
   //   ink 墨晕（一团墨从中心或某一边洇开，洇到哪元素露到哪）
   //   grow 放大/缩小（强调：元素一直在，绕中心缩放到「尺寸」，停在那里；尺寸写百分比，默认 150%）
@@ -2254,7 +2293,7 @@
   // 点击分步（data-step="n"）：写了的元素（或它所在的组）等第 n 次按翻页键才动，没写的是第 0 步，进页自己动。
   //   放映时每一步放完停住，按键放下一步；全部放完再按才翻页。录制没人按键，步与步之间空 STEP_GAP 秒连着放。
   const STEP_GAP = 0.6;
-  const ANIM_DUR = { fade: 0.5, rise: 0.6, zoom: 0.5, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6, grow: 2 };
+  const ANIM_DUR = { fade: 0.5, rise: 0.6, float: 1, zoom: 0.5, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6, grow: 2 };
   const ANIM_DIR = { fly: "down", wipe: "left", trail: "right" };
   const TRAIL = [0.45, 0.28, 0.14]; // 拖影：每份副本的不透明度，越往后越淡
   const TRAIL_LAG = 0.05;           // 拖影：副本之间错开的秒数
@@ -2306,6 +2345,10 @@
       case "rise":
         tl.fromTo(el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: d, ease: "power2.out" }, at);
         break;
+      case "float":
+        // PowerPoint「浮入」：从低画面高度 10% 的地方匀速上来，同时匀速淡入（它存的就是 #ppt_y+.1 → #ppt_y、线性）
+        tl.fromTo(el, { autoAlpha: 0, y: H * 0.1 }, { autoAlpha: 1, y: 0, duration: d, ease: "none" }, at);
+        break;
       case "zoom":
         tl.fromTo(el, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at);
         break;
@@ -2314,11 +2357,49 @@
         tl.fromTo(el, { x: vx * W, y: vy * H }, { x: 0, y: 0, duration: d, ease: "power3.out" }, at);
         break;
       case "wipe": {
+        // 元素自己带 polygon 形状（飘带的一折、裁成三角的照片）：擦除线按形状自己的外接框走，
+        // 每一帧把多边形裁到擦除线这一侧（半平面裁剪），擦完还原成写的形状 —— inset 会把形状冲掉
+        const own = AUTHORED_CLIP.get(el) ?? el.style.clipPath;
+        const poly = own && own.trim().startsWith("polygon(") && clipPoints(own);
+        if (poly) {
+          AUTHORED_CLIP.set(el, own);
+          const w = el.offsetWidth, h = el.offsetHeight;
+          const pts = poly.map(([x, y]) => [x[0] / 100 * w + x[1], y[0] / 100 * h + y[1]]);
+          const axis = a.dir === "up" || a.dir === "down" ? 1 : 0;
+          const vs = pts.map((p) => p[axis]);
+          const lo = Math.min(...vs), hi = Math.max(...vs);
+          const fromLow = a.dir === "left" || a.dir === "up"; // 从小坐标那边擦起
+          const clipAt = (k) => {
+            const line = fromLow ? lo + (hi - lo) * k : hi - (hi - lo) * k;
+            const keep = (p) => (fromLow ? p[axis] <= line : p[axis] >= line);
+            const out = [];
+            pts.forEach((p, i) => {
+              const q = pts[(i + 1) % pts.length];
+              if (keep(p)) out.push(p);
+              if (keep(p) !== keep(q)) {
+                const t = (line - p[axis]) / (q[axis] - p[axis]);
+                out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+              }
+            });
+            while (out.length < 3) out.push(out[0] ?? pts[0]);
+            return `polygon(${out.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
+          };
+          const state = { k: 0 };
+          tl.fromTo(state, { k: 0 }, {
+            k: 1, duration: d, ease: "power2.inOut", immediateRender: true,
+            onUpdate: () => { el.style.clipPath = state.k >= 1 ? own : clipAt(state.k); },
+          }, at);
+          break;
+        }
         // inset(上 右 下 左)：从左边擦出来 = 先把右边整个裁掉，再放开
         const side = { left: 1, right: 3, up: 2, down: 0 }[a.dir];
         const from = [0, 0, 0, 0].map((v, i) => (i === side ? 100 : 0));
         const inset = (v) => `inset(${v.map((n) => `${n}%`).join(" ")})`;
-        tl.fromTo(el, { clipPath: inset(from) }, { clipPath: inset([0, 0, 0, 0]), duration: d, ease: "power2.inOut" }, at);
+        // 擦完还原成写的样子（多半是没有 clip-path）：留着 inset(0) 的话，字形伸出行框的笔画（楷书的长撇、下沿）一直被裁掉，
+        // 导出 PPTX 时也会把它当成裁剪过的元素截成图，字再导一遍文本框，两份叠在一起
+        const was = el.style.clipPath;
+        tl.fromTo(el, { clipPath: inset(from) }, { clipPath: inset([0, 0, 0, 0]), duration: d, ease: "power2.inOut" }, at)
+          .set(el, { clipPath: was || "none" }, at + d);
         break;
       }
       case "trail": {
