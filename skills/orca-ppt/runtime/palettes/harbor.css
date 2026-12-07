@@ -1,0 +1,29 @@
+/* 配色：夜港
+ * 一句话：偏青的深海军蓝底 + 白 + 一点柠檬黄。像夜里港口的航标灯：照片和白线压在暗底上都清楚，黄只点一两处。**深底**。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量，盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          偏青的深海军蓝          --surface     近白（白卡片）
+ *   --surface-2   深一档的青灰（小卡片）    --accent      柠檬黄（标题下的短线、重点）
+ *   --accent-soft 浅柠檬黄
+ *   --text / --text-dim  近白 / 青灰
+ *   --text-on-surface    深海军蓝（白卡片上的文字）
+ *   --text-on-accent     深海军蓝（柠檬黄上的文字）
+ *   --accent-text        柠檬黄（深底上的强调字）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft（同色系）。surface 和 surface-2 明度差太大，不能互变。
+ * 背景就是深色：不需要整页深色形状（themes.md「深底配色要当心」）。
+ */
+
+:root {
+  --bg: #13232e;
+  --surface: #f1f4f5;
+  --surface-2: #213744;
+  --text: #f2f5f6;
+  --text-dim: #9fb2bc;
+  --text-on-surface: #13232e;
+  --accent: #f6e500;
+  --accent-soft: #faf08a;
+  --text-on-accent: #13232e;
+  --accent-text: #f6e500;
+}

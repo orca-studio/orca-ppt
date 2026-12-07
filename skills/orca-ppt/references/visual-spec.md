@@ -134,6 +134,8 @@
 | `.s-fold` | 一片翻起来的纸：白、灰、白的锥形渐变，圆心在折痕尖 `--fold-x` / `--fold-y`，从角度 `--fold-a` 扫到 `--fold-b`；形状写在行内 `clip-path` 上。`.s-fold-shade` 是折痕往图里落的那道影子（下面那片加 `.is-back`） | 图片不够宽：清晰的图切出「<」形折痕，两侧各压一片纸，和 `.s-blur` 一起用（见「折纸」，同款 `paper-fold`） |
 | `.s-blur` | 一张图放大、模糊（`--blur`，默认 40px）、压暗（`--dim`，默认 0.6）铺满整页，四边各多铺 80px | 折纸后面那一层：同一张图补齐不够宽的那一边，字写在上面用 `.t-on-glass` |
 | `.s-ribbon` | 飘带的一折：整页大小，形状写在行内 `clip-path`（px 多边形），图写在行内 `background-image`，图框用 `--bx` / `--by` / `--bw` / `--bh`；`.is-back` 是转过去的背面（压暗）。`.s-ribbon-edge` 垫在下面，同一折外扩 3px、填页面底色，当描边 | 一条盘上去的带子，每折一张图（见「飘带」，同款 `curve-ribbon`） |
+| `.s-facet` | 一张照片裁成菱形（框四边中点连线），沿边一道白细线（`--facet-line` / `--facet-line-w`）、往里一圈内阴影；图写在行内 `background-image`，框是正方形 | 四块拼成一个大菱形、各从一侧弹跳飞入；`.is-round` 圆形、`.is-rect` 矩形，同样的白线和内阴影（同款 `fly-in`） |
+| `.s-frame` | 一圈强调色的空心粗线框（`--frame-w`，默认 12px） | 压在照片边上和字上的焦点框，常配 `compress` 入场（同款 `fly-in`） |
 | `.s-prism` | 一根等轴立体方柱：顶面菱形、左右两个侧面，颜色写 `--prism`（左面压暗、顶面提亮自动算）。`.is-glass` 玻璃外壳，`.is-base` 白底座，`.is-open` 不画顶面，`.is-reflect` 底下一道倒影 | 立体柱状图（见「立体柱」） |
 | `.s-arc` | 圆环扇形：一个正圆挖掉中间（`--hole`），`--band-in`–`--band-out` 是强调色的一圈、其余是 `--surface-2`；那一圈顺时针从 `--arc-a` 渐到 `--arc-b`（0 是 `--accent-soft`，1 是 `--accent`），带上的字用 `.t-on-accent`，象限用 `clip-path:inset(…)` 裁 | 拼成 S 的扇形、一整圈的季度环；几块接着排，色温一路升高，读得出往前冲的势能（同款 `swirl-rings`） |
 | `.s-shadow` | 落在地上的软阴影：一个中间深、往外淡没的椭圆 | 立体柱、立着的物件脚下 |

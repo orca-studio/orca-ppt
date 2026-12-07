@@ -511,11 +511,11 @@ for (const deck of decks) {
       found.push({ page: pages[max], rule: "手法次数", msg: `data-st="${kind}" 用了 ${pages.length} 次（第 ${pages.join("、")} 页），一份稿子最多 ${max} 次（transitions.md）` });
     }
   }
-  // 连续三次同一种 data-st（transitions.md「组合规则」）。元素交接走列表是例外；
+  // 连续三次同一种 data-st（transitions.md「组合规则」）。元素交接走列表、推入整份统一是例外；
   // 共享元素这类没有 data-st 的翻页（含焦点移交、绕圆心转）从 DOM 上分不出手法，不在这里核
   for (let i = 3; i < deckInfo.length; i++) {
     const run = deckInfo.slice(i - 2, i + 1).map((d) => d.st);
-    if (run[0] && run[0] !== "carry" && run.every((k) => k === run[0])) {
+    if (run[0] && run[0] !== "carry" && run[0] !== "push" && run.every((k) => k === run[0])) {
       found.push({ page: i + 1, rule: "组合规则", level: "warn", msg: `第 ${i - 1}–${i + 1} 页连续三次 data-st="${run[0]}"（transitions.md「组合规则」）` });
     }
   }

@@ -5,7 +5,7 @@
 //                         本文件补上旧元素退场和新元素入场（autoAnimateExtras），
 //                         以及元素级的原地替换（data-swap）和文字级匹配（data-text）
 //   目标页写 data-st="…" 的 → 本文件的 builders：
-//     汇报稿：carry（元素交接）/ split（一变多）/ merge（多合一）/ match-move（匹配放大）/ match-cut（匹配剪辑，硬切）/ zoom-through（整页推近）/ zoom-into（放大进元素内部）/ mask（遮挡剪辑）
+//     汇报稿：carry（元素交接）/ split（一变多）/ merge（多合一）/ match-move（匹配放大）/ match-cut（匹配剪辑，硬切）/ zoom-through（整页推近）/ zoom-into（放大进元素内部）/ mask（遮挡剪辑）/ push（推入）
 //     结尾页：recap（回顾片尾，配合 .s-recap 回顾屏和 .t-credits 名单）
 //     故事稿：zoom-match（推近匹配）/ iris（遮挡变形）
 //
@@ -45,7 +45,7 @@
   const W = 1920;
   const H = 1080;
 
-  const DURATION = { mask: 1.0 };
+  const DURATION = { mask: 1.0, push: 0.7 };
   // 作者写的数值超出规范范围：夹回范围内，并在控制台说清楚（不夹的话匹配放大会放出画布）
   const ranged = (kind, attr, v, lo, hi) => {
     if (v >= lo && v <= hi) return v;
@@ -280,6 +280,23 @@
       return timeline();
     },
 
+    // 推入：PowerPoint 的「推入」切换。上一页整页（连角标）往 data-st-direction 走出画面，
+    // 这一页从反方向的画外跟着推进来，两页始终贴着、中间没有缝。默认 up（旧页往上走，新页从下面上来）。
+    // 这一页的页内入场照常在转场放完后才开始：推进来时只有不带动画的东西（底色、标题、角标），图和字再各自入场
+    push(section, ghost, enter) {
+      const d = +section.dataset.stDuration || DURATION.push;
+      const [vx, vy] = VECTOR[section.dataset.stDirection || "up"] ?? VECTOR.up;
+      gsap.set(enter, { x: -vx * W, y: -vy * H });
+      // 页内入场的元素推的时候先藏着（内容层上的 data-st-parked，tokens.css 按它藏；不碰页内动画用的 transform、透明度）：
+      // 不然「从上面飞入」的起点（画布上方一个画布高）和整页推进来的偏移正好抵消，推的时候它已经待在终点
+      gsap.set(enter, { attr: { "data-st-parked": "1" } });
+      return timeline()
+        .set(enter, { attr: { "data-st-parked": "0" } }, d)
+        .fromTo(ghost, { x: 0, y: 0 }, { x: vx * W, y: vy * H, duration: d, ease: "power2.inOut" }, 0)
+        .fromTo(enter, { x: -vx * W, y: -vy * H }, { x: 0, y: 0, duration: d, ease: "power2.inOut" }, 0)
+        // 推完旧页停在画外：藏起来，别让自检把它当成越界的元素
+        .set(ghost, { autoAlpha: 0 }, d);
+    },
     mask(section, ghost, enter) {
       const d = +section.dataset.stDuration || DURATION.mask;
       if (!section.dataset.stDirection) {
@@ -2285,7 +2302,7 @@
   }
   // 入场 / 强调（data-anim）：PowerPoint 动画窗格里最常用的那几种，写成「效果 方向 时长 @开始」，几段用分号隔开：
   //   data-anim="trail right .5s @.2; shine .8s @.9"
-  //   fade 淡入 / rise 上浮 / float 浮入 / zoom 弹出 / fly 方向 飞入 / wipe 方向 擦除 / trail 方向 拖影飞入 / shine 擦亮 / out 淡出
+  //   fade 淡入 / rise 上浮 / float 浮入 / zoom 弹出 / compress 压缩 / fly 方向 飞入 / wipe 方向 擦除 / trail 方向 拖影飞入 / shine 擦亮 / out 淡出
   //   spin 回旋（转一圈由小长大）/ emerge 升起（飞入 + 遮罩：从自己的底边里升上来）
   //   ink 墨晕（一团墨从中心或某一边洇开，洇到哪元素露到哪）
   //   grow 放大/缩小（强调：元素一直在，绕中心缩放到「尺寸」，停在那里；尺寸写百分比，默认 150%）
@@ -2293,8 +2310,20 @@
   // 点击分步（data-step="n"）：写了的元素（或它所在的组）等第 n 次按翻页键才动，没写的是第 0 步，进页自己动。
   //   放映时每一步放完停住，按键放下一步；全部放完再按才翻页。录制没人按键，步与步之间空 STEP_GAP 秒连着放。
   const STEP_GAP = 0.6;
-  const ANIM_DUR = { fade: 0.5, rise: 0.6, float: 1, zoom: 0.5, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6, grow: 2 };
+  const ANIM_DUR = { fade: 0.5, rise: 0.6, float: 1, zoom: 0.5, compress: 0.7, fly: 0.6, wipe: 0.7, trail: 0.6, shine: 0.9, out: 0.4, spin: 1.2, emerge: 0.8, ink: 1.6, grow: 2 };
   const ANIM_DIR = { fly: "down", wipe: "left", trail: "right" };
+  const BOUNCE_END = 0.6; // fly … bounce 不写秒数时的弹跳段
+  const BOUNCE_PX = 70;   // 第一下冲过落点多少 px（原片四块菱形冲过头、在中间压住一点再弹开）
+  // 弹跳缓动：k 是弹跳段占全程的比例，amp 是第一下冲过头的幅度（占飞行距离）。
+  // 前段二次加速撞上落点，后段在落点两侧衰减振荡 1.5 个来回
+  const bounceEase = (k, amp) => {
+    const t0 = 1 - k;
+    return (t) => {
+      if (t <= t0) return (t / t0) ** 2;
+      const u = (t - t0) / k;
+      return t >= 1 ? 1 : 1 + amp * Math.exp(-3.5 * u) * Math.sin(3 * Math.PI * u);
+    };
+  };
   const TRAIL = [0.45, 0.28, 0.14]; // 拖影：每份副本的不透明度，越往后越淡
   const TRAIL_LAG = 0.05;           // 拖影：副本之间错开的秒数
   const SHINE_BAND = 260;           // 擦亮：光带宽（px，和 tokens.css .st-shine 的 background-size 一致）
@@ -2305,19 +2334,25 @@
   const stepOf = (el) => Math.max(0, Math.round(+el.closest("[data-step]")?.dataset.step || 0));
   function parseAnims(el) {
     return el.dataset.anim.split(";").map((s) => s.trim()).filter(Boolean).map((s) => {
-      const a = { kind: null, dir: null, at: 0, dur: null, size: null };
+      const a = { kind: null, dir: null, at: 0, dur: null, size: null, bounce: null };
+      let bounceNext = false;
       for (const tok of s.split(/\s+/)) {
+        if (tok === "bounce") { a.bounce = BOUNCE_END; bounceNext = true; continue; }
+        if (bounceNext && /^\d*\.?\d+s$/.test(tok)) { a.bounce = +tok.slice(0, -1); bounceNext = false; continue; }
+        bounceNext = false;
         if (tok in VECTOR) a.dir = tok;
         else if (tok.startsWith("@")) a.at = +tok.slice(1);
         else if (/^\d*\.?\d+s$/.test(tok)) a.dur = +tok.slice(0, -1);
         else if (/^\d*\.?\d+%$/.test(tok)) a.size = +tok.slice(0, -1) / 100;
         else a.kind = tok;
       }
-      if (!(a.kind in ANIM_DUR) || !Number.isFinite(a.at) || (a.size !== null && (a.kind !== "grow" || !(a.size > 0)))) {
+      if (!(a.kind in ANIM_DUR) || !Number.isFinite(a.at) || (a.size !== null && (a.kind !== "grow" || !(a.size > 0)))
+        || (a.bounce !== null && a.kind !== "fly")) {
         console.error(`[orca-transition-skill] data-anim 读不懂：「${s}」，可选：${Object.keys(ANIM_DUR).join(" / ")}，写成「效果 方向 时长 @开始」`);
         return null;
       }
       a.dur ??= ANIM_DUR[a.kind];
+      if (a.bounce !== null) a.bounce = Math.min(a.bounce, a.dur * 0.8);
       a.dir ??= ANIM_DIR[a.kind] ?? null;
       if (a.kind === "grow") a.size ??= 1.5;
       // 拖影最后一份副本落地后还要淡掉
@@ -2352,9 +2387,17 @@
       case "zoom":
         tl.fromTo(el, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: d, ease: "back.out(1.6)" }, at);
         break;
+      case "compress":
+        // PowerPoint「压缩」：横向先宽出画布宽的 30%（它存的是 #ppt_w+.3），绕中心收回原宽，同时淡入
+        tl.fromTo(el, { autoAlpha: 0, scaleX: (el.offsetWidth + 0.3 * W) / Math.max(1, el.offsetWidth), transformOrigin: "50% 50%" },
+          { autoAlpha: 1, scaleX: 1, duration: d, ease: "power2.out" }, at);
+        break;
       case "fly":
         // 挪一整个画布宽 / 高：元素在画布里哪都行，起点一定在画外
-        tl.fromTo(el, { x: vx * W, y: vy * H }, { x: 0, y: 0, duration: d, ease: "power3.out" }, at);
+        // bounce：PowerPoint「弹跳结束」—— 前 d − b 秒加速撞到落点，冲过头再弹回，后 b 秒越晃越小停住
+        tl.fromTo(el, { x: vx * W, y: vy * H }, {
+          x: 0, y: 0, duration: d, ease: a.bounce ? bounceEase(a.bounce / d, BOUNCE_PX / (vx ? W : H)) : "power3.out",
+        }, at);
         break;
       case "wipe": {
         // 元素自己带 polygon 形状（飘带的一折、裁成三角的照片）：擦除线按形状自己的外接框走，
@@ -2403,7 +2446,10 @@
         break;
       }
       case "trail": {
-        tl.fromTo(el, { x: vx * W, y: vy * H }, { x: 0, y: 0, duration: d, ease: "power3.out" }, at);
+        // bounce：PowerPoint「弹跳结束」—— 前 d − b 秒加速撞到落点，冲过头再弹回，后 b 秒越晃越小停住
+        tl.fromTo(el, { x: vx * W, y: vy * H }, {
+          x: 0, y: 0, duration: d, ease: a.bounce ? bounceEase(a.bounce / d, BOUNCE_PX / (vx ? W : H)) : "power3.out",
+        }, at);
         TRAIL.forEach((alpha, i) => {
           const c = extras.trail[i];
           const t = at + (i + 1) * TRAIL_LAG;

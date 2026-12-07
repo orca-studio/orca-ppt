@@ -216,6 +216,29 @@ html, body, .reveal { background: var(--bg); }
 .s-ribbon { pointer-events: none; background-repeat: no-repeat; background-position: var(--bx, 0px) var(--by, 0px); background-size: var(--bw, 100%) var(--bh, 100%); }
 .s-ribbon.is-back { filter: brightness(0.78) saturate(0.9); }
 .s-ribbon-edge { pointer-events: none; background: var(--bg); }
+/* 菱形图块（.s-facet）：一张照片裁成菱形（框的四边中点连线），沿菱形边描一道细线、往里落一圈内阴影 ——
+   PowerPoint 里「菱形 + 图片 → 合并形状 · 相交」，再加线条和「内部 · 向内」阴影的那一块。
+   图写在行内 background-image；框是正方形，菱形的半对角线就是框宽的一半。
+   几块拼成一个大菱形时边对边留同一道缝（同款 fly-in）。线色跟 --facet-line（默认 --text），线宽 --facet-line-w。
+   内阴影是四道沿边的渐变：方框里 135° 方向上，菱形左上边正好落在渐变线的 25% 处 */
+.s-facet { pointer-events: none; background-size: cover; background-position: center;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+.s-facet::before, .s-facet::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.s-facet::before { --fs: rgb(0 0 0 / 0.5); --fw: 9%;
+  background: linear-gradient(135deg, transparent 24.5%, var(--fs) 25%, transparent calc(25% + var(--fw))),
+    linear-gradient(225deg, transparent 24.5%, var(--fs) 25%, transparent calc(25% + var(--fw))),
+    linear-gradient(315deg, transparent 24.5%, var(--fs) 25%, transparent calc(25% + var(--fw))),
+    linear-gradient(45deg, transparent 24.5%, var(--fs) 25%, transparent calc(25% + var(--fw))); }
+.s-facet::after { --lw: calc(var(--facet-line-w, 3px) * 1.4142); background: var(--facet-line, var(--text));
+  clip-path: polygon(evenodd, 50% 0%, 100% 50%, 50% 100%, 0% 50%, 50% 0%,
+    50% var(--lw), var(--lw) 50%, 50% calc(100% - var(--lw)), calc(100% - var(--lw)) 50%, 50% var(--lw)); }
+/* 圆形、矩形图块：同一套细线 + 内阴影，形状换成圆（.is-round）或原框（.is-rect）。线和阴影都画在框里面 */
+.s-facet.is-round, .s-facet.is-rect { clip-path: none;
+  box-shadow: inset 0 0 0 var(--facet-line-w, 3px) var(--facet-line, var(--text)), inset 0 0 48px rgb(0 0 0 / 0.45); }
+.s-facet.is-round { border-radius: 50%; }
+.s-facet.is-round::before, .s-facet.is-round::after, .s-facet.is-rect::before, .s-facet.is-rect::after { content: none; }
+/* 空心框：一圈强调色的粗线（--frame-w，默认 12px），压在照片和字上当视觉焦点（同款 fly-in 的黄框） */
+.s-frame { pointer-events: none; border: var(--frame-w, 12px) solid var(--accent); }
 /* 毛玻璃卡片：压在整页照片上的文字卡。卡片后面的照片模糊着透出来，换哪张照片都搭，镜头一动底色跟着变。
    **不跟配色走**：它的底是照片，不是 --bg，配色里没有哪个颜色能保证压在任意照片上都读得动 ——
    所以用一层固定的暗色加模糊，字固定用白色（.t-on-glass）。照片太亮时字会不清楚，check-deck 按截图量对比度。
@@ -385,6 +408,8 @@ html, body, .reveal { background: var(--bg); }
 .s-recap   { overflow: hidden; border-radius: var(--radius-s);
              -webkit-box-reflect: below 12px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.22)); }
 .s-recap > iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+/* 推入转场（data-st="push"）推的时候，这一页带页内入场的元素先藏着，推完引擎把 data-st-parked 改成 0 */
+.st-enter[data-st-parked="1"] [data-anim] { visibility: hidden !important; }
 .s-recap > .st-ghost { right: auto; bottom: auto; z-index: 1; will-change: transform; } /* iframe 自成合成层，不提层的话 ghost 会被它盖住 */
 
 /* 片尾名单：<ol class="t-credits"><li><span>职责</span><b>姓名</b></li>…</ol>。
