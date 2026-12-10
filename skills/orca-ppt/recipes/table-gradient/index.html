@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 表格渐变</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/holiday.css">
+  <link rel="stylesheet" href="../../runtime/palettes/linen.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Holiday，配色 linen，版式 standard）
+参考：抖音 @感觉鹿PPT《PPT创意表格渐变，太高级了！》。
+做法照原片：满版照片上插一张 1 行 10 列的表格，无边框、填白，上下拉满画布、宽度盖住放字的那一半；
+最右一格透明度 90%，往左每格减 10（80、70 … 0），左边实白、右边透明，分段的竖条渐变；字置于顶层压在实的那一头。
+这里是 .s-strips：真的 <table>，每格的 opacity 写在 <td> 上，导出 PPTX 也是真表格、每格自己的透明度。
+每页换一张照片、换一种摆法：左竖条 → 右竖条 → 暖棕右竖条 → 底横条 → 顶横条 → 整页宽。
+1→2 … 5→6  关系：同一本手记翻到下一处，同一个手法换一种摆法   手法：直切 + 页内入场
+页内：照片缓慢放大（grow 110% 10s）；表格从实的那一头擦出来（wipe .9s），标签、短线、标题、正文跟着依次擦出来 —— 入场只用擦除一种。
+示例内容：文案是示意，照片是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：原片的样子。花田背影，左边 1 行 10 列的白表格，实的一头在左，字压在上面 -->
+  <section data-hold="11" data-page="cover">
+    <img src="art/meadow.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe left .9s" style="left:0px; top:0px; width:1120px; height:1080px;"><tr><td style="opacity:1;"></td><td style="opacity:0.9;"></td><td style="opacity:0.8;"></td><td style="opacity:0.7;"></td><td style="opacity:0.6;"></td><td style="opacity:0.5;"></td><td style="opacity:0.4;"></td><td style="opacity:0.3;"></td><td style="opacity:0.2;"></td><td style="opacity:0.1;"></td></tr></table>
+    <p class="t-label t-dim" data-anim="wipe left .6s @.6" style="left:140px; top:250px; width:620px;">Summer Journal · 2026</p>
+    <div class="s-accent" data-anim="wipe left .4s @.75" style="left:140px; top:294px; width:120px; height:5px;"></div>
+    <p class="t-display" data-anim="wipe left .7s @.85" style="left:140px; top:314px; width:620px;">HOLIDAY<br>TIME</p>
+    <p class="t-body" data-anim="wipe left .7s @1.1" style="left:140px; top:650px; width:620px;">It was a slow and sunny holiday. I wandered the fields all day, and in the evening we shared a candlelit dinner and a little wine.</p>
+  </section>
+
+  <!-- 2　海边：整张表格翻到右边，实的一头在右，人在左边 -->
+  <section data-hold="11">
+    <img src="art/seaside.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe right .9s" style="left:880px; top:0px; width:1040px; height:1080px;"><tr><td style="opacity:0.1;"></td><td style="opacity:0.2;"></td><td style="opacity:0.3;"></td><td style="opacity:0.4;"></td><td style="opacity:0.5;"></td><td style="opacity:0.6;"></td><td style="opacity:0.7;"></td><td style="opacity:0.8;"></td><td style="opacity:0.9;"></td><td style="opacity:1;"></td></tr></table>
+    <p class="t-label t-dim" data-anim="wipe right .6s @.6" style="left:1160px; top:250px; width:620px; text-align:right;">02 · The Coast</p>
+    <div class="s-accent" data-anim="wipe right .4s @.75" style="left:1660px; top:294px; width:120px; height:5px;"></div>
+    <p class="t-display" data-anim="wipe right .7s @.85" style="left:1160px; top:314px; width:620px; text-align:right;">SALT<br>&amp; SUN</p>
+    <p class="t-body" data-anim="wipe right .7s @1.1" style="left:1160px; top:650px; width:620px; text-align:right;">Mornings began at the waterline: bare feet, warm sand, and a sea so clear you could count the pebbles.</p>
+  </section>
+
+  <!-- 3　草地：原片结尾的变体，格子换成暖棕（--strip: --surface），字换浅色 -->
+  <section data-hold="11">
+    <img src="art/grass.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe right .9s" style="left:840px; top:0px; width:1080px; height:1080px; --strip:var(--surface);"><tr><td style="opacity:0.1;"></td><td style="opacity:0.2;"></td><td style="opacity:0.3;"></td><td style="opacity:0.4;"></td><td style="opacity:0.5;"></td><td style="opacity:0.6;"></td><td style="opacity:0.7;"></td><td style="opacity:0.8;"></td><td style="opacity:0.9;"></td><td style="opacity:1;"></td></tr></table>
+    <p class="t-label t-on-surface" data-anim="wipe right .6s @.6" style="left:1160px; top:250px; width:620px; text-align:right;">03 · The Prairie</p>
+    <div class="s-accent" data-anim="wipe right .4s @.75" style="left:1660px; top:294px; width:120px; height:5px;"></div>
+    <p class="t-display t-on-surface" data-anim="wipe right .7s @.85" style="left:1160px; top:314px; width:620px; text-align:right;">QUIET<br>DAYS</p>
+    <p class="t-body t-on-surface" data-anim="wipe right .7s @1.1" style="left:1160px; top:650px; width:620px; text-align:right;">Long grass, a felt hat and nowhere to be. Some afternoons are only for looking out.</p>
+  </section>
+
+  <!-- 4　麦田：表格转成 10 行 1 列的横条，实的一头在下，字排成底下一条 -->
+  <section data-hold="11">
+    <img src="art/wheat.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe down .9s" style="left:0px; top:480px; width:1920px; height:600px;"><tr><td style="opacity:0.1; height:60px;"></td></tr><tr><td style="opacity:0.2; height:60px;"></td></tr><tr><td style="opacity:0.3; height:60px;"></td></tr><tr><td style="opacity:0.4; height:60px;"></td></tr><tr><td style="opacity:0.5; height:60px;"></td></tr><tr><td style="opacity:0.6; height:60px;"></td></tr><tr><td style="opacity:0.7; height:60px;"></td></tr><tr><td style="opacity:0.8; height:60px;"></td></tr><tr><td style="opacity:0.9; height:60px;"></td></tr><tr><td style="opacity:1; height:60px;"></td></tr></table>
+    <p class="t-label t-dim" data-anim="wipe left .6s @.6" style="left:140px; top:700px; width:1640px;">04 · The Farm</p>
+    <div class="s-accent" data-anim="wipe left .4s @.75" style="left:140px; top:744px; width:120px; height:5px;"></div>
+    <p class="t-display" data-anim="wipe left .7s @.85" style="left:140px; top:764px; width:1640px;">GOLDEN HOUR</p>
+    <p class="t-body" data-anim="wipe left .7s @1.1" style="left:140px; top:952px; width:1640px;">By six in the evening the wheat turned to honey. We walked until the light ran out.</p>
+  </section>
+
+  <!-- 5　湖边：横条翻到上面，实的一头在上，天空那一截放字 -->
+  <section data-hold="11">
+    <img src="art/pier.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe up .9s" style="left:0px; top:0px; width:1920px; height:600px;"><tr><td style="opacity:1; height:60px;"></td></tr><tr><td style="opacity:0.9; height:60px;"></td></tr><tr><td style="opacity:0.8; height:60px;"></td></tr><tr><td style="opacity:0.7; height:60px;"></td></tr><tr><td style="opacity:0.6; height:60px;"></td></tr><tr><td style="opacity:0.5; height:60px;"></td></tr><tr><td style="opacity:0.4; height:60px;"></td></tr><tr><td style="opacity:0.3; height:60px;"></td></tr><tr><td style="opacity:0.2; height:60px;"></td></tr><tr><td style="opacity:0.1; height:60px;"></td></tr></table>
+    <p class="t-label t-dim" data-anim="wipe left .6s @.6" style="left:140px; top:90px; width:1640px;">05 · The Lake</p>
+    <div class="s-accent" data-anim="wipe left .4s @.75" style="left:140px; top:134px; width:120px; height:5px;"></div>
+    <p class="t-display" data-anim="wipe left .7s @.85" style="left:140px; top:154px; width:1640px;">STILL WATER</p>
+    <p class="t-body" data-anim="wipe left .7s @1.1" style="left:140px; top:342px; width:1640px;">A wooden pier, cold green water, and the mountains hanging upside down in it.</p>
+  </section>
+
+  <!-- 6　结尾：表格拉满整页宽，右边几格淡到只剩一层薄纱，竖条本身成了装饰 -->
+  <section data-hold="11">
+    <img src="art/sunset.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <table class="s-strips" data-anim="wipe left .9s" style="left:0px; top:0px; width:1920px; height:1080px;"><tr><td style="opacity:1;"></td><td style="opacity:0.9;"></td><td style="opacity:0.8;"></td><td style="opacity:0.7;"></td><td style="opacity:0.6;"></td><td style="opacity:0.5;"></td><td style="opacity:0.4;"></td><td style="opacity:0.3;"></td><td style="opacity:0.2;"></td><td style="opacity:0.1;"></td></tr></table>
+    <p class="t-label t-dim" data-anim="wipe left .6s @.6" style="left:140px; top:250px; width:900px;">Summer Journal · The End</p>
+    <div class="s-accent" data-anim="wipe left .4s @.75" style="left:140px; top:294px; width:120px; height:5px;"></div>
+    <p class="t-display" data-anim="wipe left .7s @.85" style="left:140px; top:314px; width:900px;">SEE YOU<br>NEXT SUMMER</p>
+    <p class="t-body" data-anim="wipe left .7s @1.1" style="left:140px; top:650px; width:900px;">Thanks for coming along. Pack light, stay curious.</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

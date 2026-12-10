@@ -121,6 +121,7 @@
 | `.s-spot` | 压暗整屏的幕布，中间一个圆洞 | 信息多的页面上聚焦一处重点 |
 | `.s-knockout` | 一块色块，字从里面挖空，往下淡出 | 照片封面：照片从标题的字里透出来（见「文字镂空」） |
 | `.s-cutout` | 铺满画布的一层蒙版（默认白），几块形状从里面剪掉，洞沿投一圈软阴影 | 整页照片上开几个形状的窗，字写在蒙版上（见「形状镂空」） |
+| `.s-strips` | 一张无边框的表格（`<table>`），一行十格竖条或十行一格横条，格子是 `--strip` 色（默认 `--bg`），每格的不透明度写在 `<td>` 上 | 照片太满、字放哪都看不清：在放字的那一边压一道分段的渐变（见「表格渐变」，同款 `table-gradient`） |
 | `.s-slash` | 和页面同色的一块平行四边形，左边一道往右上斜的刀口，刀口左侧落一道柔和的灰影 | 一排序号被「划开」，划到哪条哪条的字露出来（见「斜切刀口」） |
 | `.s-glass` | 半透明暗玻璃，后面的照片模糊着透出来 | 压在整页照片上的文字卡（见「毛玻璃卡片」） |
 | `.s-lamp` | 一盏吊灯（透明底的灯图），铺满画布，引擎按 `data-lamp` 挂灯、画光束和光圈 | 深底的竞选、介绍、产品稿：灯照到哪讲到哪（见 `transitions.md`「吊灯」） |
@@ -250,6 +251,23 @@ PowerPoint 里的做法是「矩形 + 几个形状 → 合并形状 · 剪除 �
   <svg viewBox="0 0 1680 900"><mask id="ko-2-f1"><rect width="1680" height="900" rx="64"/><text class="t-knockout" x="380" y="637" style="--type-knockout:520px;">01</text></mask><rect width="1680" height="900" rx="64" mask="url(#ko-2-f1)"/></svg>
 </div>
 ```
+
+### 表格渐变（`.s-strips`）
+
+满版照片上，放字的那一边压一道一格一格淡开的白，字压在实的那一头。PowerPoint 里的做法是「插入 1 行 10 列的表格，无边框、填白，
+最右一格透明度 90%，往左每格减 10」。完整写法照抄同款 `table-gradient` 的样稿（`build.mjs` 的 `strips()` 排好每格的透明度）：
+
+```html
+<img src="art/meadow.webp" alt="" data-anim="grow 110% 10s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+<table class="s-strips" data-anim="wipe left .9s" style="left:0px; top:0px; width:1120px; height:1080px;"><tr><td style="opacity:1;"></td><td style="opacity:0.9;"></td>…<td style="opacity:0.1;"></td></tr></table>
+<p class="t-display" style="left:140px; top:314px; width:620px;">HOLIDAY<br>TIME</p>
+```
+
+1. 必须是真的 `<table>` + `<td>`：导出 PPTX 时只有它会变成 PowerPoint 的真表格（每格自己的透明度，用户能改），一排 `<div>` 只会导成零散的矩形。
+2. 透明度写在每个 `<td>` 的 `opacity` 上：PowerPoint 的「透明度 n%」就是 opacity 1 − n/100。实的那一头是 1，往透明那头每格减 0.1。
+3. 格子颜色只用 `--strip` 换，写变量：暗一点、暖一点的照片用 `style="--strip: var(--surface)"`，字跟着换 `.t-on-surface`。
+4. 竖条（一行 N 列）列宽自动均分；横条（N 行一列）每个 `<td>` 写 `height`（表格高 / N）。不合并格子、不转表格。
+5. 字压在实的那一半格子上（不透明度 ≥ 0.5）；字比那一截宽就把表格加宽。一页一张表格，写在照片后面、字前面。
 
 ### 斜切刀口（`.s-slash`）
 

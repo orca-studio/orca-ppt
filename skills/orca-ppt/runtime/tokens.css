@@ -164,6 +164,13 @@ html, body, .reveal { background: var(--bg); }
    <svg> <mask id="…"> <rect/> <text class="t-knockout">01</text> </mask> <rect mask="url(#…)"/> </svg> */
 .s-cutout > svg > rect { fill: var(--cutout, var(--surface-2)); }
 .s-cutout mask > rect { fill: #fff; }
+/* 表格渐变（.s-strips）：PowerPoint 里插一张表格（1 行 10 列竖条，或 10 行 1 列横条），无边框、填白，
+   每格透明度依次差 10%，拼成一道分段的渐变遮罩，字压在实的那一头。结构就是真的 <table>：
+   <table class="s-strips"><tr><td style="opacity:1"></td>…<td style="opacity:0.1"></td></tr></table>
+   每格的不透明度写在 <td> 的 opacity 上（PowerPoint 的「透明度 90%」= opacity 0.1）。颜色用 --strip，默认 --bg；
+   换成深色写 style="--strip: var(--surface)"。导出 PPTX 是真表格、每格自己的透明度（同款 table-gradient） */
+.s-strips { pointer-events: none; border-collapse: collapse; border-spacing: 0; table-layout: fixed; }
+.s-strips td { padding: 0; border: 0; background: var(--strip, var(--bg)); }
 /* 斜切刀口（.s-slash）：一块和页面同色的平行四边形，左边是一道斜的刀口，刀口左侧落一道柔和的灰影 ——
    像纸被刀划开、右边那片纸翘起来盖住了后面的东西。PowerPoint 里「平行四边形（填背景色、无轮廓）+
    一个柔化边缘的灰椭圆、粘贴成图片裁掉一半」组合成的那一组。

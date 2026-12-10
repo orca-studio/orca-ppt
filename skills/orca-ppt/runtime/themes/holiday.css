@@ -1,0 +1,31 @@
+/* 主题：Holiday（夏日度假手记）
+ * 标签：editorial
+ * 一句话：旅行手记、度假 / 生活方式品牌、人像 lookbook —— 满版人像照片上压一道白，衬线斜体大标题
+ * 默认配色：linen
+ * 在 tokens.css 之后引入。规则见 references/themes.md。
+ *
+ * 字体：标题和正文都是 Instrument Serif 斜体（只有 400 一档，靠字号拉层级）；小标签 Work Sans 大写、拉开字距。
+ * 中文落宋体：斜体衬线配黑体，像两份稿子。圆角全零：竖条、横条都是表格的直格子。
+ * 来源：抖音 · 感觉鹿PPT《PPT创意表格渐变》的 HOLIDAY TIME 封面（同款 table-gradient）。
+ *
+ * 本主题没有新增类。 */
+@import url("../fonts/fonts.css");
+
+:root {
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+
+  --font: "Instrument Serif", "Songti SC", "STSong", serif;
+  --font-sans: "Work Sans", "PingFang SC", -apple-system, sans-serif;
+}
+
+.t-display, .t-metric, .t-h1, .t-h2 { font-style: italic; font-weight: 400; letter-spacing: 0; }
+.t-display { line-height: 0.92; }
+.t-body { font-style: italic; line-height: 1.45; }
+
+.t-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}

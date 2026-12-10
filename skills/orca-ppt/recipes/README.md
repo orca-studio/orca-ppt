@@ -58,6 +58,7 @@
 | `shape-mask` | 形状蒙版 | 时尚 lookbook、新品发布、作品集章节页：人像只从一组形状里透出来 —— 方格、融球、斜带切块、斜胶囊、弧边、波浪，翻一页形状直接变成下一种，照片跟着换 | [shape-mask/RECIPE.md](shape-mask/RECIPE.md) |
 | `stretch-reveal` | 拉伸展开 | 旅行手记、目录、四个并列的地点：四根竖条写竖排章名，照片藏在条后面，讲到哪章那张照片从条的右边拉宽成横幅、后面的条被推开 | [stretch-reveal/RECIPE.md](stretch-reveal/RECIPE.md) |
 | `paper-fold` | 折纸效果 | 名画赏析课、人物介绍、画展导览：图片不够宽，同一张图放大模糊压暗铺满整页，清晰的原图折回去一角，两片白灰渐变的纸盖住折痕；每页折痕带着模糊底和字从左边推进来，右边换一幅画 | [paper-fold/RECIPE.md](paper-fold/RECIPE.md) |
+| `table-gradient` | 表格渐变 | 旅行手记、人像 lookbook、生活方式品牌的封面和章节页：照片太满、字放哪都看不清，插一张无边框的白表格，十格透明度依次差 10%，拼成一道分段的竖条渐变，字压在实白那头；能翻到右边、换暖棕、转成横条，导出 PPTX 是真表格 | [table-gradient/RECIPE.md](table-gradient/RECIPE.md) |
 | `season-wheel` | 四季转盘 | 四季游览、四个景点、四个系列：一个圆切成四瓣、每瓣一张照片，圆心钉在页面左上角只露出一瓣；翻一页整个圆顺时针转 90°，下一张照片从画面上方转下来 | [season-wheel/RECIPE.md](season-wheel/RECIPE.md) |
 | `curve-ribbon` | 曲线飘带 | 文旅宣传、城市名片、几处景点连着讲：一条飘带在右边盘旋上去，每折一张图、描一圈白边；封面上飘带顺着带子一折接一折擦出来，翻一页整条飘带往下流一圈，下一处转到最前面 | [curve-ribbon/RECIPE.md](curve-ribbon/RECIPE.md) |
 | `fly-in` | 飞入动画 | 作品集、项目介绍、品牌和空间展示：照片裁成菱形、圆、竖框，描白线、加内阴影，翻页整页往上推，每页一种入场 —— 四块菱形各从一侧弹跳飞入、圆形图从上面掉下来弹一下、竖图滑进来配黄框压缩到位，字跟着各用淡化或擦除 | [fly-in/RECIPE.md](fly-in/RECIPE.md) |
