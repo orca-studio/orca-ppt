@@ -1,0 +1,29 @@
+/* 配色：杏橙（apricot）
+ * 一句话：杏色暖底 + 奶白卡片 + 一种饱和橙，强调字落成砖红。像职业院校技能大赛的展演稿：热闹、亲切、看得清，**浅底**。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量，盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          杏色暖底            --surface     奶白（内容卡片、导航格）
+ *   --surface-2   浅杏橙（卡片里的小块、普通柱）
+ *   --accent      饱和橙（导航当前项、强调条、重点柱）
+ *   --accent-soft 金黄（高亮卡、标签底）
+ *   --text / --text-dim  深褐 / 棕
+ *   --text-on-surface    深褐（奶白上的字）
+ *   --text-on-accent     深褐（橙、金黄上的字：这个橙压白字不到 3:1）
+ *   --accent-text        砖红（暖底上的强调字、关键数字）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft（橙 ↔ 金黄，同色系）；surface ↔ surface-2（奶白 ↔ 浅杏橙，都是浅色）。
+ * 奶白和饱和橙不要直接互变：中途会发灰。
+ */
+:root {
+  --bg: #fbe3c2;
+  --surface: #fffaf2;
+  --surface-2: #f8cb92;
+  --text: #3a1f0b;
+  --text-dim: #6e4220;
+  --text-on-surface: #3a1f0b;
+  --accent: #f08a24;
+  --accent-soft: #ffc24f;
+  --text-on-accent: #3a1f0b;
+  --accent-text: #b3300c;
+}

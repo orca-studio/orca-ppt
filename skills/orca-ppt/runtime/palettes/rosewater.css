@@ -1,0 +1,28 @@
+/* 配色：玫瑰水（rosewater）
+ * 一句话：洗白的水彩纸底 + 酒红字 + 一种珊瑚，像花艺工作室的课程册：轻、软、透气，**浅底**。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量，盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          带一点粉的纸白（整页水彩图上压的那层白也用它）
+ *   --surface     纯白（花瓣的描边、卡片）     --surface-2   淡粉（卡片里的小块）
+ *   --accent      珊瑚（强调条、细线）         --accent-soft 浅珊瑚
+ *   --text / --text-dim  酒红 / 半透酒红
+ *   --text-on-surface    酒红（白上的字）
+ *   --text-on-accent     深酒红（珊瑚上的字）
+ *   --accent-text        砖珊瑚（序号、标签这类强调字；珊瑚本身压在纸白上不到 4.5:1）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft（珊瑚一系）；surface ↔ surface-2 ↔ bg（都是浅色）。
+ * 酒红和浅色之间不要直接互变：中途会发灰。
+ */
+:root {
+  --bg: #fbf4f0;
+  --surface: #ffffff;
+  --surface-2: #f6dcd3;
+  --text: #5e1a2c;
+  --text-dim: rgba(94, 26, 44, 0.7);
+  --text-on-surface: #5e1a2c;
+  --accent: #e07a5f;
+  --accent-soft: #f2b5a0;
+  --text-on-accent: #3d0f1b;
+  --accent-text: #b4432a;
+}

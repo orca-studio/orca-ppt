@@ -136,6 +136,8 @@
 | `.s-blur` | 一张图放大、模糊（`--blur`，默认 40px）、压暗（`--dim`，默认 0.6）铺满整页，四边各多铺 80px | 折纸后面那一层：同一张图补齐不够宽的那一边，字写在上面用 `.t-on-glass` |
 | `.s-ribbon` | 飘带的一折：整页大小，形状写在行内 `clip-path`（px 多边形），图写在行内 `background-image`，图框用 `--bx` / `--by` / `--bw` / `--bh`；`.is-back` 是转过去的背面（压暗）。`.s-ribbon-edge` 垫在下面，同一折外扩 3px、填页面底色，当描边 | 一条盘上去的带子，每折一张图（见「飘带」，同款 `curve-ribbon`） |
 | `.s-facet` | 一张照片裁成菱形（框四边中点连线），沿边一道白细线（`--facet-line` / `--facet-line-w`）、往里一圈内阴影；图写在行内 `background-image`，框是正方形 | 四块拼成一个大菱形、各从一侧弹跳飞入；`.is-round` 圆形、`.is-rect` 矩形，同样的白线和内阴影（同款 `fly-in`） |
+| `.s-petal` | 一片泪滴：正方形框三个角圆成半径一半的弧，右下角留尖；照片是里面写了 `data-upright` 的子元素（行内 `background-image`，放在框中心、边长 ≥ 框的 1.42 倍），沿边一道细线（`--petal-line` / `--petal-line-w`）、往里一圈内阴影 | 四片尖角朝里拼成一朵花编进一个 `.s-group`，每页把组转 90°，照片不跟着转（同款 `teardrop-carousel`） |
+| `.s-petal.is-lens` | 一片柳叶（两个圆相交）：正方形框左上、右下两角留尖，转 45° 尖一上一下；行内写 `transform-origin:100% 100%` 绕下面的尖转。里面放 `<img data-fill="slide">` 就是一扇转着的窗（PowerPoint「幻灯片背景填充」）：引擎按花瓣变换的逆把整页那张画钉在画布上，转场途中每帧重算。沿边细线同 `.s-petal`，往外一圈不偏移的柔影（`--petal-shadow`）。`check-deck` 按柳叶的真实轮廓量安全区 | 五片放在同一个位置、各自 `rotate` = 45° + 张开的角度，花苞 ↔ 盛开（同款 `bloom-contents`） |
 | `.s-frame` | 一圈强调色的空心粗线框（`--frame-w`，默认 12px） | 压在照片边上和字上的焦点框，常配 `compress` 入场（同款 `fly-in`） |
 | `.s-prism` | 一根等轴立体方柱：顶面菱形、左右两个侧面，颜色写 `--prism`（左面压暗、顶面提亮自动算）。`.is-glass` 玻璃外壳，`.is-base` 白底座，`.is-open` 不画顶面，`.is-reflect` 底下一道倒影 | 立体柱状图（见「立体柱」） |
 | `.s-arc` | 圆环扇形：一个正圆挖掉中间（`--hole`），`--band-in`–`--band-out` 是强调色的一圈、其余是 `--surface-2`；那一圈顺时针从 `--arc-a` 渐到 `--arc-b`（0 是 `--accent-soft`，1 是 `--accent`），带上的字用 `.t-on-accent`，象限用 `clip-path:inset(…)` 裁 | 拼成 S 的扇形、一整圈的季度环；几块接着排，色温一路升高，读得出往前冲的势能（同款 `swirl-rings`） |
@@ -574,7 +576,25 @@ Bento 的格子天生带 `data-split` / `data-zoom` 锚点，接一变多和放�
 层级靠**类型差异和跨度**做，不是靠每格换底色 —— 所以强调色仍然守 15% 上限，
 一页最多一个 `highlight` 格用 `.s-accent-soft` 铺底，其余格只用 `.s-surface` / `.s-surface-2`。
 
-#### 为转场预留
+## 高校稿的顶部导航
+
+答辩、开题、组会这类学术稿（主题 `campus`）的正文页，照高校答辩稿的习惯在画布顶上放一条导航：
+校徽 + 校名在左，五个章节 tab 在右，讲到哪一章哪一格是白卡片。根节点写 `data-demo="campus"`，
+`check-deck` 换用 `spec.json` 的 `campusSafeArea`：**只放开上边**（导航条里的东西可以到 `top:8`），左右和下边照旧。
+完整写法见案例 `examples/whu-defense`。
+
+| | 值 |
+| --- | --- |
+| 导航条 `.s-band` | `left:0 top:0 width:1920 height:96`，`border-radius:0`，`data-id="nav"` |
+| 校徽 | 白圆底 `.s-card` 68×68 `(120, 14)`，校徽图 60×60 压在上面；校名两行 `.t-label .t-on-surface`，`left:208`，`top:22 / 56` |
+| 章节 tab | 每格 160 宽，`left = 1000 + 160 × 章序`；当前那格是 `.s-card`（`top:16 height:80`，只圆上两角），`data-id="tab"`，章名 `.t-label`；其余章名加 `.t-on-surface` |
+| 小节号 | `.s-band` 120×64 `(120, 136)`，号码 `.t-h2 .t-on-surface` 写 `data-text="sec"`；标题 `.t-h2` `left:268` |
+| 内容区 | `top:230` 到 `830`；页底结论横幅 `.s-band` `(120, 860)` 1680×72；页脚 `.t-label .t-dim` `top:960` |
+
+**为转场预留**：换章时白卡片 `tab` 往右挪一格（共享元素），小节号原地换字（文字级匹配，「1.」留下、只换后一位）；
+目录页当前章的那一格也写 `data-id="tab"`，进第一章时飞上导航。导航条、校徽、页脚每页一样，原地不动。
+
+## 为转场预留
 
 片段里的锚点不要改名，改了下面这些就接不上：
 

@@ -33,6 +33,8 @@ export interface Spec {
   safeArea: { left: number; right: number; top: number; bottom: number }
   /** 四栏产品切换(`data-demo="product-showcase"`)的局部安全区。 */
   showcaseSafeArea?: { left: number; right: number; top: number; bottom: number }
+  /** 高校稿(`data-demo="campus"`)的局部安全区:顶部导航条贴着画布上沿。 */
+  campusSafeArea?: { left: number; right: number; top: number; bottom: number }
   safeAreaExempt: string[]
   /** Bento 的四列,时间线的节点也用同一套 —— 两页之间才接得上。 */
   columns: number[]
@@ -64,8 +66,13 @@ export function checkDeck(
 ): SpecIssue[] {
   if (!spec) return []
   const issues: SpecIssue[] = []
-  // 四栏产品切换是全出血的参考案例,有自己的安全区(product-showcase.md),和 check-deck 一样认 data-demo
-  const showcase = /<html[^>]*data-demo="product-showcase"/.test(html)
+  // 四栏产品切换(product-showcase.md)、高校稿(visual-spec.md「高校稿的顶部导航」)有自己的安全区,
+  // 和 check-deck 一样认 data-demo
+  const demo = /<html[^>]*data-demo="([^"]+)"/.exec(html)?.[1]
+  const safe =
+    (demo === 'product-showcase' && spec.showcaseSafeArea) ||
+    (demo === 'campus' && spec.campusSafeArea) ||
+    spec.safeArea
   // 每页的 data-id,判断「画外待命」要看别的页有没有配对
   const ids = sections.map(
     (section) => new Set([...section.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1])),
@@ -74,7 +81,7 @@ export function checkDeck(
     const type = pageTypes[slide] ?? null
     const add = (message: string) => issues.push({ slide, message })
     const pairedElsewhere = (id: string) => ids.some((set, other) => other !== slide && set.has(id))
-    checkSafeArea(section, spec, showcase, pairedElsewhere, add)
+    checkSafeArea(section, spec, safe, pairedElsewhere, add)
     if (type === 'bars') checkBars(section, spec, add)
     if (type === 'timeline') checkTimeline(section, spec, add)
     if (type === 'bento') checkBento(section, spec, add)
@@ -189,11 +196,10 @@ const slashCovers = (slash: Box, box: Box): boolean => {
 function checkSafeArea(
   section: string,
   spec: Spec,
-  showcase: boolean,
+  SAFE: Spec['safeArea'],
   pairedElsewhere: (id: string) => boolean,
   add: (message: string) => void,
 ): void {
-  const SAFE = showcase && spec.showcaseSafeArea ? spec.showcaseSafeArea : spec.safeArea
   // 容差和 check-deck 一样是 8px:2px 的细线压在边界上、描边撑出来的几像素不是构图错误
   const SLACK = 8
   const items = boxes(section).filter((box) => box.depth === 1)

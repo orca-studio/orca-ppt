@@ -1,0 +1,30 @@
+/* 配色：胭脂（cinnabar）
+ * 一句话：酒红底 + 米白字 + 一点泥金。像一匹深红的缎面压着金线：照片和白线压在暗红上都清楚，金只点标题和小字。**深底**。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量，盖掉主题里的同名值。
+ * 适合配 ink-wash（楷体标题、宋体正文）做非遗、戏曲、节庆这类传统题材。
+ *
+ * 变量映射：
+ *   --bg          酒红                  --surface     米白（纸卡）
+ *   --surface-2   深一档的暗红（小卡片）  --accent      泥金（标题下的短线、重点）
+ *   --accent-soft 浅金
+ *   --text / --text-dim  米白 / 浅粉灰
+ *   --text-on-surface    酒红（纸卡上的文字）
+ *   --text-on-accent     深酒红（金上的文字）
+ *   --accent-text        浅金（暗红底上的强调字）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft（同色系）。surface 和 surface-2 明度差太大，不能互变。
+ * 背景就是深色：不需要整页深色形状（themes.md「深底配色要当心」）。
+ */
+
+:root {
+  --bg: #5e0d12;
+  --surface: #f6ead6;
+  --surface-2: #7a1a1f;
+  --text: #f7ecdc;
+  --text-dim: #d8b3ac;
+  --text-on-surface: #5e0d12;
+  --accent: #d6aa5c;
+  --accent-soft: #ecd29c;
+  --text-on-accent: #3a0609;
+  --accent-text: #efd08e;
+}

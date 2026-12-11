@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard" data-demo="campus">
+<head>
+  <meta charset="utf-8">
+  <title>武汉大学 · 本科毕业论文答辩</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/campus.css">
+  <link rel="stylesheet" href="../../runtime/palettes/whu-green.css">
+</head>
+<body>
+<div class="reveal">
+
+<!-- 转场计划（主题 campus，配色 whu-green；版式 standard）
+     这份的重点是版式和内容：校园实景封面、真校徽、顶部章节导航、小节号、白卡片、结论横幅。转场只管「讲到哪」。
+1→2  关系：封面的照片退场，抠出来的老图书馆从右边浮上来；校徽、校名原地不动，花瓣跟着封面退场    手法：共享元素   共享：crest, sch
+2→3  关系：目录里第 01 章那一格白卡片，飞到顶部导航上变成「当前章节」那一格；校徽缩进导航    手法：共享元素   共享：tab, crest, sch
+3→5  关系：同一章往下讲，导航不动，小节号原地换字 1.1 → 1.2 → 1.3                   手法：共享元素 + 文字级匹配  匹配：sec
+5→6  关系：换到第二章，导航上的白卡片往右挪一格，小节号换成 2.1                       手法：共享元素 + 文字级匹配  共享：tab
+6→11 关系：同上，每换一章白卡片挪一格，小节号跟着换                                手法：共享元素 + 文字级匹配
+11→12 关系：讲完，回到封面那张照片                                               手法：遮挡剪辑（向上）
+-->
+
+<div class="slides">
+
+  <!-- 1 封面：整页老图书馆 + 樱花，花瓣只在这一页飘；左上校徽 + 校名，大字场景名 -->
+  <section data-auto-animate data-page="cover" data-hold="5">
+    <img src="art/cover.webp" alt="" data-anim="grow 108% 14s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover; object-position:60% 40%;">
+    <div style="left:-120px; top:-80px; width:2160px; height:1240px; background:linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 42%, transparent 62%);"></div>
+    <div data-id="petals" class="s-drift" data-drift="36 64" style="left:0px; top:0px; width:1920px; height:1080px;"><img src="art/petals.webp" alt="" width="960" height="960"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:80px; width:96px; height:96px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:84px; width:88px; height:88px;">
+    <p data-id="sch" class="t-h2" style="left:236px; top:88px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-dim" style="left:236px; top:150px;">WUHAN UNIVERSITY</p>
+
+    <p class="t-display t-accent" data-anim="wipe left 1s @.3" style="left:120px; top:300px;">毕业答辩</p>
+    <p class="t-h2" data-anim="rise @.9" style="left:120px; top:500px; width:900px;">数字化转型背景下制造企业<br>全面预算管理优化研究</p>
+    <p class="t-body" data-anim="rise @1.05" style="left:120px; top:640px; width:900px;">—— 以 H 公司为例</p>
+    <div class="s-band" data-anim="wipe left .7s @1.3" style="left:120px; top:740px; width:400px; height:72px; border-radius:36px;"></div>
+    <p class="t-body t-on-surface" data-anim="fade @1.6" style="left:120px; top:752px; width:400px; text-align:center;">本科毕业论文答辩</p>
+
+    <div class="s-card" data-anim="rise @1.8" style="left:120px; top:880px; width:1200px; height:80px; opacity:0.92;"></div>
+    <p class="t-label t-dim" data-anim="fade @2" style="left:160px; top:908px;">答辩人　程知夏</p>
+    <p class="t-label t-dim" data-anim="fade @2" style="left:440px; top:908px;">指导教师　王静 副教授</p>
+    <p class="t-label t-dim" data-anim="fade @2" style="left:780px; top:908px;">经济与管理学院 · 会计学</p>
+    <p class="t-label t-dim" data-anim="fade @2" style="left:1100px; top:908px;">2026 年 5 月</p>
+  </section>
+
+  <!-- 2 目录：右边是抠出来的老图书馆，左边淡进纸面；第 01 章那一格白卡片就是之后导航上「讲到哪」的那一格 -->
+  <section data-auto-animate data-hold="3">
+    <img src="art/building.webp" alt="" class="s-fade" data-anim="float 1.2s @.2" style="left:700px; top:220px; width:1100px; height:733px;">
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:80px; width:96px; height:96px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:84px; width:88px; height:88px;">
+    <p data-id="sch" class="t-h2" style="left:236px; top:88px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-dim" style="left:236px; top:150px;">WUHAN UNIVERSITY</p>
+
+    <p class="t-display" data-auto-animate-delay="0.6" style="left:120px; top:260px;">目录</p>
+    <p class="t-h2 t-dim" data-auto-animate-delay="0.7" style="left:470px; top:350px;">CONTENTS</p>
+    <div data-id="tab" class="s-card" data-auto-animate-delay="0.8" style="left:340px; top:492px; width:400px; height:72px; border-radius:36px;"></div>
+    <p class="t-label t-dim" data-auto-animate-delay="0.80" style="left:120px; top:517px; width:200px; text-align:right;">BACKGROUND</p>
+    <p class="t-h2" data-auto-animate-delay="0.80" style="left:380px; top:500px;">01 › 研究绪论</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:120px; top:601px; width:200px; text-align:right;">THEORY</p>
+    <p class="t-h2 t-dim" data-auto-animate-delay="0.88" style="left:380px; top:584px;">02 › 理论与方法</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.96" style="left:120px; top:685px; width:200px; text-align:right;">CASE</p>
+    <p class="t-h2 t-dim" data-auto-animate-delay="0.96" style="left:380px; top:668px;">03 › 应用与案例</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.04" style="left:120px; top:769px; width:200px; text-align:right;">ISSUES</p>
+    <p class="t-h2 t-dim" data-auto-animate-delay="1.04" style="left:380px; top:752px;">04 › 问题与对策</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.12" style="left:120px; top:853px; width:200px; text-align:right;">CONCLUSION</p>
+    <p class="t-h2 t-dim" data-auto-animate-delay="1.12" style="left:380px; top:836px;">05 › 结论与展望</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 自强 弘毅 求是 拓新</p>
+  </section>
+
+  <!-- 3 1.1 研究背景：顶部统计条 + 两条背景，每条左边一块校色序号 -->
+  <section data-auto-animate data-hold="4">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1000px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">1.1</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">研究背景</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">03 / 12</p>
+
+    <div class="s-band" data-auto-animate-delay="0.6" style="left:120px; top:230px; width:1680px; height:120px;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:180px; top:250px;">78%</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:350px; top:280px;">制造企业已上线预算系统</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:720px; top:250px;">41%</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:890px; top:280px;">执行偏差超过 10%</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:1220px; top:250px;">3.2 天</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:1470px; top:280px;">月度预算编制平均耗时</p>
+
+    <div class="s-card" data-auto-animate-delay="0.9" style="left:120px; top:390px; width:1680px; height:240px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.9" style="left:120px; top:390px; width:400px; height:240px;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.0" style="left:160px; top:420px;">01</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="1.0" style="left:160px; top:516px; width:320px;">外部环境变化<br>倒逼管理升级</p>
+    <p class="t-copy" data-auto-animate-delay="1.0" style="left:580px; top:446px; width:1160px;">数字化转型让订单、成本和现金流的变化以天计。年初一次编好、全年不动的预算，已经跟不上业务节奏 —— <b>预算管理要从「编得准」转向「控得住」</b>。</p>
+
+    <div class="s-card" data-auto-animate-delay="1.08" style="left:120px; top:670px; width:1680px; height:240px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.08" style="left:120px; top:670px; width:400px; height:240px;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.16" style="left:160px; top:700px;">02</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="1.16" style="left:160px; top:796px; width:320px;">国内应用深化<br>但效果不均</p>
+    <p class="t-copy" data-auto-animate-delay="1.16" style="left:580px; top:726px; width:1160px;">近年国内企业普遍上线了预算系统，但多数停在编制环节：执行偏差没人追，考核和预算脱节 —— <b>系统上了线，管理没跟上</b>。</p>
+  </section>
+
+  <!-- 4 1.2 研究意义：三张卡，校色头 + 图标 -->
+  <section data-auto-animate data-hold="4">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1000px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">1.2</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">研究意义</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">04 / 12</p>
+
+    <div class="s-card" data-auto-animate-delay="0.7" style="left:120px; top:230px; width:520px; height:600px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.7" style="left:120px; top:230px; width:520px; height:220px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-display t-on-surface" data-auto-animate-delay="0.7" style="left:160px; top:262px;">01</p>
+    <svg data-auto-animate-delay="0.7" viewBox="0 0 96 96" style="left:520px; top:360px; width:64px; height:64px;"><path class="l-on-surface" d="M48 14 C30 14 20 28 20 40 C20 52 30 58 34 66 H62 C66 58 76 52 76 40 C76 28 66 14 48 14 Z" fill="none"/><path class="l-on-surface" d="M36 76 H60 M40 86 H56" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:160px; top:490px;">理论意义</p>
+    <div class="s-accent" data-auto-animate-delay="0.8" style="left:160px; top:564px; width:48px; height:6px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.8" style="left:160px; top:600px; width:440px;">把「编制—执行—考核」放进同一个框架里看，补上制造业场景下<b>预算闭环</b>的实证。</p>
+    <div class="s-card" data-auto-animate-delay="0.8" style="left:680px; top:230px; width:520px; height:600px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.8" style="left:680px; top:230px; width:520px; height:220px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-display t-on-surface" data-auto-animate-delay="0.8" style="left:720px; top:262px;">02</p>
+    <svg data-auto-animate-delay="0.8" viewBox="0 0 96 96" style="left:1080px; top:360px; width:64px; height:64px;"><path class="l-on-surface" d="M48 30 A18 18 0 1 0 48.1 30 Z" fill="none"/><path class="l-on-surface" d="M48 8 V20 M48 76 V88 M8 48 H20 M76 48 H88 M20 20 L28 28 M68 68 L76 76 M76 20 L68 28 M20 76 L28 68" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="0.9" style="left:720px; top:490px;">实践意义</p>
+    <div class="s-accent" data-auto-animate-delay="0.9" style="left:720px; top:564px; width:48px; height:6px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.9" style="left:720px; top:600px; width:440px;">给 H 公司一套能落地的优化方案，也给同类中型制造企业<b>可照搬的做法</b>。</p>
+    <div class="s-card" data-auto-animate-delay="0.9" style="left:1240px; top:230px; width:520px; height:600px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.9" style="left:1240px; top:230px; width:520px; height:220px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-display t-on-surface" data-auto-animate-delay="0.9" style="left:1280px; top:262px;">03</p>
+    <svg data-auto-animate-delay="0.9" viewBox="0 0 96 96" style="left:1640px; top:360px; width:64px; height:64px;"><path class="l-on-surface" d="M36 22 A12 12 0 1 0 36.1 22 Z M64 26 A10 10 0 1 0 64.1 26 Z" fill="none"/><path class="l-on-surface" d="M14 78 C14 60 24 52 36 52 C48 52 58 60 58 78 M62 50 C74 50 82 58 82 74" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="1.0" style="left:1280px; top:490px;">人才培养</p>
+    <div class="s-accent" data-auto-animate-delay="1.0" style="left:1280px; top:564px; width:48px; height:6px;"></div>
+    <p class="t-copy" data-auto-animate-delay="1.0" style="left:1280px; top:600px; width:440px;">从会计学的角度理解业财融合，练习用<b>数据说话</b>的分析方法。</p>
+    <div class="s-band" data-auto-animate-delay="1.4" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:160px; top:884px;">★ 意义主线</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:360px; top:884px;">理论联系实际：把预算的编制、执行、考核接成一个闭环</p>
+  </section>
+
+  <!-- 5 1.3 国内外研究现状：两栏，校色抬头；底部述评 -->
+  <section data-auto-animate data-hold="4.5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1000px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">1.3</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">国内外研究现状</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">05 / 12</p>
+
+    <div class="s-card" data-auto-animate-delay="0.6" style="left:120px; top:230px; width:800px; height:600px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.6" style="left:120px; top:230px; width:800px; height:100px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.6" style="left:160px; top:251px;">国外研究</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.6" style="left:520px; top:268px; width:360px; text-align:right; opacity:0.8;">起步早 · 体系成熟</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.70" style="left:160px; top:370px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.70" style="left:160px; top:380px; width:160px; text-align:center;">理论体系</p>
+    <p class="t-copy" data-auto-animate-delay="0.70" style="left:160px; top:424px; width:720px;">从传统预算到<b>超越预算</b>、滚动预算，讨论预算刚性和灵活性怎么平衡。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.78" style="left:160px; top:520px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.78" style="left:160px; top:530px; width:160px; text-align:center;">工具方法</p>
+    <p class="t-copy" data-auto-animate-delay="0.78" style="left:160px; top:574px; width:720px;">作业基础预算、平衡计分卡和预算结合，把指标和战略挂钩。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.86" style="left:160px; top:670px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.86" style="left:160px; top:680px; width:160px; text-align:center;">数字化</p>
+    <p class="t-copy" data-auto-animate-delay="0.86" style="left:160px; top:724px; width:720px;">研究 ERP、商业智能怎样让预算<b>从年度变成连续</b>。</p>
+    <div class="s-card" data-auto-animate-delay="0.7" style="left:1000px; top:230px; width:800px; height:600px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.7" style="left:1000px; top:230px; width:800px; height:100px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.7" style="left:1040px; top:251px;">国内研究</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.7" style="left:1400px; top:268px; width:360px; text-align:right; opacity:0.8;">引进吸收 · 应用导向</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.80" style="left:1040px; top:370px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.80" style="left:1040px; top:380px; width:160px; text-align:center;">引进吸收</p>
+    <p class="t-copy" data-auto-animate-delay="0.80" style="left:1040px; top:424px; width:720px;">在引进西方理论的基础上，结合国企、制造业的组织特点做本土化。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.88" style="left:1040px; top:520px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:1040px; top:530px; width:160px; text-align:center;">应用导向</p>
+    <p class="t-copy" data-auto-animate-delay="0.88" style="left:1040px; top:574px; width:720px;">关注预算在<b>成本控制、绩效评价</b>里的具体用法。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="0.96" style="left:1040px; top:670px; width:160px; height:44px; border-radius:22px;"></div>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.96" style="left:1040px; top:680px; width:160px; text-align:center;">现实短板</p>
+    <p class="t-copy" data-auto-animate-delay="0.96" style="left:1040px; top:724px; width:720px;">案例多停在编制环节，<b>执行和考核的实证不足</b>。</p>
+    <div class="s-band" data-auto-animate-delay="1.4" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:160px; top:884px;">★ 研究述评</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:360px; top:884px;">多数研究只谈系统建设，少有人追踪执行偏差和考核的联动 —— 本文从这里切入</p>
+  </section>
+
+  <!-- 6 2.1 理论基础：中间一本 2.5D 账本浮上来，四个理论围着它 -->
+  <section data-auto-animate data-hold="4.5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1160px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">2.1</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">理论基础</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">06 / 12</p>
+
+    <img src="art/ledger.webp" alt="" data-anim="float 1.2s @.3" style="left:600px; top:250px; width:720px; height:480px;">
+    <svg data-auto-animate-delay="0.8" style="left:560px; top:280px; width:800px; height:520px;" viewBox="0 0 800 520">
+      <path class="l-dim" d="M0 105 H90 M0 415 H90 M800 105 H710 M800 415 H710" fill="none" stroke-dasharray="6 8"/>
+    </svg>
+    <div class="s-card" data-auto-animate-delay="0.90" style="left:120px; top:250px; width:440px; height:270px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.90" style="left:160px; top:286px;">理论 1</p>
+    <p class="t-h2" data-auto-animate-delay="0.90" style="left:160px; top:326px;">权变理论</p>
+    <p class="t-copy" data-auto-animate-delay="0.90" style="left:160px; top:402px; width:360px;">没有放之四海的预算模式，<b>按企业所处环境选方法</b>。</p>
+    <div class="s-card" data-auto-animate-delay="0.98" style="left:120px; top:560px; width:440px; height:270px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.98" style="left:160px; top:596px;">理论 2</p>
+    <p class="t-h2" data-auto-animate-delay="0.98" style="left:160px; top:636px;">全面预算管理</p>
+    <p class="t-copy" data-auto-animate-delay="0.98" style="left:160px; top:712px; width:360px;">全员、全过程、全方位，覆盖<b>编制—执行—考核</b>。</p>
+    <div class="s-card" data-auto-animate-delay="1.06" style="left:1360px; top:250px; width:440px; height:270px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="1.06" style="left:1400px; top:286px;">理论 3</p>
+    <p class="t-h2" data-auto-animate-delay="1.06" style="left:1400px; top:326px;">平衡计分卡</p>
+    <p class="t-copy" data-auto-animate-delay="1.06" style="left:1400px; top:402px; width:360px;">财务、客户、流程、学习四个维度，<b>把战略拆成指标</b>。</p>
+    <div class="s-card" data-auto-animate-delay="1.14" style="left:1360px; top:560px; width:440px; height:270px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="1.14" style="left:1400px; top:596px;">理论 4</p>
+    <p class="t-h2" data-auto-animate-delay="1.14" style="left:1400px; top:636px;">业财融合</p>
+    <p class="t-copy" data-auto-animate-delay="1.14" style="left:1400px; top:712px; width:360px;">业务数据和财务数据同源，<b>预算偏差能实时看到</b>。</p>
+    <div class="s-band" data-auto-animate-delay="1.3" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:160px; top:884px;">★ 理论框架</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:360px; top:884px;">权变理论定方向，全面预算定流程，平衡计分卡定考核，业财融合打通数据</p>
+  </section>
+
+  <!-- 7 2.2 论文结构：提出—分析—解决三段，五章像台阶一级级上去 -->
+  <section data-auto-animate data-hold="4.5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1160px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">2.2</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">论文结构</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">07 / 12</p>
+
+    <svg data-auto-animate-delay="0.7" style="left:120px; top:296px; width:1680px; height:400px;" viewBox="0 0 1680 400">
+      <path class="l-dim" d="M160 0 V64 M670 0 V24 M500 24 H840 M500 24 V64 M840 24 V64 M1350 0 V24 M1180 24 H1520 M1180 24 V64 M1520 24 V64" fill="none"/>
+      <path class="l-dim" d="M240 88 H420 M580 88 H760 M920 88 H1100 M1260 88 H1440 M160 112 V344 M500 112 V304 M840 112 V264 M1180 112 V224 M1520 112 V184" fill="none" stroke-dasharray="4 8"/>
+    </svg>
+    <div class="s-card" data-auto-animate-delay="0.7" style="left:180px; top:240px; width:200px; height:56px; border-radius:28px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.7" style="left:180px; top:256px; width:200px; text-align:center;">● 提出问题</p>
+    <div class="s-card" data-auto-animate-delay="0.7" style="left:690px; top:240px; width:200px; height:56px; border-radius:28px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.7" style="left:690px; top:256px; width:200px; text-align:center;">● 分析问题</p>
+    <div class="s-card" data-auto-animate-delay="0.7" style="left:1370px; top:240px; width:200px; height:56px; border-radius:28px;"></div>
+    <p class="t-label t-accent" data-auto-animate-delay="0.7" style="left:1370px; top:256px; width:200px; text-align:center;">● 解决问题</p>
+    <div class="s-band" data-auto-animate-delay="0.90" style="left:200px; top:360px; width:160px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.90" style="left:200px; top:372px; width:160px; text-align:center;">第 1 章</p>
+    <div class="s-card" data-auto-animate-delay="1.00" style="left:120px; top:640px; width:320px; height:190px;"></div>
+    <div class="s-accent" data-auto-animate-delay="1.00" style="left:120px; top:640px; width:320px; height:6px;"></div>
+    <p class="t-h2" data-auto-animate-delay="1.00" style="left:148px; top:676px;">研究绪论</p>
+    <p class="t-copy" data-auto-animate-delay="1.00" style="left:148px; top:748px; width:264px;">背景、意义、国内外现状与论文框架</p>
+    <div class="s-band" data-auto-animate-delay="0.98" style="left:540px; top:360px; width:160px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:540px; top:372px; width:160px; text-align:center;">第 2 章</p>
+    <div class="s-card" data-auto-animate-delay="1.08" style="left:460px; top:600px; width:320px; height:230px;"></div>
+    <div class="s-accent" data-auto-animate-delay="1.08" style="left:460px; top:600px; width:320px; height:6px;"></div>
+    <p class="t-h2" data-auto-animate-delay="1.08" style="left:488px; top:636px;">理论与方法</p>
+    <p class="t-copy" data-auto-animate-delay="1.08" style="left:488px; top:708px; width:264px;">界定概念，梳理理论与研究方法</p>
+    <div class="s-band" data-auto-animate-delay="1.06" style="left:880px; top:360px; width:160px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.06" style="left:880px; top:372px; width:160px; text-align:center;">第 3 章</p>
+    <div class="s-card" data-auto-animate-delay="1.16" style="left:800px; top:560px; width:320px; height:270px;"></div>
+    <div class="s-accent" data-auto-animate-delay="1.16" style="left:800px; top:560px; width:320px; height:6px;"></div>
+    <p class="t-h2" data-auto-animate-delay="1.16" style="left:828px; top:596px;">应用与案例</p>
+    <p class="t-copy" data-auto-animate-delay="1.16" style="left:828px; top:668px; width:264px;">以 H 公司为例分析预算管理现状</p>
+    <div class="s-band" data-auto-animate-delay="1.14" style="left:1220px; top:360px; width:160px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.14" style="left:1220px; top:372px; width:160px; text-align:center;">第 4 章</p>
+    <div class="s-card" data-auto-animate-delay="1.24" style="left:1140px; top:520px; width:320px; height:310px;"></div>
+    <div class="s-accent" data-auto-animate-delay="1.24" style="left:1140px; top:520px; width:320px; height:6px;"></div>
+    <p class="t-h2" data-auto-animate-delay="1.24" style="left:1168px; top:556px;">问题与对策</p>
+    <p class="t-copy" data-auto-animate-delay="1.24" style="left:1168px; top:628px; width:264px;">找出问题和成因，提出优化方案</p>
+    <div class="s-band" data-auto-animate-delay="1.22" style="left:1560px; top:360px; width:160px; height:48px; border-radius:24px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.22" style="left:1560px; top:372px; width:160px; text-align:center;">第 5 章</p>
+    <div class="s-card" data-auto-animate-delay="1.32" style="left:1480px; top:480px; width:320px; height:350px;"></div>
+    <div class="s-accent" data-auto-animate-delay="1.32" style="left:1480px; top:480px; width:320px; height:6px;"></div>
+    <p class="t-h2" data-auto-animate-delay="1.32" style="left:1508px; top:516px;">结论与展望</p>
+    <p class="t-copy" data-auto-animate-delay="1.32" style="left:1508px; top:588px; width:264px;">总结结论与创新，提出后续方向</p>
+    <div class="s-band" data-auto-animate-delay="1.5" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.5" style="left:160px; top:884px;">★ 研究主线</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.5" style="left:360px; top:884px;">现状 → 理论 → 案例 → 对策，每一章回答上一章留下的问题</p>
+  </section>
+
+  <!-- 8 3.1 案例企业：左边校色档案卡，右边三项管理会计工具的应用 -->
+  <section data-auto-animate data-hold="4.5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1320px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">3.1</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">案例企业与工具应用</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">08 / 12</p>
+
+    <div class="s-band" data-auto-animate-delay="0.7" style="left:120px; top:230px; width:560px; height:600px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:270px; opacity:0.75;">案例 · 化名</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:316px;">H 公司</p>
+    <div class="s-accent" data-auto-animate-delay="0.8" style="left:160px; top:424px; width:480px; height:2px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:478px; opacity:0.75;">◆ 行业</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:300px; top:470px;">汽车零部件制造</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:558px; opacity:0.75;">◆ 规模</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:300px; top:550px;">中型企业</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:638px; opacity:0.75;">◆ 员工</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:300px; top:630px;">约 1,800 人</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.8" style="left:160px; top:718px; opacity:0.75;">◆ 营收</p>
+    <p class="t-body t-on-surface" data-auto-animate-delay="0.8" style="left:300px; top:710px;">约 12 亿元 / 年</p>
+    <div class="s-card" data-auto-animate-delay="0.9" style="left:720px; top:230px; width:1080px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="0.9" style="left:760px; top:280px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="0.9" viewBox="0 0 96 96" style="left:776px; top:296px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 A34 34 0 1 0 48.1 14 Z" fill="none"/><path class="l-on-surface" d="M34 36 L48 52 L62 36 M36 56 H60 M36 66 H60 M48 52 V80" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="0.9" style="left:880px; top:260px;">成本管理应用</p>
+    <p class="t-copy" data-auto-animate-delay="0.9" style="left:880px; top:330px; width:620px;">按工序归集制造费用，<b>找出低效作业</b>。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="1.0" style="left:1560px; top:284px; width:200px; height:72px;"></div>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.0" style="left:1560px; top:293px; width:200px; text-align:center;">成本下降</p>
+    <div class="s-card" data-auto-animate-delay="1.0" style="left:720px; top:440px; width:1080px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.0" style="left:760px; top:490px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="1.0" viewBox="0 0 96 96" style="left:776px; top:506px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 V82 M30 82 H66 M18 30 H78" fill="none"/><path class="l-on-surface" d="M18 30 L8 56 H28 Z M78 30 L68 56 H88 Z" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="1.0" style="left:880px; top:470px;">全面预算管理</p>
+    <p class="t-copy" data-auto-animate-delay="1.0" style="left:880px; top:540px; width:620px;">销售、生产、采购联动，<b>按月滚动调整</b>。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="1.1" style="left:1560px; top:494px; width:200px; height:72px;"></div>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.1" style="left:1560px; top:503px; width:200px; text-align:center;">差异收窄</p>
+    <div class="s-card" data-auto-animate-delay="1.1" style="left:720px; top:650px; width:1080px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.1" style="left:760px; top:700px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="1.1" viewBox="0 0 96 96" style="left:776px; top:716px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 A34 34 0 1 0 48.1 14 Z M48 32 A16 16 0 1 0 48.1 32 Z" fill="none"/><path class="l-on-surface" d="M48 48 L84 12" fill="none"/></svg>
+    <p class="t-h2" data-auto-animate-delay="1.1" style="left:880px; top:680px;">绩效评价应用</p>
+    <p class="t-copy" data-auto-animate-delay="1.1" style="left:880px; top:750px; width:620px;">平衡计分卡从财务、客户、流程、学习四维考核。</p>
+    <div class="s-accent-soft" data-auto-animate-delay="1.2" style="left:1560px; top:704px; width:200px; height:72px;"></div>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.2" style="left:1560px; top:713px; width:200px; text-align:center;">激励到位</p>
+    <div class="s-band" data-auto-animate-delay="1.4" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:160px; top:884px;">★ 启示</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.4" style="left:360px; top:884px;">预算要和成本、考核一起改，单改编制方法效果有限</p>
+  </section>
+
+  <!-- 9 3.2 应用效果：偏差率折线（H 公司 vs 行业平均）+ 三张洞察卡 -->
+  <section data-auto-animate data-hold="5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1320px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">3.2</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">应用效果</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">09 / 12</p>
+
+    <div class="s-card" data-auto-animate-delay="0.6" style="left:120px; top:230px; width:1000px; height:600px;"></div>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:160px; top:262px;">预算执行偏差率（%）· 2021–2025</p>
+    <svg data-auto-animate-delay="0.8" style="left:200px; top:320px; width:880px; height:400px;" viewBox="0 0 880 400">
+      <path class="l-dim" d="M0 0 H880 M0 100 H880 M0 200 H880 M0 300 H880 M0 400 H880" fill="none" stroke-dasharray="2 8"/>
+      <path class="l-dim" d="M440 0 V400" fill="none" stroke-dasharray="10 8"/>
+    </svg>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:120px; top:308px; width:64px; text-align:right;">16</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:120px; top:408px; width:64px; text-align:right;">12</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:120px; top:508px; width:64px; text-align:right;">8</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:120px; top:608px; width:64px; text-align:right;">4</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:140px; top:740px; width:120px; text-align:center;">2021</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:360px; top:740px; width:120px; text-align:center;">2022</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:580px; top:740px; width:120px; text-align:center;">2023</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:800px; top:740px; width:120px; text-align:center;">2024</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.8" style="left:1020px; top:740px; width:120px; text-align:center;">2025</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.9" style="left:656px; top:330px;">2023 上线滚动预算</p>
+    <svg data-enter="draw" data-auto-animate-delay="1.0" style="left:200px; top:320px; width:880px; height:400px;" viewBox="0 0 880 400">
+      <path class="l-accent" d="M0 97.5 L220 105.0 L440 120.0 L660 135.0 L880 147.5" fill="none" stroke-dasharray="14 10"/>
+      <path class="l-surface" d="M0 35.0 L220 55.0 L440 170.0 L660 247.5 L880 292.5" fill="none"/>
+    </svg>
+    <p class="t-label" data-auto-animate-delay="1.9" style="left:1088px; top:600px;">4.3</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.9" style="left:1088px; top:456px;">10.1</p>
+    <div class="s-surface" data-auto-animate-delay="1.9" style="left:200px; top:790px; width:40px; height:6px;"></div>
+    <p class="t-label" data-auto-animate-delay="1.9" style="left:256px; top:781px;">H 公司</p>
+    <div class="s-accent" data-auto-animate-delay="1.9" style="left:420px; top:790px; width:40px; height:6px;"></div>
+    <p class="t-label t-dim" data-auto-animate-delay="1.9" style="left:476px; top:781px;">行业平均</p>
+    <div class="s-card" data-auto-animate-delay="1.6" style="left:1160px; top:230px; width:640px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.6" style="left:1192px; top:280px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="1.6" viewBox="0 0 96 96" style="left:1208px; top:296px; width:48px; height:48px;"><path class="l-on-surface" d="M12 70 L36 46 L52 58 L84 24" fill="none"/><path class="l-on-surface" d="M64 24 H84 V44" fill="none"/></svg>
+    <p class="t-h2 t-accent" data-auto-animate-delay="1.6" style="left:1304px; top:260px;">14.6% → 4.3%</p>
+    <p class="t-copy" data-auto-animate-delay="1.6" style="left:1304px; top:330px; width:470px;">偏差率两年降到行业平均的一半以下</p>
+    <div class="s-card" data-auto-animate-delay="1.7" style="left:1160px; top:440px; width:640px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.7" style="left:1192px; top:490px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="1.7" viewBox="0 0 96 96" style="left:1208px; top:506px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 A34 34 0 1 0 48.1 14 Z" fill="none"/><path class="l-on-surface" d="M48 28 V48 L62 58" fill="none"/></svg>
+    <p class="t-h2 t-accent" data-auto-animate-delay="1.7" style="left:1304px; top:470px;">5 天 → 2 天</p>
+    <p class="t-copy" data-auto-animate-delay="1.7" style="left:1304px; top:540px; width:470px;">业务部门在线填报，财务只做审核</p>
+    <div class="s-card" data-auto-animate-delay="1.8" style="left:1160px; top:650px; width:640px; height:180px;"></div>
+    <div class="s-band" data-auto-animate-delay="1.8" style="left:1192px; top:700px; width:80px; height:80px; border-radius:50%;"></div>
+    <svg data-auto-animate-delay="1.8" viewBox="0 0 96 96" style="left:1208px; top:716px; width:48px; height:48px;"><path class="l-on-surface" d="M48 12 L78 24 V46 C78 66 64 80 48 86 C32 80 18 66 18 46 V24 Z" fill="none"/><path class="l-on-surface" d="M34 48 L44 58 L64 38" fill="none"/></svg>
+    <p class="t-h2 t-accent" data-auto-animate-delay="1.8" style="left:1304px; top:680px;">超支事项 −62%</p>
+    <p class="t-copy" data-auto-animate-delay="1.8" style="left:1304px; top:750px; width:470px;">超预算先审批，事后追责变事前控制</p>
+    <div class="s-band" data-auto-animate-delay="2.0" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="2.0" style="left:160px; top:884px;">★ 解读</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="2.0" style="left:360px; top:884px;">效果主要来自「执行」环节：滚动调整 + 在线审批，而不是编制方法本身</p>
+  </section>
+
+  <!-- 10 4.1 问题与对策：问题 → 原因 → 对策三列成对 -->
+  <section data-auto-animate data-hold="5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1480px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label t-on-surface" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">4.1</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">问题与对策</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">10 / 12</p>
+
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:120px; top:240px;">问题</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:700px; top:240px;">原因</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:1280px; top:240px;">对策</p>
+    <svg data-auto-animate-delay="1.1" style="left:640px; top:290px; width:60px; height:540px;" viewBox="0 0 60 540">
+      <path class="l-text" d="M12 80 H48 M38 70 L48 80 L38 90 M12 270 H48 M38 260 L48 270 L38 280 M12 460 H48 M38 450 L48 460 L38 470" fill="none"/>
+    </svg>
+    <svg data-auto-animate-delay="1.1" style="left:1220px; top:290px; width:60px; height:540px;" viewBox="0 0 60 540">
+      <path class="l-text" d="M12 80 H48 M38 70 L48 80 L38 90 M12 270 H48 M38 260 L48 270 L38 280 M12 460 H48 M38 450 L48 460 L38 470" fill="none"/>
+    </svg>
+    <div class="s-card" data-auto-animate-delay="0.8" style="left:120px; top:290px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.8" style="left:160px; top:320px; width:440px;"><b>预算与战略脱节</b>：指标按上年数字加减，看不出战略重点</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.85" style="left:700px; top:290px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.85" style="left:740px; top:320px; width:440px;">编制只由财务部牵头，业务部门不参与目标分解</p>
+    <div class="s-band" data-auto-animate-delay="0.90" style="left:1280px; top:290px; width:520px; height:160px;"></div>
+    <p class="t-copy t-on-surface" data-auto-animate-delay="0.90" style="left:1320px; top:320px; width:440px;"><b>战略地图分解</b>：先定战略目标，再逐级拆成部门预算指标</p>
+    <div class="s-card" data-auto-animate-delay="0.9" style="left:120px; top:480px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.9" style="left:160px; top:510px; width:440px;"><b>执行偏差没人追</b>：月底才对账，偏差已成事实</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.95" style="left:700px; top:480px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="0.95" style="left:740px; top:510px; width:440px;">缺少实时数据，业务和财务系统各自为政</p>
+    <div class="s-band" data-auto-animate-delay="1.00" style="left:1280px; top:480px; width:520px; height:160px;"></div>
+    <p class="t-copy t-on-surface" data-auto-animate-delay="1.00" style="left:1320px; top:510px; width:440px;"><b>业财一体化平台</b>：ERP 与预算系统打通，偏差超 5% 自动预警</p>
+    <div class="s-card" data-auto-animate-delay="1.0" style="left:120px; top:670px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="1.0" style="left:160px; top:700px; width:440px;"><b>考核和预算两张皮</b>：完成率高低不影响绩效</p>
+    <div class="s-surface-2" data-auto-animate-delay="1.05" style="left:700px; top:670px; width:520px; height:160px;"></div>
+    <p class="t-copy" data-auto-animate-delay="1.05" style="left:740px; top:700px; width:440px;">考核指标沿用旧体系，没有和预算目标对齐</p>
+    <div class="s-band" data-auto-animate-delay="1.10" style="left:1280px; top:670px; width:520px; height:160px;"></div>
+    <p class="t-copy t-on-surface" data-auto-animate-delay="1.10" style="left:1320px; top:700px; width:440px;"><b>预算考核挂钩</b>：平衡计分卡四个维度各设权重，按季度兑现</p>
+    <div class="s-band" data-auto-animate-delay="1.3" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:160px; top:884px;">★ 对策主线</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:360px; top:884px;">先接战略，再管执行，最后落到考核</p>
+  </section>
+
+  <!-- 11 5.1 结论与展望：左边三条结论，右边校色展望卡 -->
+  <section data-auto-animate data-hold="4.5">
+    <div data-id="nav" class="s-band" style="left:0px; top:0px; width:1920px; height:96px; border-radius:0;"></div>
+    <div data-id="crest-bg" class="s-card" style="left:120px; top:14px; width:68px; height:68px; border-radius:50%;"></div>
+    <img data-id="crest" src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:18px; width:60px; height:60px;">
+    <p data-id="sch" class="t-label t-on-surface" style="left:208px; top:22px;">武汉大学</p>
+    <p data-id="sch-en" class="t-label t-on-surface" style="left:208px; top:56px; opacity:0.7;">WUHAN UNIVERSITY</p>
+    <div data-id="tab" class="s-card" style="left:1640px; top:16px; width:160px; height:80px; border-radius:14px 14px 0 0;"></div>
+    <p class="t-label t-on-surface" style="left:1000px; top:44px; width:160px; text-align:center;">研究绪论</p>
+    <p class="t-label t-on-surface" style="left:1160px; top:44px; width:160px; text-align:center;">理论与方法</p>
+    <p class="t-label t-on-surface" style="left:1320px; top:44px; width:160px; text-align:center;">应用与案例</p>
+    <p class="t-label t-on-surface" style="left:1480px; top:44px; width:160px; text-align:center;">问题与对策</p>
+    <p class="t-label" style="left:1640px; top:44px; width:160px; text-align:center;">结论与展望</p>
+    <div class="s-band" style="left:120px; top:136px; width:120px; height:64px;"></div>
+    <p data-text="sec" class="t-h2 t-on-surface" style="left:120px; top:139px; width:120px; text-align:center;">5.1</p>
+    <p class="t-h2" data-auto-animate-delay="0.5" style="left:268px; top:139px;">结论与展望</p>
+    <p class="t-label t-dim" style="left:120px; top:960px;">武汉大学 · 经济与管理学院 · 会计学专业</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.5" style="left:1600px; top:960px; width:200px; text-align:right;">11 / 12</p>
+
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.7" style="left:120px; top:240px;">01</p>
+    <p class="t-h2" data-auto-animate-delay="0.7" style="left:260px; top:246px;">预算闭环比预算精度更重要</p>
+    <p class="t-copy" data-auto-animate-delay="0.7" style="left:260px; top:316px; width:720px;">H 公司的改进主要来自执行和考核环节，编制方法本身贡献有限。</p>
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.8" style="left:120px; top:440px;">02</p>
+    <p class="t-h2" data-auto-animate-delay="0.8" style="left:260px; top:446px;">业财数据同源是前提</p>
+    <p class="t-copy" data-auto-animate-delay="0.8" style="left:260px; top:516px; width:720px;">没有实时数据，滚动预算和偏差预警都无从谈起。</p>
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.9" style="left:120px; top:640px;">03</p>
+    <p class="t-h2" data-auto-animate-delay="0.9" style="left:260px; top:646px;">考核挂钩决定能否坚持</p>
+    <p class="t-copy" data-auto-animate-delay="0.9" style="left:260px; top:716px; width:720px;">预算完成率进入绩效后，部门才会主动管偏差。</p>
+    <div class="s-band" data-auto-animate-delay="1.0" style="left:1080px; top:230px; width:720px; height:600px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.1" style="left:1120px; top:270px; opacity:0.75;">不足与展望</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="1.1" style="left:1120px; top:320px;">单案例，样本有限</p>
+    <p class="t-copy t-on-surface" data-auto-animate-delay="1.1" style="left:1120px; top:392px; width:640px;">结论来自一家企业，后续可以扩展到<b>多家同行业企业</b>做对比。</p>
+    <div class="s-accent" data-auto-animate-delay="1.2" style="left:1120px; top:520px; width:640px; height:2px;"></div>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="1.2" style="left:1120px; top:560px;">下一步：智能预测</p>
+    <p class="t-copy t-on-surface" data-auto-animate-delay="1.2" style="left:1120px; top:632px; width:640px;">引入机器学习做销量和成本预测，让<b>滚动预算的调整更早一步</b>。</p>
+    <div class="s-band" data-auto-animate-delay="1.3" style="left:120px; top:860px; width:1680px; height:72px;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:160px; top:884px;">★ 一句话</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.3" style="left:360px; top:884px;">预算管理优化的关键，不在编得多细，而在执行和考核能不能闭环</p>
+  </section>
+
+  <!-- 12 结尾：回到封面那张照片（不再飘花瓣，落花只留在封面） -->
+  <section data-st="mask" data-st-direction="up" data-page="closing" data-hold="4">
+    <img src="art/cover.webp" alt="" data-anim="grow 106% 12s" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover; object-position:60% 40%;">
+    <div style="left:-120px; top:-80px; width:2160px; height:1240px; background:linear-gradient(90deg, color-mix(in srgb, var(--bg) 86%, transparent) 0%, color-mix(in srgb, var(--bg) 50%, transparent) 46%, transparent 66%);"></div>
+    <div class="s-card" style="left:120px; top:80px; width:96px; height:96px; border-radius:50%;"></div>
+    <img src="art/crest.svg" alt="武汉大学校徽" style="left:124px; top:84px; width:88px; height:88px;">
+    <p class="t-h2" style="left:236px; top:88px;">武汉大学</p>
+    <p class="t-label t-dim" style="left:236px; top:150px;">WUHAN UNIVERSITY</p>
+    <p class="t-display t-accent" data-anim="wipe left 1s @.2" style="left:120px; top:380px;">谢谢聆听</p>
+    <p class="t-h2" data-anim="rise @.9" style="left:120px; top:580px;">恳请各位老师批评指正</p>
+    <p class="t-label t-dim" data-anim="fade @1.3" style="left:120px; top:700px;">答辩人　程知夏　·　指导教师　王静 副教授</p>
+    <p class="t-label t-dim" data-anim="fade @1.3" style="left:120px; top:920px;">自强　弘毅　求是　拓新</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

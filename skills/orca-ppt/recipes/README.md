@@ -62,6 +62,8 @@
 | `season-wheel` | 四季转盘 | 四季游览、四个景点、四个系列：一个圆切成四瓣、每瓣一张照片，圆心钉在页面左上角只露出一瓣；翻一页整个圆顺时针转 90°，下一张照片从画面上方转下来 | [season-wheel/RECIPE.md](season-wheel/RECIPE.md) |
 | `curve-ribbon` | 曲线飘带 | 文旅宣传、城市名片、几处景点连着讲：一条飘带在右边盘旋上去，每折一张图、描一圈白边；封面上飘带顺着带子一折接一折擦出来，翻一页整条飘带往下流一圈，下一处转到最前面 | [curve-ribbon/RECIPE.md](curve-ribbon/RECIPE.md) |
 | `fly-in` | 飞入动画 | 作品集、项目介绍、品牌和空间展示：照片裁成菱形、圆、竖框，描白线、加内阴影，翻页整页往上推，每页一种入场 —— 四块菱形各从一侧弹跳飞入、圆形图从上面掉下来弹一下、竖图滑进来配黄框压缩到位，字跟着各用淡化或擦除 | [fly-in/RECIPE.md](fly-in/RECIPE.md) |
+| `teardrop-carousel` | 泪滴轮播 | 非遗、戏曲、四个系列或四个地方逐个介绍：四片泪滴尖角朝里拼成一朵花、每片一张照片，花心落在画面下沿外；翻一页整朵花顺时针转 90°，下一张照片转到正上方，照片一直是正的，左边换大字名、右边换介绍 | [teardrop-carousel/RECIPE.md](teardrop-carousel/RECIPE.md) |
+| `bloom-contents` | 花开目录 | 课程册、品牌手册、活动策划的封面接目录：五片柳叶花瓣填同一张水彩花图，封面上收成花苞，翻到目录页绕花心开成一朵，四条目录从两边飞进来；章节页花挪到左下、每章顺着转一点 | [bloom-contents/RECIPE.md](bloom-contents/RECIPE.md) |
 
 ## 怎么用一个同款
 

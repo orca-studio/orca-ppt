@@ -49,10 +49,12 @@ if (decks.length === 0) {
 function auditSlide(spec) {
   const CANVAS_W = 1920;
   const CANVAS_H = 1080;
-  // Product showcase is a full-bleed reference demo, not a standard report layout.
-  // Its scoped safe area is defined in references/product-showcase.md.
-  const productDemo = document.documentElement.dataset.demo === "product-showcase";
-  const SAFE = productDemo ? spec.showcaseSafeArea : spec.safeArea;
+  // 两种稿子有自己的安全区，认根节点的 data-demo：
+  // 四栏产品切换是全出血的参考案例（references/product-showcase.md）；
+  // 高校稿的顶部导航条贴着画布上沿（visual-spec.md「高校稿的顶部导航」）。
+  const demo = document.documentElement.dataset.demo;
+  const SAFE = (demo === "product-showcase" && spec.showcaseSafeArea) ||
+    (demo === "campus" && spec.campusSafeArea) || spec.safeArea;
 
   const section = document.querySelector(".slides > section.present");
   if (!section) return [{ rule: "内部", msg: "找不到当前页" }];
@@ -64,6 +66,33 @@ function auditSlide(spec) {
     const r = section.getBoundingClientRect();
     return { left: s.left - r.left, top: s.top - r.top, width: s.width, height: s.height,
              right: s.right - r.left, bottom: s.bottom - r.top };
+  };
+  /**
+   * 柳叶花瓣（.s-petal.is-lens）：框是正方形、绕下面的尖转，bounding box 量到的是转过去的整个方框，
+   * 两个圆角那边的空角远远伸出花瓣（开到 60° 时方框的一角比花心还低 0.26 个边长）。
+   * 按两段弧真实的轮廓算外接框：弧上取点，按元素的 transform-origin 和 rotate 转过去，再对齐到 bounding box。
+   */
+  const lensBox = (el) => {
+    if (!el.matches(".s-petal.is-lens")) return null;
+    const cs = getComputedStyle(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const a = ((parseFloat(cs.rotate) || 0) * Math.PI) / 180;
+    const [ox, oy] = cs.transformOrigin.split(" ").map(parseFloat);
+    const turn = ([x, y]) => [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)];
+    const span = (pts) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      return { l: Math.min(...xs), t: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) }; };
+    const frame = span([[0, 0], [w, 0], [w, h], [0, h]].map(turn));
+    const arc = [];
+    for (let i = 0; i <= 24; i++) {
+      const f = (i / 24) * (Math.PI / 2);
+      arc.push([w * Math.sin(f), h - h * Math.cos(f)], [w - w * Math.sin(f), h * Math.cos(f)]);
+    }
+    const lens = span(arc.map(turn));
+    const b = box(el);
+    const k = b.width / (frame.r - frame.l || 1);
+    const left = b.left + (lens.l - frame.l) * k, top = b.top + (lens.t - frame.t) * k;
+    const right = b.left + (lens.r - frame.l) * k, bottom = b.top + (lens.b - frame.t) * k;
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
   };
   const name = (el) => {
     const cls = [...el.classList].filter((c) => /^[tsl]-|^v-/.test(c)).join(".");
@@ -131,9 +160,15 @@ function auditSlide(spec) {
   };
   for (const el of all) {
     if (!el.getAttribute("style")?.includes("left")) continue;
-    const b = box(el);
+    const b = lensBox(el) ?? box(el);
     if (b.width === 0 && b.height === 0) continue;
     if (isFullBleed(el, b)) continue;
+    // 绕圆心转的组比画布还大（圆心钉在画外，同款 season-wheel、teardrop-carousel）：组里的形状是整盘的一部分，
+    // 转到哪格露出哪格，出画是设计本身 —— 和组一样按整页形状对待
+    const wheel = el.parentElement.closest(".s-group[data-id]");
+    if (wheel?.style.rotate && isFullBleed(wheel, box(wheel))) continue;
+    // 花瓣里的图（.s-petal 裁掉框外的部分）：看得见的只有花瓣，量花瓣本身
+    if (el.parentElement.closest(".s-petal")) continue;
     if (slashes.some((s) => slashCovers(s, el, b))) continue;
     // Only fully offstage, explicitly paired elements may wait outside the canvas
     // (整组归位的起点、焦点移交的入画 / 出画). Partially clipped elements still fail,

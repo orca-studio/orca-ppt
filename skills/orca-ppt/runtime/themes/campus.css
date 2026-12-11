@@ -1,0 +1,69 @@
+/* 主题：Campus（高校）
+ * 标签：report
+ * 一句话：毕业答辩、开题、组会、文献精读 —— 校园实景封面，宋体大标题，正文页是一张张带软阴影的白卡片，信息密
+ * 默认配色：whu-green
+ * 在 tokens.css 之后引入。规则见 references/themes.md。
+ *
+ * 参照高校答辩稿的常见做法（Dashi PPT 高校版一类）：顶部一条校色导航（校徽 + 章节 tab），
+ * 「1.1 »」小节号，白卡片里放要点、图表，页底一条「★ 结论」横幅。学术页信息多，正文用 .t-copy（26px）。
+ * 标题用系统宋体的粗字重（Songti SC / 华文宋体 / SimSun），西文落 Source Serif 4；正文、标签用苹方。
+ * 校色跟配色走：配一套 <学校>-<色>.css 就换一所学校。
+ *
+ * 本主题新增的类（只在本主题下有效）：
+ *   .t-copy  学术正文小字：26px、行高 1.6、暗色、按 width 换行（要写 width）；里面的 <b> 用强调色加粗，标关键词
+ *   .s-card  白卡片：比页面底更白一点，中圆角，一圈很淡的校色软阴影。正文页的要点卡、图表卡、导航上当前那一格
+ *   .s-band  校色渐变条：主面色往强调色斜着过渡。顶部导航、小节号、页底结论横幅、卡片的色头。上面的字用 .t-on-surface
+ *   .s-fade  图片左边淡进页面底色（mask）：写在 <img> 上，目录页右侧的建筑、正文页的配图融进纸面
+ */
+@import url("../fonts/fonts.css");
+
+:root {
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+
+  --font: "Source Serif 4", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.t-display { font-weight: 900; letter-spacing: 0.02em; }
+.t-metric { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.03em; }
+.t-h1 { font-weight: 800; letter-spacing: 0.02em; }
+.t-h2 { font-weight: 700; }
+.t-body { font-family: var(--font-sans); line-height: 1.5; }
+.t-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.t-copy {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+.t-copy b { color: var(--accent-text); font-weight: 600; }
+/* 压在色块上的小字：.t-copy 自己带暗色，和 .t-on-surface / .t-on-accent 叠用时让位给它们 */
+.t-copy.t-on-surface { color: var(--text-on-surface); }
+.t-copy.t-on-accent { color: var(--text-on-accent); }
+.t-copy.t-on-surface b, .t-copy.t-on-accent b { color: inherit; font-weight: 700; }
+
+.s-card {
+  background: color-mix(in srgb, var(--bg) 35%, white);
+  border-radius: var(--radius-m);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--surface) 10%, transparent),
+    0 12px 32px color-mix(in srgb, var(--surface) 12%, transparent);
+}
+
+.s-band {
+  background: linear-gradient(100deg, var(--surface) 30%, color-mix(in srgb, var(--surface) 72%, var(--accent)));
+  border-radius: var(--radius-m);
+}
+
+.s-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 38%);
+  mask-image: linear-gradient(90deg, transparent, black 38%);
+}

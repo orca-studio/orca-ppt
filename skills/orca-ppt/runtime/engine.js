@@ -1094,8 +1094,15 @@
       const fill = document.createElement("i");
       fill.className = "s-fill";
       fill.style.backgroundImage = `url("${img.src}")`;
-      fill.style.left = px(-parseFloat(host.style.left));
-      fill.style.top = px(-parseFloat(host.style.top));
+      if (host.style.rotate) {
+        // 窗自己转着（柳叶花瓣绕花心开合）：只挪位置不够，画要按窗的整个变换反着摆回去。
+        // 停稳时按行内的 left / top / rotate / transform-origin 算好写死；转场途中 turnFillTween 每帧重算
+        fill.dataset.turn = "";
+        fill.style.transform = turnFillMatrix(host, false).toString();
+      } else {
+        fill.style.left = px(-parseFloat(host.style.left));
+        fill.style.top = px(-parseFloat(host.style.top));
+      }
       img.replaceWith(fill);
     }
     // 交叉淡化的照片框（data-flip-mode="cross"）也换成背景图画的 <i>：前后两页同一张照片换了个框时，
@@ -1388,7 +1395,73 @@
       if (g) flipTween(tl, g, p.next, d, p.old);
     }
     lampTweens(tl, section, source);
+    uprightTween(tl, section, source);
+    turnFillTween(tl, section);
     return tl;
+  }
+
+  // 转着的窗里的「幻灯片背景填充」（.s-fill[data-turn]）：画铺成整页大小，变换取窗的变换的逆，
+  // 窗怎么转、怎么走，画都钉在画布上。窗的变换 = 平移到 left/top，再绕 transform-origin 依次 rotate、transform（CSS 的顺序）。
+  // live=false 按行内写的值算（停稳的样子），live=true 读此刻的计算样式（reveal 正在插值 rotate 和 FLIP 用的 transform）
+  function turnFillMatrix(host, live) {
+    const w = live ? host.offsetWidth : parseFloat(host.style.width) || 0;
+    const h = live ? host.offsetHeight : parseFloat(host.style.height) || 0;
+    const cs = live ? getComputedStyle(host) : null;
+    const len = (v, size) => (String(v).trim().endsWith("%") ? (parseFloat(v) / 100) * size : parseFloat(v) || 0);
+    const [oxs = "50%", oys = "50%"] = (live ? cs.transformOrigin : host.style.transformOrigin || "50% 50%").trim().split(/\s+/);
+    const ox = len(oxs, w), oy = len(oys, h);
+    const left = live ? host.offsetLeft : parseFloat(host.style.left) || 0;
+    const top = live ? host.offsetTop : parseFloat(host.style.top) || 0;
+    const deg = live ? angleOf(host) : parseFloat(host.style.rotate.trim().split(/\s+/).pop()) || 0;
+    const extra = live && cs.transform !== "none" ? new DOMMatrix(cs.transform) : new DOMMatrix();
+    const m = new DOMMatrix().translate(left + ox, top + oy).rotate(deg).multiply(extra).translate(-ox, -oy);
+    // 画在窗里从 (0,0) 起：窗内一点 p 落到画布上是 m·p（m 已含 left/top），要它落回画上同一点，画的变换就是 m 的逆
+    return m.inverse();
+  }
+  function turnFillTween(tl, section) {
+    const fills = [...section.querySelectorAll(".s-fill[data-turn]")].filter((el) => !el.closest(".st-ghost, .st-ghost-el"));
+    if (!fills.length) return;
+    const sync = () => { for (const f of fills) f.style.transform = turnFillMatrix(f.parentElement, true).toString(); };
+    const longest = Math.max(...[...section.querySelectorAll("[data-id]")].map((el) =>
+      +(el.dataset.autoAnimateDuration ?? section.dataset.autoAnimateDuration ?? Reveal.getConfig().autoAnimateDuration)
+      + +(el.dataset.autoAnimateDelay ?? 0)), 0);
+    // 收尾按行内值摆回去：转场结束时 reveal 撤掉 FLIP 的 transform，读计算样式可能还差最后一帧
+    const settle = () => { for (const f of fills) f.style.transform = turnFillMatrix(f.parentElement, false).toString(); };
+    tl.to({}, { duration: longest, onStart: sync, onUpdate: sync, onComplete: settle }, 0);
+  }
+
+  // 不跟着转（data-upright）：PowerPoint 图片填充里去掉「与形状一起旋转」。
+  // 组（或形状）转起来的时候，写了 data-upright 的子元素每帧反着转回去，在画面里一直是正的，只跟着走位置。
+  // 停稳时的角度作者写在行内（= 外面各层 rotate 之和取负），静态截图、导出都对；
+  // 这里只管转场途中：读外面各层此刻的 rotate（reveal 的 CSS 过渡正在插值），把自己的 rotate 设成它们的和取负。
+  const angleOf = (el) => {
+    const r = getComputedStyle(el).rotate;
+    return r && r !== "none" ? parseFloat(r.trim().split(/\s+/).pop()) || 0 : 0;
+  };
+  function uprightTween(tl, section, prev) {
+    const els = [...section.querySelectorAll("[data-upright]")].filter((el) => !el.closest(".st-ghost, .st-ghost-el"));
+    if (!els.length) return;
+    const chains = els.map((el) => {
+      const outer = [];
+      for (let n = el.parentElement; n && n !== section; n = n.parentElement) outer.push(n);
+      return { el, outer };
+    });
+    const set = (angle) => {
+      for (const { el, outer } of chains) el.style.rotate = `${-outer.reduce((s, n) => s + angle(n), 0)}deg`;
+    };
+    const sync = () => set(angleOf);
+    // 第一帧按上一页的角度摆：这时 reveal 还没把组放回上一页的角度，读到的是这一页的终点。
+    // 配上对的层（data-id）取上一页孪生元素写的 rotate，其余层两页一样，取自己的
+    const authored = (el) => parseFloat((el.style.rotate || "0").trim().split(/\s+/).pop()) || 0;
+    set((n) => {
+      const twin = n.dataset.id && prev.querySelector(`[data-id="${CSS.escape(n.dataset.id)}"]`);
+      return authored(twin || n);
+    });
+    // 跟页上最长的那次共享元素移动一样长：外面的组转多久，这里就校正多久
+    const longest = Math.max(...[...section.querySelectorAll("[data-id]")].map((el) =>
+      +(el.dataset.autoAnimateDuration ?? section.dataset.autoAnimateDuration ?? Reveal.getConfig().autoAnimateDuration)
+      + +(el.dataset.autoAnimateDelay ?? 0)), 0);
+    tl.to({}, { duration: longest, onStart: sync, onUpdate: sync, onComplete: sync }, 0);
   }
 
   // 形状元素的位置、尺寸、底色、圆角（圆角换算成像素，不超过短边一半），一变多 / 多合一用来插值

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 泪滴轮播</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/ink-wash.css">
+  <link rel="stylesheet" href="../../runtime/palettes/cinnabar.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Ink Wash，配色 cinnabar，版式 standard）
+样稿：一份「四大名绣」导览手册。照片由 codex-imagegen 生成，文案是示意。
+参考的做法：一个泪滴形，向上复制、垂直翻转，编组再复制一组转 90°，拼成尖角朝里的四瓣花；每瓣「图片或纹理填充 → 剪贴板」，去掉「与形状一起旋转」。
+复制几页，每页把花转 90°，切换选平滑：下一张照片从左边转到正上方，左边的名字和右边的介绍换成这一种。
+花是一个 .s-group（data-id="flower"），盒子 1900×1900、中心就是花心 (960, 1184)，每页只改 rotate：-90 → 0 → 90 → 180 → 270 → 360，一直顺时针。
+四片 .s-petal 在组里各占一边，尖角朝花心；照片是花瓣里写了 data-upright 的子元素，行内 rotate = -(组的角度 + 花瓣的角度)，停稳时是正的，转场途中引擎每帧反着转回去。
+1→2 … 5→6  关系：同一朵花顺时针转一格，下一张照片转到正上方   手法：共享元素（绕圆心转，flower）
+左右两栏的字不做共享元素：旧的上移淡出，新的 0.8 秒起上浮，依次加 0.08。顶上一行「四大名绣」内容页一模一样，原地不动。
+-->
+<div class="slides">
+
+  <!-- 1　封面：花停在 -90°，正上方是蜀绣那片，左边写总题 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3" data-page="cover">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:-90deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:45deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-225deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-135deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-45deg;"></div>
+        </div>
+      </div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">四大<br>名绣</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:676px;">SI DA MING XIU · 非遗</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">苏湘粤蜀，四种针法，</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:401px; width:400px;">一根丝线绣出四方。</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.12" style="left:1400px; top:522px;">中国传统刺绣 · 导览手册</p>
+  </section>
+
+  <!-- 2　苏绣：花顺时针转 90°，苏绣那片从左边转上来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:0deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:-45deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-315deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-225deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-135deg;"></div>
+        </div>
+      </div>
+    <p class="t-h2 t-accent" style="left:660px; top:96px; width:600px; text-align:center;">四大名绣</p>
+    <div class="s-accent" style="left:930px; top:170px; width:60px; height:4px;"></div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">苏绣</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:500px;">SU XIU · 江苏苏州</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">针细如发，丝线劈细了绣，以精雅著称。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:466px; width:400px;">双面绣最见功夫：一块底料，两面都是画。</p>
+  </section>
+
+  <!-- 3　湘绣：再转 90°，湘绣转上来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:90deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:-135deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-405deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-315deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-225deg;"></div>
+        </div>
+      </div>
+    <p class="t-h2 t-accent" style="left:660px; top:96px; width:600px; text-align:center;">四大名绣</p>
+    <div class="s-accent" style="left:930px; top:170px; width:60px; height:4px;"></div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">湘绣</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:500px;">XIANG XIU · 湖南长沙</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">最擅长绣狮虎，鬅毛针一层层铺出毛的走向。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:466px; width:400px;">远看是画，近看虎毛根根立起来。</p>
+  </section>
+
+  <!-- 4　粤绣：再转 90°，粤绣转上来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:180deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:-225deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-495deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-405deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-315deg;"></div>
+        </div>
+      </div>
+    <p class="t-h2 t-accent" style="left:660px; top:96px; width:600px; text-align:center;">四大名绣</p>
+    <div class="s-accent" style="left:930px; top:170px; width:60px; height:4px;"></div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">粤绣</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:500px;">YUE XIU · 广东广州</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">广绣和潮绣合称粤绣，构图饱满，色彩浓艳。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:466px; width:400px;">金线垫高钉牢，凤羽一层层浮在缎面上。</p>
+  </section>
+
+  <!-- 5　蜀绣：再转 90°，蜀绣转上来 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:270deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:-315deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-585deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-495deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-405deg;"></div>
+        </div>
+      </div>
+    <p class="t-h2 t-accent" style="left:660px; top:96px; width:600px; text-align:center;">四大名绣</p>
+    <div class="s-accent" style="left:930px; top:170px; width:60px; height:4px;"></div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">蜀绣</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:500px;">SHU XIU · 四川成都</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">又称川绣，针法严谨，线片平整，光亮如缎。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:466px; width:400px;">熊猫、芙蓉、鲤鱼都是常见的题材。</p>
+  </section>
+
+  <!-- 6　结尾：转满一圈（360°），又回到苏绣 -->
+  <section data-auto-animate data-auto-animate-duration="1.2" data-hold="3">
+    <img data-id="damask" src="art/damask.webp" alt="" style="left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+    <div class="s-group" data-id="flower" style="left:10px; top:234px; width:1900px; height:1900px; rotate:360deg;">
+        <div class="s-petal" style="left:570px; top:17px; width:760px; height:760px; rotate:45deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/suxiu.webp); rotate:-405deg;"></div>
+        </div>
+        <div class="s-petal" style="left:17px; top:570px; width:760px; height:760px; rotate:315deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/xiangxiu.webp); rotate:-675deg;"></div>
+        </div>
+        <div class="s-petal" style="left:570px; top:1123px; width:760px; height:760px; rotate:225deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/yuexiu.webp); rotate:-585deg;"></div>
+        </div>
+        <div class="s-petal" style="left:1123px; top:570px; width:760px; height:760px; rotate:135deg;">
+          <div data-upright style="left:-159px; top:-159px; width:1079px; height:1079px; background-image:url(art/shuxiu.webp); rotate:-495deg;"></div>
+        </div>
+      </div>
+    <p class="t-display t-accent" data-auto-animate-delay="0.80" style="left:160px; top:300px;">一针<br>一线</p>
+    <p class="t-label t-accent" data-auto-animate-delay="0.88" style="left:168px; top:676px;">YI ZHEN YI XIAN</p>
+    <p class="t-body" data-auto-animate-delay="0.96" style="left:1400px; top:300px; width:400px;">四种针法，绣的都是各自的山水和日子。</p>
+    <p class="t-body" data-auto-animate-delay="1.04" style="left:1400px; top:466px; width:400px;">下一站，去绣坊看一针怎么落下。</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.12" style="left:1400px; top:652px;">中国传统刺绣 · 导览手册</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>

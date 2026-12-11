@@ -244,6 +244,27 @@ html, body, .reveal { background: var(--bg); }
   box-shadow: inset 0 0 0 var(--facet-line-w, 3px) var(--facet-line, var(--text)), inset 0 0 48px rgb(0 0 0 / 0.45); }
 .s-facet.is-round { border-radius: 50%; }
 .s-facet.is-round::before, .s-facet.is-round::after, .s-facet.is-rect::before, .s-facet.is-rect::after { content: none; }
+/* 泪滴花瓣（.s-petal）：PowerPoint 的「泪滴形」—— 正方形框，三个角圆成半径一半的弧，右下角留尖（转 45° 尖朝下）。
+   照片是里面一个写了 data-upright 的子元素（行内 background-image），按「去掉与形状一起旋转」：
+   花瓣怎么转照片都是正的。子元素放在花瓣中心、边长取框的 1.42 倍以上，反着转到哪个角度都盖得满。
+   沿边一道细线（--petal-line，默认 --text；--petal-line-w，默认 3px）、往里一圈内阴影，画在照片上面（同款 teardrop-carousel） */
+.s-petal { pointer-events: none; overflow: hidden; border-radius: 50% 50% 0 50%; }
+.s-petal > * { position: absolute; margin: 0; background-size: cover; background-position: center; }
+.s-petal::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 var(--petal-line-w, 3px) var(--petal-line, var(--text)), inset 0 0 48px rgb(0 0 0 / 0.4); }
+/* 柳叶花瓣（.s-petal.is-lens）：两个圆相交得到的那一瓣（PowerPoint「合并形状 → 相交」）—— 正方形框，左上、右下两角留尖，
+   另两角圆成整条边长的弧；转 45° 两个尖一上一下，长是框边的 1.414 倍、最宽处是 0.586 倍。
+   下面那个尖是花心：行内写 transform-origin: 100% 100%，几片放在同一个框位置、只改 rotate（45° ± 张开的角度），
+   就绕花心开合成一朵花。花瓣里的图通常是「幻灯片背景填充」（见下面的 .s-petal > .s-fill）。
+   沿边细线同 .s-petal；内阴影换成往外一圈不偏移的柔影（--petal-shadow，默认黑 30%、模糊 40px，
+   即 PowerPoint 阴影透明度 70%、模糊 20 磅、距离 0），把花瓣从底上托起来（同款 bloom-contents） */
+.s-petal.is-lens { border-radius: 0 100%;
+  box-shadow: 0 0 40px var(--petal-shadow, rgb(0 0 0 / 0.3)); }
+.s-petal.is-lens::after { box-shadow: inset 0 0 0 var(--petal-line-w, 3px) var(--petal-line, var(--text)); }
+/* 花瓣是一扇转着的窗（PowerPoint 形状填充选「幻灯片背景填充」）：里面放 <img data-fill="slide">，engine.js 换成整页大小的 .s-fill，
+   变换取花瓣变换的逆 —— 花瓣怎么转、怎么走，透出来的都是整页那张画在这个位置的那一块（同款 bloom-contents） */
+.s-petal > .s-fill { left: 0; top: 0; display: block; width: var(--canvas-w); height: var(--canvas-h); transform-origin: 0 0;
+  background-size: cover; background-position: center; background-repeat: no-repeat; }
 /* 空心框：一圈强调色的粗线（--frame-w，默认 12px），压在照片和字上当视觉焦点（同款 fly-in 的黄框） */
 .s-frame { pointer-events: none; border: var(--frame-w, 12px) solid var(--accent); }
 /* 毛玻璃卡片：压在整页照片上的文字卡。卡片后面的照片模糊着透出来，换哪张照片都搭，镜头一动底色跟着变。

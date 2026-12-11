@@ -6,6 +6,7 @@
   ],
   "safeArea": { "left": 120, "right": 1800, "top": 80, "bottom": 1000, "where": "visual-spec.md「画布和网格」" },
   "showcaseSafeArea": { "left": 72, "right": 1848, "top": 48, "bottom": 1000, "where": "product-showcase.md「仅此案例的局部规范」" },
+  "campusSafeArea": { "left": 120, "right": 1800, "top": 8, "bottom": 1000, "where": "visual-spec.md「高校稿的顶部导航」" },
   "safeAreaExempt": ["s-spot", "st-photo"],
   "columns": [120, 560, 1000, 1440],
   "bento": { "rows": [240, 640], "cell": [360, 360], "where": "visual-spec.md「Bento 网格页」" },
