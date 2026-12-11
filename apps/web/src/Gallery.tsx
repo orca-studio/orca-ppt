@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PushData, RequestResult } from '@orca-ppt/contracts'
-import { Button, buttonClass } from './ui/Button.js'
+import { Button } from './ui/Button.js'
 import { Segmented } from './ui/Segmented.js'
 import { assetUrl } from './assets.js'
 
@@ -11,14 +11,17 @@ export type MyDeck = RequestResult<'deck.recent'>['decks'][number]
 export type RecipeFocus = PushData<'recipe.focus'> & { seq: number }
 
 /**
- * 没有打开稿子时的首屏,两个 tab:**同款**和**我的**。
+ * 没有打开稿子时的首屏,三个 tab:**模板**、**案例**和**我的**。
  *
- * 同款是 skill 自带的,我的是用户自己做的稿子 —— 混在一起的话,自己的稿子淹在二十几个
+ * 模板和案例是 skill 自带的,我的是用户自己做的稿子 —— 混在一起的话,自己的稿子淹在几十个
  * 样稿里,而且分不清哪些能改。
  *
- * 同款画廊:看封面,点开样稿看它动起来,在卡片右上角复制
+ * 模板(同款):看封面,点开样稿看它动起来,在卡片右上角复制
  * 「做同款」的提示词,贴进自己的 agent —— agent 读 skill 里的配方、照着做,做完在这里打开。
- * 案例(一整份完整的稿子)也排在这里,点开看,没有「做同款」。
+ * 只有模板能复制提示词。
+ *
+ * 案例(一整份完整的稿子,`kind: 'example'`):单独一个 tab,点开看,没有「做同款」。
+ * 案例会越来越多,和模板排在一起会把能做同款的挤下去。
  *
  * 封面是同款自带的图(frontmatter 的 `poster`),不在这里现录样片:以前悬停播样片,
  * 第一次打开要等二十多段样片在后台录完,首页一直是「正在生成」。
@@ -49,10 +52,11 @@ export interface GalleryProps {
   error: string | undefined
 }
 
-type Tab = 'recipes' | 'mine'
+type Tab = 'recipes' | 'examples' | 'mine'
 
 const TABS: ReadonlyArray<{ key: Tab; label: string }> = [
-  { key: 'recipes', label: '同款' },
+  { key: 'recipes', label: '模板' },
+  { key: 'examples', label: '案例' },
   { key: 'mine', label: '我的' },
 ]
 
@@ -60,7 +64,8 @@ const TAB_KEY = 'orca-ppt.gallery-tab'
 
 function readTab(): Tab {
   try {
-    return localStorage.getItem(TAB_KEY) === 'mine' ? 'mine' : 'recipes'
+    const saved = localStorage.getItem(TAB_KEY)
+    return saved === 'mine' || saved === 'examples' ? saved : 'recipes'
   } catch {
     return 'recipes'
   }
@@ -86,10 +91,16 @@ export function Gallery({
     }
   }
 
-  // agent 指着某个同款:先切到同款,不然它指的那张卡不在屏幕上
+  // agent 指着某张卡:先切到它所在的 tab,不然它指的那张卡不在屏幕上
+  const target = pointed ?? focus?.id
+  const targetKind = recipes?.find((item) => item.id === target)?.kind
   useEffect(() => {
-    if (focus || pointed) setTabState('recipes')
-  }, [focus?.seq, pointed])
+    if (target) setTabState(targetKind === 'example' ? 'examples' : 'recipes')
+  }, [focus?.seq, pointed, targetKind])
+
+  const shown = recipes?.filter((item) =>
+    tab === 'examples' ? item.kind === 'example' : item.kind !== 'example',
+  )
 
   return (
     <div className="gallery">
@@ -101,14 +112,23 @@ export function Gallery({
       <div className="gallery-body">
         {tab === 'mine' ? (
           <MyDecks decks={decks} onOpen={onOpenDeck} />
-        ) : recipes === undefined ? null : recipes.length === 0 ? (
+        ) : shown === undefined ? null : shown.length === 0 ? (
           <p className="gallery-empty">
-            skill 里还没有同款。同款在 skill 的 <code>recipes/</code>{' '}
-            目录下，写好之后重开首页就会出现。
+            {tab === 'examples' ? (
+              <>
+                skill 里还没有案例。案例在 skill 的 <code>examples/</code>{' '}
+                目录下，写好之后重开首页就会出现。
+              </>
+            ) : (
+              <>
+                skill 里还没有模板。模板在 skill 的 <code>recipes/</code>{' '}
+                目录下，写好之后重开首页就会出现。
+              </>
+            )}
           </p>
         ) : (
           <div className="gallery-grid gallery-grid--recipes">
-            {recipes.map((item) => (
+            {shown.map((item) => (
               <RecipeCard
                 key={item.id}
                 recipe={item}
@@ -142,7 +162,7 @@ function MyDecks({
   if (decks.length === 0)
     return (
       <p className="gallery-empty">
-        还没有稿子。在「同款」里挑一个，点「做同款」把提示词发给 AI 助手，做好的稿子会出现在这里。
+        还没有稿子。在「模板」里挑一个，点「做同款」把提示词发给 AI 助手，做好的稿子会出现在这里。
       </p>
     )
   return (
@@ -187,7 +207,7 @@ export function when(time: number, now = new Date()): string {
   return date.getFullYear() === now.getFullYear() ? md : `${date.getFullYear()} 年 ${md}`
 }
 
-/** 一张同款卡。案例也用它:右上角的「做同款」换成不能点的「案例」角标。 */
+/** 一张模板卡。案例也用它:案例没有提示词,右上角不放「做同款」。 */
 function RecipeCard({
   recipe,
   onPresent,
@@ -243,7 +263,7 @@ function RecipeCard({
             <span className="gallery-placeholder">没有封面，点开直接看</span>
           )}
         </button>
-        {recipe.prompt && (
+        {recipe.prompt && !example && (
           <Button
             variant="primary"
             size="sm"
@@ -256,15 +276,7 @@ function RecipeCard({
             做同款
           </Button>
         )}
-        {/* 案例没有提示词可复制:右上角同一个位置只标一下它是案例,不能点 */}
-        {example && (
-          <span
-            className={`${buttonClass({ variant: 'primary', size: 'sm' })} gallery-copy gallery-kind`}
-          >
-            案例
-          </span>
-        )}
-        {open && recipe.prompt && (
+        {open && recipe.prompt && !example && (
           <PromptMenu prompt={recipe.prompt} onClose={() => setOpen(false)} />
         )}
       </div>

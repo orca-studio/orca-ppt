@@ -1119,11 +1119,6 @@ select:focus-visible {
   white-space: nowrap;
 }
 
-.gallery-kind {
-  /* 只是角标:点上去和点封面一样打开案例 */
-  pointer-events: none;
-}
-
 .gallery-empty,
 .gallery-error {
   color: var(--muted);
