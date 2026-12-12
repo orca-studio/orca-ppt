@@ -1,0 +1,29 @@
+/* 配色：克莱因蓝
+ * 一句话：白纸面 + 一种饱和的克莱因蓝 #002FA7。企业年会、品牌汇报这种「公司主色就是一种深蓝」的稿子，浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量,盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          冷白 #F4F6FB              --surface     克莱因蓝 #002FA7（整页蓝底、大面板）
+ *   --surface-2   纯白 #FFFFFF（卡片）        --accent      克莱因蓝（强调块）
+ *   --accent-soft 浅一档的蓝 #2F5BD3
+ *   --text / --text-dim  深藏青 / 灰蓝
+ *   --text-on-surface    白（蓝底上的字）
+ *   --text-on-accent     白（蓝块上的字）
+ *   --accent-text        克莱因蓝（白底上 9:1 以上，直接用同一个值）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft ↔ surface（同一个蓝的几档）。
+ * surface（蓝）和 surface-2（白）明度差太大，不能互变。
+ */
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #002fa7;
+  --surface-2: #ffffff;
+  --text: #0d1633;
+  --text-dim: #5a6480;
+  --text-on-surface: #ffffff;
+  --accent: #002fa7;
+  --accent-soft: #2f5bd3;
+  --text-on-accent: #ffffff;
+  --accent-text: #002fa7;
+}

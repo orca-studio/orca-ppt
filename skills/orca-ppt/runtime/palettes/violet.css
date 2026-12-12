@@ -1,0 +1,30 @@
+/* 配色：科技紫
+ * 一句话：冷白纸面 + 一种偏蓝的紫，面板里垫浅薰衣草卡片。AI、科技、互联网的年度报告用，浅底。
+ * 在主题之后引入 —— 它只定义那 10 个颜色变量，盖掉主题里的同名值。
+ *
+ * 变量映射：
+ *   --bg          冷白 #F3F3F9              --surface     科技紫 #5A44B0（大面板、图标底）
+ *   --surface-2   纯白 #FFFFFF（白面板）      --accent      亮薰衣草 #8B7CF0（点缀）
+ *   --accent-soft 浅薰衣草 #E4DEF8（紫面板里垫的卡片）
+ *   --text / --text-dim  深紫藏青 / 灰紫
+ *   --text-on-surface    白（紫面板上的字）
+ *   --text-on-accent     深紫藏青（薰衣草上的字）
+ *   --accent-text        科技紫（白底上的强调字）
+ *
+ * 可以互变的颜色：accent ↔ accent-soft；accent-soft ↔ surface-2（都是高明度浅色，薰衣草卡片能变成白面板）。
+ * surface（紫）和 surface-2（白）明度差太大，不能互变。
+ * 面板之间的深色折面不另占变量：行内写 color-mix(in oklch, var(--surface) 55%, var(--text))。
+ */
+
+:root {
+  --bg: #f3f3f9;
+  --surface: #5a44b0;
+  --surface-2: #ffffff;
+  --text: #1c1640;
+  --text-dim: #5f5a7e;
+  --text-on-surface: #ffffff;
+  --accent: #8b7cf0;
+  --accent-soft: #e4def8;
+  --text-on-accent: #1c1640;
+  --accent-text: #5a44b0;
+}

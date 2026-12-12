@@ -211,9 +211,13 @@
 
   const center = (el) => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2];
   // 不比 outerHTML：GSAP 会往 style 里写 opacity / transform，浏览器还会重排 style 文本
+  // <svg> 不是 HTMLElement：没有 offset*，className 是个对象 —— 按那两样算，页里所有小图标签名都一样，
+  // 会被当成「前后两页一模一样、原地不动」，旧图标不淡出、新图标不按延迟入场。svg 改用行内位置和里面的线
   const signature = (el) => [
-    el.tagName, el.className, el.textContent.trim(), el.getAttribute("src") ?? "",
-    el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight,
+    el.tagName, el.getAttribute("class") ?? "", el.textContent.trim(), el.getAttribute("src") ?? "",
+    ...(el instanceof HTMLElement
+      ? [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]
+      : [el.style.left, el.style.top, el.style.width, el.style.height, el.innerHTML]),
   ].join("|");
   const rectOf = (el) => ({ l: el.offsetLeft, t: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight });
 

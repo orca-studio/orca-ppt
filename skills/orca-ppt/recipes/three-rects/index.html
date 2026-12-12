@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="standard">
+<head>
+  <meta charset="utf-8">
+  <title>同款 · 三矩形排版</title>
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reset.css">
+  <link rel="stylesheet" href="../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../runtime/tokens.css">
+  <link rel="stylesheet" href="../../runtime/themes/clearing.css">
+  <link rel="stylesheet" href="../../runtime/palettes/violet.css">
+</head>
+<body>
+<div class="reveal">
+<!-- 转场计划（主题 Clearing，配色 violet，版式 standard）
+参考：抖音 @PPT了个T《PPT排版用三个矩形也能排出花样来？！》。
+做法照原片：一个矩形，左右各放一个稍小的矩形，中间用深色梯形连起来，就有了分区和立体感（折屏）；
+两边垫浅色半圆角矩形放内容，接缝处垫光线，一总两分。还是这三个矩形，紧挨在一起、中间深两边白、四角插小三角、
+两边各插一个半圆角矩形（紧贴条）；再把中间那块往一边挪（左偏、右偏）。
+整份是同一批形状：core、side-l/r、wing-l/r、card-l/r 每页都在，只改位置、尺寸和折面的多边形。
+折面整份是同一个梯形 clip-path，只改框：折屏页宽 80 全露；紧贴条、偏移页宽 40，中段被白面板盖住，只露出上下两个小三角；封面、结尾藏在 core 底下。
+1→2  关系：三个普通矩形拼成屏风          手法：形态变换（两边挪过来，折面从 core 底下滑出来；卡片和字等形状落位再上浮）
+2→3  关系：同一组矩形换一种排版风格      手法：形态变换（折面收成小三角，浅色卡片撑成白面板，紫色侧面板缩成后面的标签）
+3→4  关系：中间那块往左挪                手法：形态变换（整组重排，白面板一次拉宽 500 多，1.2 秒）
+4→5  关系：中间那块挪到另一边            手法：形态变换（横穿整页，1.2 秒）
+5→6  关系：收回折屏                      手法：形态变换（1.2 秒）
+6→7  关系：讲完了，拆回三个矩形          手法：形态变换
+示例内容：一份 AI 产业年度报告，数字是示例，标了「示例数据」；两张装饰图（科技城市光效、网络节点）是 codex-imagegen 生成的。
+-->
+<div class="slides">
+
+  <!-- 1　封面：三个普普通通的矩形，中间高、两边矮，隔开放；标题写在中间那块上 -->
+  <section data-auto-animate data-hold="3" data-page="cover">
+    <div class="s-surface" data-id="side-l" style="left:160px; top:240px; width:400px; height:600px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1360px; top:240px; width:400px; height:600px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:680px; top:160px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1160px; top:160px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-surface" data-id="core" style="left:680px; top:160px; width:560px; height:760px; border-radius:0;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.6" style="left:680px; top:360px; width:560px; text-align:center; opacity:0.75;">ANNUAL REPORT · 2026</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:430px; width:560px; text-align:center;">AI 产业</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.78" style="left:680px; top:530px; width:560px; text-align:center;">年度报告</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.86" style="left:940px; top:652px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.86" style="left:680px; top:696px; width:560px; text-align:center; opacity:0.75;">人工智能产业研究组</p>
+  </section>
+
+  <!-- 2　折屏 · 一总两分：两边挪过来贴住，深色梯形从 core 的边上折出来；两边垫上浅色半圆角卡片，接缝处一道光 -->
+  <section data-auto-animate data-hold="4">
+    <img src="art/network.webp" alt="" data-id="net-l" style="left:120px; top:80px; width:160px; height:160px;">
+    <img src="art/network.webp" alt="" data-id="net-r" style="left:1640px; top:80px; width:160px; height:160px; scale:-1 1;">
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.6" style="left:320px; top:84px; width:1280px; text-align:center;">AI：开启智能时代的新篇章</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:320px; top:184px; width:1280px; text-align:center;">人工智能正以前所未有的速度，重塑产业格局、改变社会生活</p>
+    <div class="s-surface" data-id="side-l" style="left:120px; top:280px; width:480px; height:680px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1320px; top:280px; width:480px; height:680px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:600px; top:240px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1240px; top:240px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-accent-soft" data-id="card-l" data-auto-animate-delay="0.6" style="left:160px; top:480px; width:400px; height:440px; border-radius:var(--radius-l) var(--radius-l) 0 0;"></div>
+    <div class="s-accent-soft" data-id="card-r" data-auto-animate-delay="0.6" style="left:1360px; top:480px; width:400px; height:440px; border-radius:var(--radius-l) var(--radius-l) 0 0;"></div>
+    <div class="s-surface" data-id="core" style="left:680px; top:240px; width:560px; height:760px; border-radius:0;"></div>
+    <img src="art/skyline.webp" alt="" data-id="skyline" style="left:680px; top:700px; width:560px; height:300px; object-fit:cover; object-position:50% 100%;">
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.7" style="left:120px; top:316px; width:480px; text-align:center;">产业机遇</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.7" style="left:120px; top:388px; width:480px; text-align:center; opacity:0.75;">AI 赋能千行百业</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.7" style="left:340px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:192px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:200px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M14 80V44l20 12V44l20 12V28h14v52Z"/><path class="l-on-surface" d="M14 80h68"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:280px; top:524px; width:280px;">智能制造</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:280px; top:576px; width:280px; opacity:0.75;">推动工业智能化转型</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:192px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:200px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M48 20v56"/><path class="l-on-surface" d="M20 48h56"/><path class="l-on-surface" d="M48 86c22-10 34-24 34-44V20L48 10 14 20v22c0 20 12 34 34 44Z"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:280px; top:660px; width:280px;">智慧医疗</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:280px; top:712px; width:280px; opacity:0.75;">加速诊疗与新药研发</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:192px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:200px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M12 18h12l10 44h40l8-30H28"/><path class="l-on-surface" d="M38 80a4 4 0 1 0 0.1 0"/><path class="l-on-surface" d="M70 80a4 4 0 1 0 0.1 0"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:280px; top:796px; width:280px;">智慧零售</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:280px; top:848px; width:280px; opacity:0.75;">重塑消费与服务体验</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.7" style="left:1320px; top:316px; width:480px; text-align:center;">社会影响</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.7" style="left:1320px; top:388px; width:480px; text-align:center; opacity:0.75;">让科技更有温度</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.7" style="left:1540px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1392px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1400px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M48 26C38 18 24 18 14 22v54c10-4 24-4 34 4 10-8 24-8 34-4V22c-10-4-24-4-34 4Z"/><path class="l-on-surface" d="M48 26v54"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:1480px; top:524px; width:280px;">教育普惠</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:1480px; top:576px; width:280px; opacity:0.75;">优质资源共享共建</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1392px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1400px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M20 78C20 42 42 20 80 18c0 38-22 60-58 60Z"/><path class="l-on-surface" d="M20 78l34-34"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:1480px; top:660px; width:280px;">绿色发展</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:1480px; top:712px; width:280px; opacity:0.75;">优化能源利用效率</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1392px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1400px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M48 80 18 50a16 16 0 0 1 30-22 16 16 0 0 1 30 22Z"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="0.8" style="left:1480px; top:796px; width:280px;">民生福祉</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="0.88" style="left:1480px; top:848px; width:280px; opacity:0.75;">让服务触手可及</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:286px; width:560px; text-align:center;">目前发展</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:358px; width:560px; text-align:center; opacity:0.75;">AI 引领社会进步</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.7" style="left:940px; top:406px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:744px; top:470px; width:216px;">88<span class="t-h2 t-on-surface">%</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:744px; top:562px; width:216px; opacity:0.75;">组织已采用 AI</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:976px; top:470px; width:216px;">53<span class="t-h2 t-on-surface">%</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:976px; top:562px; width:216px; opacity:0.75;">生成式 AI 渗透</p>
+    <p class="t-display t-on-surface" data-auto-animate-delay="0.88" style="left:744px; top:642px; width:432px;">9527</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.96" style="left:744px; top:822px; width:432px; opacity:0.75;">亿美元 · 全球企业 AI 投资</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.96" style="left:744px; top:870px; width:432px; opacity:0.5;">示例数据 · 目前发展</p>
+  </section>
+
+  <!-- 3　紧贴条：折面收成四角的小三角，浅色卡片撑成贴住 core 的白面板，紫色侧面板缩到白面板后面，只露出一截半圆角 -->
+  <section data-auto-animate data-hold="4">
+    <img src="art/network.webp" alt="" data-id="net-l" style="left:120px; top:80px; width:160px; height:160px;">
+    <img src="art/network.webp" alt="" data-id="net-r" style="left:1640px; top:80px; width:160px; height:160px; scale:-1 1;">
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.6" style="left:320px; top:84px; width:1280px; text-align:center;">技术突破：三块底座同时升级</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:320px; top:184px; width:1280px; text-align:center;">算力、模型、数据，一个都不能少</p>
+    <div class="s-surface" data-id="side-l" style="left:120px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1720px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:640px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1240px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-surface-2" data-id="card-l" style="left:160px; top:280px; width:520px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface-2" data-id="card-r" style="left:1240px; top:280px; width:520px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface" data-id="core" style="left:680px; top:240px; width:560px; height:760px; border-radius:0;"></div>
+    <img src="art/skyline.webp" alt="" data-id="skyline" style="left:680px; top:700px; width:560px; height:300px; object-fit:cover; object-position:50% 100%;">
+    <p class="t-h2" data-auto-animate-delay="0.7" style="left:160px; top:316px; width:520px; text-align:center;">算力</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:160px; top:388px; width:520px; text-align:center;">从训练走向推理</p>
+    <div class="s-surface" data-auto-animate-delay="0.7" style="left:400px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:224px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:232px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M28 28h40v40H28Z"/><path class="l-on-surface" d="M40 14v14M56 14v14M40 68v14M56 68v14"/><path class="l-on-surface" d="M14 40h14M14 56h14M68 40h14M68 56h14"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:312px; top:524px; width:280px;">智算中心</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:312px; top:576px; width:280px;">集群规模持续扩大</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:224px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:232px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M54 10 22 54h24l-6 32 34-46H50Z"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:312px; top:660px; width:280px;">国产芯片</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:312px; top:712px; width:280px;">适配生态逐步完善</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:224px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:232px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14a34 34 0 1 0 0.1 0"/><path class="l-on-surface" d="M36 40h24M36 56h24"/><path class="l-on-surface" d="M48 40v28"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:312px; top:796px; width:280px;">推理成本</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:312px; top:848px; width:280px;">单位成本快速下降</p>
+    <p class="t-h2" data-auto-animate-delay="0.7" style="left:1240px; top:316px; width:520px; text-align:center;">数据</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.7" style="left:1240px; top:388px; width:520px; text-align:center;">高质量数据集</p>
+    <div class="s-surface" data-auto-animate-delay="0.7" style="left:1480px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1304px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1312px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 14 32l34 18 34-18Z"/><path class="l-on-surface" d="M14 50l34 18 34-18"/><path class="l-on-surface" d="M14 66l34 18 34-18"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:1392px; top:524px; width:280px;">数据标注</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:1392px; top:576px; width:280px;">产业链日趋成熟</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1304px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1312px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M48 12c4 20 16 32 36 36-20 4-32 16-36 36-4-20-16-32-36-36 20-4 32-16 36-36Z"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:1392px; top:660px; width:280px;">合成数据</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:1392px; top:712px; width:280px;">补足长尾场景</p>
+    <div class="s-surface" data-auto-animate-delay="0.8" style="left:1304px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="0.8" style="left:1312px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M40 56 56 40"/><path class="l-on-surface" d="M34 46l-8 8a12 12 0 0 0 16 16l8-8"/><path class="l-on-surface" d="M62 50l8-8a12 12 0 0 0-16-16l-8 8"/></svg>
+    <p class="t-body" data-auto-animate-delay="0.8" style="left:1392px; top:796px; width:280px;">数据流通</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.88" style="left:1392px; top:848px; width:280px;">确权与交易试点</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:286px; width:560px; text-align:center;">大模型</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:358px; width:560px; text-align:center; opacity:0.75;">能力边界不断外扩</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.7" style="left:940px; top:406px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:744px; top:470px; width:216px;">300<span class="t-h2 t-on-surface">+</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:744px; top:562px; width:216px; opacity:0.75;">已发布大模型</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.8" style="left:976px; top:470px; width:216px;">10<span class="t-h2 t-on-surface">×</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.88" style="left:976px; top:562px; width:216px; opacity:0.75;">推理效率提升</p>
+    <p class="t-display t-on-surface" data-auto-animate-delay="0.88" style="left:744px; top:642px; width:432px;">4.2<span class="t-h2 t-on-surface">万亿</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.96" style="left:744px; top:822px; width:432px; opacity:0.75;">日均 Token 调用量</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.96" style="left:744px; top:870px; width:432px; opacity:0.5;">示例数据 · 大模型</p>
+  </section>
+
+  <!-- 4　左偏：core 挪到左边，左白面板缩成 core 外沿的一条，右白面板拉宽成两列 -->
+  <section data-auto-animate data-hold="4" data-auto-animate-duration="1.2">
+    <img src="art/network.webp" alt="" data-id="net-l" style="left:120px; top:80px; width:160px; height:160px;">
+    <img src="art/network.webp" alt="" data-id="net-r" style="left:1640px; top:80px; width:160px; height:160px; scale:-1 1;">
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.84" style="left:320px; top:84px; width:1280px; text-align:center;">应用落地：从试点走向规模化</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.98" style="left:320px; top:184px; width:1280px; text-align:center;">六大场景率先跑通商业闭环</p>
+    <div class="s-surface" data-id="side-l" style="left:160px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1720px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:120px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:720px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-surface-2" data-id="card-l" style="left:120px; top:280px; width:40px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface-2" data-id="card-r" style="left:720px; top:280px; width:1040px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface" data-id="core" style="left:160px; top:240px; width:560px; height:760px; border-radius:0;"></div>
+    <img src="art/skyline.webp" alt="" data-id="skyline" style="left:160px; top:700px; width:560px; height:300px; object-fit:cover; object-position:50% 100%;">
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.98" style="left:160px; top:286px; width:560px; text-align:center;">规模化元年</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:160px; top:358px; width:560px; text-align:center; opacity:0.75;">应用开始赚钱</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.98" style="left:420px; top:406px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:224px; top:470px; width:216px;">62<span class="t-h2 t-on-surface">%</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:224px; top:562px; width:216px; opacity:0.75;">企业已上线应用</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:456px; top:470px; width:216px;">35<span class="t-h2 t-on-surface">%</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:456px; top:562px; width:216px; opacity:0.75;">平均降本幅度</p>
+    <p class="t-display t-on-surface" data-auto-animate-delay="1.23" style="left:224px; top:642px; width:432px;">4800</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:224px; top:822px; width:432px; opacity:0.75;">亿元 · AI 应用市场规模</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:224px; top:870px; width:432px; opacity:0.5;">示例数据 · 规模化元年</p>
+    <p class="t-h2" data-auto-animate-delay="0.98" style="left:720px; top:316px; width:1040px; text-align:center;">六大场景</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.98" style="left:720px; top:388px; width:1040px; text-align:center;">先在高频、可量化的环节落地</p>
+    <div class="s-surface" data-auto-animate-delay="0.98" style="left:1220px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:800px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:808px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M14 30V14h16M66 14h16v16M82 66v16H66M30 82H14V66"/><path class="l-on-surface" d="M30 48h36"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:888px; top:524px; width:280px;">工业质检</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:888px; top:576px; width:280px;">缺陷识别替代人眼</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1280px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1288px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M48 20v56"/><path class="l-on-surface" d="M20 48h56"/><path class="l-on-surface" d="M48 86c22-10 34-24 34-44V20L48 10 14 20v22c0 20 12 34 34 44Z"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1368px; top:524px; width:280px;">辅助诊断</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:1368px; top:576px; width:280px;">影像初筛提速</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:800px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:808px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M48 26C38 18 24 18 14 22v54c10-4 24-4 34 4 10-8 24-8 34-4V22c-10-4-24-4-34 4Z"/><path class="l-on-surface" d="M48 26v54"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:888px; top:660px; width:280px;">个性化教学</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:888px; top:712px; width:280px;">一人一份学习路径</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1280px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1288px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M48 10 16 22v24c0 20 14 34 32 40 18-6 32-20 32-40V22Z"/><path class="l-on-surface" d="M34 48l10 10 20-20"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1368px; top:660px; width:280px;">智能风控</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:1368px; top:712px; width:280px;">实时识别异常交易</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:800px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:808px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M16 64V48l10-20h44l10 20v16Z"/><path class="l-on-surface" d="M16 48h64"/><path class="l-on-surface" d="M28 72v6M68 72v6"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:888px; top:796px; width:280px;">自动驾驶</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:888px; top:848px; width:280px;">干线物流先行</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1280px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1288px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M16 18h64v46H42L24 80V64h-8Z"/><path class="l-on-surface" d="M32 40h32"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:1368px; top:796px; width:280px;">智能客服</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:1368px; top:848px; width:280px;">七成咨询自动解决</p>
+  </section>
+
+  <!-- 5　右偏：core 横穿整页挪到右边，左右两块白面板换位 -->
+  <section data-auto-animate data-hold="4" data-auto-animate-duration="1.2">
+    <img src="art/network.webp" alt="" data-id="net-l" style="left:120px; top:80px; width:160px; height:160px;">
+    <img src="art/network.webp" alt="" data-id="net-r" style="left:1640px; top:80px; width:160px; height:160px; scale:-1 1;">
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.84" style="left:320px; top:84px; width:1280px; text-align:center;">风险与治理：发展和安全并重</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.98" style="left:320px; top:184px; width:1280px; text-align:center;">规则跟上技术，产业才走得远</p>
+    <div class="s-surface" data-id="side-l" style="left:120px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1680px; top:400px; width:80px; height:440px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:1160px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1760px; top:240px; width:40px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-surface-2" data-id="card-l" style="left:160px; top:280px; width:1040px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface-2" data-id="card-r" style="left:1760px; top:280px; width:40px; height:680px; border-radius:var(--radius-s) var(--radius-s) 0 0; box-shadow:0 24px 60px color-mix(in oklch, var(--surface) 18%, transparent);"></div>
+    <div class="s-surface" data-id="core" style="left:1200px; top:240px; width:560px; height:760px; border-radius:0;"></div>
+    <img src="art/skyline.webp" alt="" data-id="skyline" style="left:1200px; top:700px; width:560px; height:300px; object-fit:cover; object-position:50% 100%;">
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.98" style="left:1200px; top:286px; width:560px; text-align:center;">治理进展</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:1200px; top:358px; width:560px; text-align:center; opacity:0.75;">从原则走向细则</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.98" style="left:1460px; top:406px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:1264px; top:470px; width:216px;">40<span class="t-h2 t-on-surface">+</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:1264px; top:562px; width:216px; opacity:0.75;">国家和地区立法</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:1496px; top:470px; width:216px;">76<span class="t-h2 t-on-surface">%</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:1496px; top:562px; width:216px; opacity:0.75;">企业设专职岗位</p>
+    <p class="t-display t-on-surface" data-auto-animate-delay="1.23" style="left:1264px; top:642px; width:432px;">12<span class="t-h2 t-on-surface">项</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:1264px; top:822px; width:432px; opacity:0.75;">国家标准发布</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:1264px; top:870px; width:432px; opacity:0.5;">示例数据 · 治理进展</p>
+    <p class="t-h2" data-auto-animate-delay="0.98" style="left:160px; top:316px; width:1040px; text-align:center;">治理框架</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.98" style="left:160px; top:388px; width:1040px; text-align:center;">六条底线贯穿模型全生命周期</p>
+    <div class="s-surface" data-auto-animate-delay="0.98" style="left:660px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:240px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:248px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M22 44h52v40H22Z"/><path class="l-on-surface" d="M32 44V32a16 16 0 0 1 32 0v12"/><path class="l-on-surface" d="M48 60v10"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:328px; top:524px; width:280px;">数据安全</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:328px; top:576px; width:280px;">分级分类保护</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:720px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:728px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M8 48s14-26 40-26 40 26 40 26-14 26-40 26S8 48 8 48Z"/><path class="l-on-surface" d="M48 38a10 10 0 1 0 0.1 0"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:808px; top:524px; width:280px;">算法透明</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:808px; top:576px; width:280px;">关键决策可解释</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:240px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:248px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M24 10h32l18 18v58H24Z"/><path class="l-on-surface" d="M36 48h26M36 64h26"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:328px; top:660px; width:280px;">版权保护</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:328px; top:712px; width:280px;">训练数据合规授权</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:720px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:728px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M14 14h34l36 36-34 34-36-36Z"/><path class="l-on-surface" d="M34 34a2 2 0 1 0 0.1 0"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:808px; top:660px; width:280px;">内容标识</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:808px; top:712px; width:280px;">生成内容显式标注</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:240px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:248px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M48 10 16 22v24c0 20 14 34 32 40 18-6 32-20 32-40V22Z"/><path class="l-on-surface" d="M34 48l10 10 20-20"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:328px; top:796px; width:280px;">隐私保护</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:328px; top:848px; width:280px;">最小必要采集</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:720px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:728px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14v68M28 82h40"/><path class="l-on-surface" d="M16 30h64"/><path class="l-on-surface" d="M16 30 8 54h16Zm64 0-8 24h16Z"/></svg>
+    <p class="t-body" data-auto-animate-delay="1.12" style="left:808px; top:796px; width:280px;">伦理审查</p>
+    <p class="t-label t-dim" data-auto-animate-delay="1.23" style="left:808px; top:848px; width:280px;">高风险场景先评估</p>
+  </section>
+
+  <!-- 6　回到折屏：core 挪回中间，白面板缩回浅色卡片，四角的小三角重新展开成折面 -->
+  <section data-auto-animate data-hold="4" data-auto-animate-duration="1.2">
+    <img src="art/network.webp" alt="" data-id="net-l" style="left:120px; top:80px; width:160px; height:160px;">
+    <img src="art/network.webp" alt="" data-id="net-r" style="left:1640px; top:80px; width:160px; height:160px; scale:-1 1;">
+    <p class="t-h1 t-accent" data-auto-animate-delay="0.84" style="left:320px; top:84px; width:1280px; text-align:center;">未来展望：迈向通用智能</p>
+    <p class="t-label t-dim" data-auto-animate-delay="0.98" style="left:320px; top:184px; width:1280px; text-align:center;">技术和产业两条线一起往前走</p>
+    <div class="s-surface" data-id="side-l" style="left:120px; top:280px; width:480px; height:680px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1320px; top:280px; width:480px; height:680px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:600px; top:240px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1240px; top:240px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-accent-soft" data-id="card-l" data-auto-animate-delay="0.84" style="left:160px; top:480px; width:400px; height:440px; border-radius:var(--radius-l) var(--radius-l) 0 0;"></div>
+    <div class="s-accent-soft" data-id="card-r" data-auto-animate-delay="0.84" style="left:1360px; top:480px; width:400px; height:440px; border-radius:var(--radius-l) var(--radius-l) 0 0;"></div>
+    <div class="s-surface" data-id="core" style="left:680px; top:240px; width:560px; height:760px; border-radius:0;"></div>
+    <img src="art/skyline.webp" alt="" data-id="skyline" style="left:680px; top:700px; width:560px; height:300px; object-fit:cover; object-position:50% 100%;">
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.98" style="left:120px; top:316px; width:480px; text-align:center;">技术方向</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:120px; top:388px; width:480px; text-align:center; opacity:0.75;">更聪明，也更便宜</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.98" style="left:340px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:192px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:200px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M48 14 14 32l34 18 34-18Z"/><path class="l-on-surface" d="M14 50l34 18 34-18"/><path class="l-on-surface" d="M14 66l34 18 34-18"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:280px; top:524px; width:280px;">多模态融合</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:280px; top:576px; width:280px; opacity:0.75;">看、听、说一体</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:192px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:200px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M28 28h40v40H28Z"/><path class="l-on-surface" d="M40 14v14M56 14v14M40 68v14M56 68v14"/><path class="l-on-surface" d="M14 40h14M14 56h14M68 40h14M68 56h14"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:280px; top:660px; width:280px;">端侧部署</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:280px; top:712px; width:280px; opacity:0.75;">手机电脑本地运行</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:192px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:200px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M22 36h52v40H22Z"/><path class="l-on-surface" d="M48 36V20"/><path class="l-on-surface" d="M38 56h0M58 56h0"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:280px; top:796px; width:280px;">具身智能</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:280px; top:848px; width:280px; opacity:0.75;">走进工厂和家庭</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.98" style="left:1320px; top:316px; width:480px; text-align:center;">产业方向</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:1320px; top:388px; width:480px; text-align:center; opacity:0.75;">从工具走向伙伴</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.98" style="left:1540px; top:436px; width:40px; height:4px; border-radius:0;"></div>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1392px; top:528px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1400px; top:536px; width:48px; height:48px;"><path class="l-on-surface" d="M48 12c4 20 16 32 36 36-20 4-32 16-36 36-4-20-16-32-36-36 20-4 32-16 36-36Z"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:1480px; top:524px; width:280px;">AI 原生应用</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:1480px; top:576px; width:280px; opacity:0.75;">重写软件形态</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1392px; top:664px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1400px; top:672px; width:48px; height:48px;"><path class="l-on-surface" d="M34 40a12 12 0 1 0 0.1 0M66 40a12 12 0 1 0 0.1 0"/><path class="l-on-surface" d="M12 80c2-14 12-22 22-22s20 8 22 22"/><path class="l-on-surface" d="M48 80c2-14 8-22 18-22s20 8 22 22"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:1480px; top:660px; width:280px;">智能体协作</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:1480px; top:712px; width:280px; opacity:0.75;">多个 Agent 分工</p>
+    <div class="s-surface" data-auto-animate-delay="1.12" style="left:1392px; top:800px; width:64px; height:64px; border-radius:50%;"></div>
+    <svg viewBox="0 0 96 96" data-auto-animate-delay="1.12" style="left:1400px; top:808px; width:48px; height:48px;"><path class="l-on-surface" d="M14 60a14 14 0 1 0 0.1 0M82 60a14 14 0 1 0 0.1 0"/><path class="l-on-surface" d="M28 60c6-6 34-6 40 0"/><path class="l-on-surface" d="M14 60 22 24M82 60 74 24"/></svg>
+    <p class="t-body t-on-accent" data-auto-animate-delay="1.12" style="left:1480px; top:796px; width:280px;">人机共创</p>
+    <p class="t-label t-on-accent" data-auto-animate-delay="1.23" style="left:1480px; top:848px; width:280px; opacity:0.75;">人定方向，AI 执行</p>
+    <p class="t-h2 t-on-surface" data-auto-animate-delay="0.98" style="left:680px; top:286px; width:560px; text-align:center;">三个判断</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.98" style="left:680px; top:358px; width:560px; text-align:center; opacity:0.75;">未来三年的关键变量</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.98" style="left:940px; top:406px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:744px; top:470px; width:216px;">2<span class="t-h2 t-on-surface">×</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:744px; top:562px; width:216px; opacity:0.75;">算力需求年增</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="1.12" style="left:976px; top:470px; width:216px;">1/10<span class="t-h2 t-on-surface"></span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.23" style="left:976px; top:562px; width:216px; opacity:0.75;">推理成本降至</p>
+    <p class="t-display t-on-surface" data-auto-animate-delay="1.23" style="left:744px; top:642px; width:432px;">1<span class="t-h2 t-on-surface">万亿</span></p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:744px; top:822px; width:432px; opacity:0.75;">全球市场规模（美元）</p>
+    <p class="t-label t-on-surface" data-auto-animate-delay="1.34" style="left:744px; top:870px; width:432px; opacity:0.5;">示例数据 · 三个判断</p>
+  </section>
+
+  <!-- 7　结尾：卡片退场，折面缩回 core 底下，三块矩形分开，回到封面的样子 -->
+  <section data-auto-animate data-hold="3">
+    <div class="s-surface" data-id="side-l" style="left:160px; top:240px; width:400px; height:600px; border-radius:0;"></div>
+    <div class="s-surface" data-id="side-r" style="left:1360px; top:240px; width:400px; height:600px; border-radius:0;"></div>
+    <div class="s-surface" data-id="wing-l" style="left:680px; top:160px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(100% 0%, 0% 5.263%, 0% 94.737%, 100% 100%);"></div>
+    <div class="s-surface" data-id="wing-r" style="left:1160px; top:160px; width:80px; height:760px; border-radius:0; background:color-mix(in oklch, var(--surface) 55%, var(--text)); clip-path: polygon(0% 0%, 100% 5.263%, 100% 94.737%, 0% 100%);"></div>
+    <div class="s-surface" data-id="core" style="left:680px; top:160px; width:560px; height:760px; border-radius:0;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.6" style="left:680px; top:360px; width:560px; text-align:center; opacity:0.75;">THANK YOU</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.7" style="left:680px; top:430px; width:560px; text-align:center;">谢谢</p>
+    <p class="t-h1 t-on-surface" data-auto-animate-delay="0.78" style="left:680px; top:530px; width:560px; text-align:center;">观看</p>
+    <div class="s-surface-2" data-auto-animate-delay="0.86" style="left:940px; top:652px; width:40px; height:4px; border-radius:0;"></div>
+    <p class="t-label t-on-surface" data-auto-animate-delay="0.86" style="left:680px; top:696px; width:560px; text-align:center; opacity:0.75;">人工智能产业研究组 · 2026</p>
+  </section>
+
+</div>
+</div>
+<script src="../../node_modules/reveal.js/dist/reveal.js"></script>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../runtime/engine.js"></script>
+</body>
+</html>
